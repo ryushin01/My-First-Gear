@@ -1,232 +1,251 @@
 import type { ReactNode } from "react";
-import { Fan, range } from "./parts";
+import { range } from "./parts";
 
 /*
- * 쿠거 CONQUER(2017, 첫 모델)를 왼쪽 강화유리 쪽에서 본 모습. 좌표는 400×400이고 앞이 오른쪽이다(안텍 토크 그림과 같은 방향).
- * 실제 비율(높이 580mm, 깊이 685mm)과 리뷰에 적힌 구조를 옮겼다.
- * - 뼈대: CNC로 깎은 5mm 검은 알루미늄. 위 판과 앞 판이 두툼하고, 모서리를 비스듬히 잘라 각진 절개부를 낸다.
- * - 위: 경첩으로 여는 뚜껑. 위 흡기 팬 바로 위에 길쭉한 절개부가 있다.
- * - 속: 메인보드를 대각선으로 비스듬히 세운다. 앞에 120mm 팬 두 개(주황 날개), 위에 팬 하나.
- * - 아래: 파워를 앞쪽에 두고 덮개 대신 비스듬한 알루미늄 차폐판을 단다. 뒤쪽에는 드라이브 칸.
- * - 옆: 양쪽 5mm 강화유리를 귀퉁이 나사로 띄워 달고, 넓은 다리가 뼈대와 유리를 함께 잡는다.
- * - 유리 바깥에 두툼한 알루미늄 판을 겹친다: 앞 위를 덮는 후드, 뒤 날개, 대비를 주는 주황 판 하나(앞 아래).
+ * 쿠거 CONQUER(2017, 첫 모델)를 왼쪽 강화유리 쪽에서 본 모습. 좌표는 제품 사진과 같은 500×500이고 앞이 오른쪽이다.
+ * 사진의 윤곽을 좌표 그대로 옮겼다.
+ * - 위: 왼쪽 끝(84,52)이 하늘로 솟은 검은 알루미늄 날개. 윗면은 회색으로 보이고, 오른쪽에서 꺾여 앞 기둥으로 내려온다.
+ *   날개 아래 틈과 가운데 삼각 구멍 두 개로 위 팬의 빨간 빛이 보인다.
+ * - 왼쪽: 왼쪽 끝이 뾰족한 투명 강화유리. 왼쪽과 아래쪽은 뿌옇게 흐리고, 귀퉁이를 검은 나사로 단다.
+ * - 유리 안: 검은 메인보드 트레이. 비스듬한 큰 CPU 구멍, 삼각 구멍, 대각선으로 줄지은 긴 구멍, 왼쪽 아래 확장 슬롯.
+ * - 오른쪽: 왼쪽 아래가 계단처럼 잘린 큰 주황 판과 각진 구멍 세 개, 그 오른쪽에 삼각 격자가 뚫린 검은 앞 기둥.
+ * - 아래: 유리를 잡는 회색 받침과 얇은 검은 다리 두 개.
  * 로고와 상표 문양은 그리지 않는다.
  */
 
-const FRAME = "#1a1b1f";
-const FRAME_EDGE = "#3a3d44";
-const FRAME_LIGHT = "#5b5f68";
-const ORANGE = "#ff7a1a";
-const ORANGE_DARK = "#c95a0c";
+const BLACK = "#18191c";
+const BLACK_EDGE = "#34373d";
+const WING_TOP = "#74777d";
+const WING_TOP_DARK = "#55585e";
+const SEE = "#d3d6db";
+const ORANGE = "#ff6a0d";
+const ORANGE_LIGHT = "#ff8c2a";
+const ORANGE_DEEP = "#f25500";
+const FAN = "#e0401c";
 
-/** 메인보드를 대각선으로 세우는 배치 (보드 가운데 기준) */
-const CONQUER_TRAY = "translate(186 196) rotate(-14)";
+/** 유리 바깥 윤곽 */
+const GLASS = "M104 92 L258 150 L318 250 L331 268 L357 276 L386 289 L432 380 L410 427 L114 424 L75 370 L83 340 L78 326 L5 215 Z";
 
-/** 앞에서 본 팬을 옆에서 본 모습: 얇은 틀 사이로 주황 날개가 비친다 */
-function EdgeFan({ x, y, w, h }: { x: number; y: number; w: number; h: number }): ReactNode {
+/** 날개 아래 틈으로 보이는 위 팬의 빨간 빛 */
+function TopFans(): ReactNode {
   return (
     <g>
-      <rect x={x} y={y} width={w} height={h} rx={2} fill="#121316" />
-      <rect x={x + 3} y={y + 4} width={w - 6} height={h - 8} fill={ORANGE} opacity={0.55} />
-      <rect x={x + 3} y={y + 4} width={w - 6} height={h - 8} fill="none" stroke="#ff3b2a" strokeWidth={1} opacity={0.5} />
-      <rect x={x} y={y} width={w} height={3} fill="#2a2c31" />
-      <rect x={x} y={y + h - 3} width={w} height={3} fill="#2a2c31" />
-    </g>
-  );
-}
-
-/** 뼈대 안쪽: 대각선 메인보드와 부품, 팬, 파워와 차폐판, 드라이브 칸 */
-function ConquerInside(): ReactNode {
-  return (
-    <g>
-      {/* 안쪽 어둠과 팬 빛 */}
-      <path d="M48 96 L72 84 L300 84 L362 134 L362 300 L334 344 L72 344 L48 324 Z" fill="#0c0d10" />
-
-      {/* 위 흡기 팬(뚜껑 아래) */}
-      <EdgeFan x={150} y={86} w={70} h={14} />
-      <EdgeFan x={226} y={86} w={70} h={14} />
-
-      {/* 대각선으로 세운 메인보드 */}
-      <g transform={CONQUER_TRAY}>
-        <rect x={-70} y={-86} width={140} height={172} fill="#202227" />
-        <rect x={-65} y={-81} width={130} height={162} rx={2} fill="#111215" />
-        {/* 뒤 I/O 덮개와 전원부 방열판 */}
-        <path d="M-65 -81 L-40 -81 L-40 -20 L-65 -12 Z" fill="#2c2e33" />
-        <rect x={-36} y={-78} width={58} height={14} fill="#26282c" />
-        <rect x={-36} y={-78} width={58} height={3} fill={FRAME_LIGHT} />
-        {/* CPU 쿨러: 타워 방열판과 팬 */}
-        <rect x={-30} y={-62} width={54} height={60} fill="#8e939b" />
-        {range(12).map((i) => (
-          <rect key={i} x={-30} y={-60 + i * 5} width={54} height={1.4} fill="#5e636b" />
-        ))}
-        <Fan cx={-3} cy={-32} r={24} frame="#141518" blade="#2a2c31" bladeEdge="#3f4249" blades={7} />
-        {/* 메모리 4개 */}
-        {range(4).map((i) => (
-          <rect key={i} x={32 + i * 7} y={-62} width={4} height={56} rx={1} fill="#2f3137" />
-        ))}
-        {/* 칩셋 방열판 */}
-        <rect x={20} y={28} width={36} height={30} fill="#26282c" />
-        <rect x={20} y={28} width={36} height={3} fill={FRAME_LIGHT} />
-        {/* 가로로 꽂은 그래픽카드: 옆면 덮개와 주황 띠 */}
-        <rect x={-62} y={4} width={164} height={22} rx={3} fill="#2a2c31" />
-        <rect x={-62} y={4} width={164} height={3} fill="#b8bdc4" />
-        <rect x={-50} y={18} width={140} height={2} fill={ORANGE} />
-        <rect x={-62} y={26} width={164} height={6} fill="#16171a" />
-        {/* 뒤 확장 슬롯 7개 */}
-        {range(7).map((i) => (
-          <rect key={i} x={-80} y={-6 + i * 12} width={14} height={8} rx={1} fill="#25272b" />
-        ))}
-      </g>
-
-      {/* 앞 흡기 팬 두 개(옆에서 본 모습) */}
-      <EdgeFan x={340} y={150} w={16} h={72} />
-      <EdgeFan x={340} y={228} w={16} h={72} />
-
-      {/* 뒤 아래 드라이브 칸 */}
-      <rect x={66} y={300} width={84} height={40} rx={2} fill="#17181c" stroke={FRAME_EDGE} strokeWidth={1} />
-      {range(3).map((i) => (
-        <rect key={i} x={72} y={305 + i * 12} width={72} height={8} rx={1} fill="#2a2c31" />
-      ))}
-
-      {/* 앞쪽 파워와 비스듬한 알루미늄 차폐판 */}
-      <rect x={236} y={302} width={98} height={42} rx={2} fill="#141518" />
-      <rect x={236} y={302} width={98} height={4} fill="#26282c" />
-      {range(9).map((i) => (
-        <rect key={i} x={244 + i * 10} y={312} width={5} height={26} rx={1} fill="#1f2125" />
-      ))}
-      <path d="M216 300 L344 272 L350 282 L224 310 Z" fill="#24262b" />
-      <path d="M216 300 L344 272 L345 275 L217 303 Z" fill={FRAME_LIGHT} />
-    </g>
-  );
-}
-
-/** 바깥 뼈대: 뒤·위·앞·바닥 알루미늄 테두리와 각진 절개부, 다리 */
-function ConquerFrame(): ReactNode {
-  return (
-    <g>
-      {/* 테두리: 바깥 윤곽에서 안쪽 창을 뺀다 */}
-      <path
-        fillRule="evenodd"
-        fill={FRAME}
-        stroke={FRAME_EDGE}
-        strokeWidth={1.2}
-        d="M24 92 L56 62 L316 62 L388 122 L388 318 L352 370 L56 370 L24 338 Z
-           M48 96 L72 84 L300 84 L362 134 L362 300 L334 344 L72 344 L48 324 Z"
-      />
-      {/* 뒤 기둥의 각진 절개부 */}
-      <path d="M30 120 L42 110 L42 160 L30 172 Z" fill="#0b0c0e" />
-      <path d="M30 196 L42 184 L42 260 L30 272 Z" fill="#0b0c0e" />
-      {/* 앞 기둥의 각진 절개부(팬 바람길) */}
-      <path d="M368 150 L382 140 L382 200 L368 212 Z" fill="#0b0c0e" />
-      <path d="M368 226 L382 214 L382 262 L368 274 Z" fill="#0b0c0e" />
-      {/* 바닥 띠의 절개부 */}
-      <path d="M150 352 L230 352 L222 362 L158 362 Z" fill="#0b0c0e" />
-      {/* 모서리 빛 */}
-      <path d="M24 92 L56 62 L316 62 L388 122" fill="none" stroke="#7d828b" strokeWidth={1.4} opacity={0.8} />
-
-      {/* 경첩으로 여는 위 뚜껑: 위 팬 위 절개부, 앞 비스듬한 면의 포트 */}
-      <path d="M52 54 L318 54 L396 118 L388 124 L314 64 L56 64 Z" fill="#202227" />
-      <path d="M52 54 L318 54 L396 118" fill="none" stroke="#8a8f98" strokeWidth={1.2} />
-      <rect x={156} y={57} width={134} height={4} rx={1} fill="#0b0c0e" />
-      <circle cx={64} cy={59} r={4} fill="#0e0f11" stroke={FRAME_LIGHT} strokeWidth={1} />
-
-      {/* 넓은 다리: 뒤와 앞, 뼈대와 유리를 함께 잡는다 */}
-      <path d="M8 368 L132 368 L124 384 L14 384 Z" fill={FRAME} stroke={FRAME_EDGE} strokeWidth={1} />
-      <path d="M262 368 L340 368 L398 368 L392 384 L270 384 Z" fill={FRAME} stroke={FRAME_EDGE} strokeWidth={1} />
-      <rect x={14} y={384} width={110} height={3} rx={1} fill="#0a0a0b" />
-      <rect x={270} y={384} width={122} height={3} rx={1} fill="#0a0a0b" />
+      <path d="M118 94 L240 126 L300 122 L372 146 L426 166 L428 188 L268 150 L126 116 Z" fill="#2a0c06" />
       {[
-        [40, 376],
-        [100, 376],
-        [292, 376],
-        [366, 376],
+        [166, 112],
+        [214, 126],
+        [318, 140],
+        [372, 156],
       ].map(([cx, cy]) => (
-        <circle key={cx} cx={cx} cy={cy} r={3} fill="#0d0e10" stroke={FRAME_LIGHT} strokeWidth={0.8} />
+        <ellipse key={cx} cx={cx} cy={cy} rx={22} ry={4} fill={FAN} opacity={0.55} transform={`rotate(16 ${cx} ${cy})`} />
       ))}
     </g>
   );
 }
 
-/** 짙은 5mm 강화유리: 귀퉁이 나사로 띄워 단다 */
-function ConquerGlass(): ReactNode {
+/** 유리 뒤의 검은 메인보드 트레이와 구멍 */
+function Tray(): ReactNode {
   return (
     <g>
-      <path
-        d="M42 98 L70 78 L302 78 L370 132 L370 304 L338 352 L70 352 L42 330 Z"
-        fill="#1b2431"
-        fillOpacity={0.22}
-        stroke="#a9b8c8"
-        strokeOpacity={0.5}
-        strokeWidth={1.3}
-      />
-      <path d="M88 82 L130 82 L62 320 L48 310 Z" fill="#ffffff" opacity={0.05} />
-      <path d="M150 82 L168 82 L96 348 L80 348 Z" fill="#ffffff" opacity={0.03} />
+      <path d="M70 140 L104 100 L130 112 L268 148 L330 244 L352 274 L385 281 L432 382 L412 420 L112 416 L52 262 Z" fill={BLACK} />
+      {/* 왼쪽 위 받침살 사이 구멍 */}
+      <path d="M82 142 L112 134 L110 178 L84 184 Z" fill={SEE} />
+      <path d="M52 192 L84 190 L74 204 L46 206 Z" fill={SEE} />
+      {/* 위 삼각 구멍 */}
+      <path d="M129 136 L166 138 L131 164 Z" fill={SEE} />
+      {/* 비스듬한 큰 CPU 구멍 */}
+      <path d="M70 222 L174 166 L222 236 L118 300 Z" fill={SEE} />
+      {/* 대각선으로 줄지은 긴 구멍 */}
+      <path d="M208 186 L222 182 L250 222 L238 236 Z" fill={SEE} />
+      <path d="M250 242 L266 238 L292 276 L280 290 Z" fill={SEE} />
+      <path d="M283 302 L298 296 L324 336 L312 350 Z" fill={SEE} />
+      {/* 가는 구멍 */}
       {[
-        [62, 96],
-        [296, 92],
-        [356, 300],
-        [62, 334],
+        [252, 186, 262, 200],
+        [270, 216, 280, 232],
+        [298, 254, 308, 268],
+        [318, 288, 330, 302],
+        [190, 300, 196, 312],
+      ].map(([x1, y1, x2, y2]) => (
+        <path key={`${x1}-${y1}`} d={`M${x1} ${y1} L${x2} ${y2}`} stroke={SEE} strokeWidth={4} strokeLinecap="round" />
+      ))}
+      {/* 아래쪽 마름모 구멍과 작은 구멍 */}
+      <path d="M354 362 L396 336 L412 370 L388 393 Z" fill={SEE} />
+      <path d="M326 388 L344 370 L370 391 Z" fill={SEE} />
+      <path d="M210 372 L240 352 L247 378 L216 378 Z" fill={SEE} />
+      <rect x={247} y={340} width={13} height={60} fill="#0c0d0f" />
+      {/* 케이블 구멍 점 */}
+      {[
+        [175, 300],
+        [186, 296],
+        [176, 322],
+        [190, 332],
+        [205, 318],
+        [215, 330],
+        [222, 342],
+        [140, 328],
+        [150, 345],
+        [158, 360],
+        [232, 300],
+        [262, 318],
+        [272, 336],
+        [292, 300],
+      ].map(([cx, cy]) => (
+        <ellipse key={`${cx}-${cy}`} cx={cx} cy={cy} rx={1.6} ry={2.6} fill={SEE} opacity={0.85} transform={`rotate(-30 ${cx} ${cy})`} />
+      ))}
+      {/* 왼쪽 아래 확장 슬롯: 물결 모양 받침과 슬롯 덮개 */}
+      <path d="M78 318 L96 312 L142 397 L126 402 Z" fill="#9a9ea5" opacity={0.55} />
+      {range(8).map((i) => (
+        <rect
+          key={i}
+          x={98 + i * 5.4}
+          y={326 + i * 9.6}
+          width={7}
+          height={3.2}
+          fill={SEE}
+          transform={`rotate(58 ${101 + i * 5.4} ${328 + i * 9.6})`}
+        />
+      ))}
+      {range(5).map((i) => (
+        <circle key={i} cx={86 + i * 4.6} cy={334 + i * 12} r={2} fill="#6c7077" />
+      ))}
+    </g>
+  );
+}
+
+/** 투명 강화유리: 왼쪽과 아래쪽이 뿌옇고, 오른쪽 가장자리는 흰 선 */
+function Glass(): ReactNode {
+  return (
+    <g>
+      <path d={GLASS} fill="#ffffff" opacity={0.05} />
+      {/* 뿌연 부분: 왼쪽 끝과 아래쪽에서 가장 진하고 오른쪽 위로 갈수록 맑아진다. 얇은 막을 겹쳐 번지게 한다 */}
+      {[
+        "M104 92 L190 124 L140 300 L210 372 L436 372 L410 427 L114 424 L75 370 L83 340 L78 326 L5 215 Z",
+        "M104 92 L168 116 L120 300 L180 384 L430 386 L410 427 L114 424 L75 370 L83 340 L78 326 L5 215 Z",
+        "M104 92 L146 108 L102 296 L156 396 L424 398 L410 427 L114 424 L75 370 L83 340 L78 326 L5 215 Z",
+        "M104 92 L126 100 L84 290 L134 406 L418 410 L410 427 L114 424 L75 370 L83 340 L78 326 L5 215 Z",
+        "M104 92 L110 96 L64 282 L116 414 L410 427 L114 424 L75 370 L83 340 L78 326 L5 215 Z",
+        "M96 104 L46 270 L100 420 L114 424 L75 370 L83 340 L78 326 L5 215 Z",
+      ].map((d) => (
+        <path key={d} d={d} fill="#f2f3f5" opacity={0.08} />
+      ))}
+      <path d={GLASS} fill="none" stroke="#a2a7af" strokeWidth={1.6} />
+      <path d="M258 150 L318 250 L331 268 L357 276 L386 289 L432 380" fill="none" stroke="#eef0f3" strokeWidth={1.8} />
+      <path d="M118 96 L258 150" stroke="#eef0f3" strokeWidth={1.8} />
+      {[
+        [109, 104],
+        [21, 214],
+        [372, 295],
       ].map(([cx, cy]) => (
         <g key={`${cx}-${cy}`}>
-          <circle cx={cx} cy={cy} r={6} fill="#0e0f11" />
-          <circle cx={cx} cy={cy} r={6} fill="none" stroke="#3d4046" strokeWidth={1} />
-          <circle cx={cx} cy={cy} r={2.2} fill="#2e3035" />
+          <circle cx={cx} cy={cy} r={8} fill="#2a2c30" />
+          <circle cx={cx} cy={cy} r={8} fill="none" stroke="#5c6068" strokeWidth={1.2} />
+          <path d={`M${(cx ?? 0) - 5} ${cy} L${(cx ?? 0) + 5} ${cy}`} stroke="#0c0d0f" strokeWidth={1.6} />
         </g>
       ))}
     </g>
   );
 }
 
-/** 유리 바깥에 겹쳐 단 두툼한 알루미늄 판: 앞 위를 덮는 후드, 뒤 날개, 앞 아래의 주황 판 */
-function ConquerSlabs(): ReactNode {
+/** 검은 알루미늄 날개와 앞 기둥 */
+function Shell(): ReactNode {
   return (
     <g>
-      {/* 앞 위 후드: 위 뚜껑에서 앞으로 꺾여 내려오는 각진 판 */}
-      <path d="M196 44 L322 44 L400 110 L400 214 L384 226 L378 140 L314 82 L208 82 Z" fill="#24262b" stroke={FRAME_EDGE} strokeWidth={1} />
-      <path d="M196 44 L322 44 L400 110 L392 116 L318 52 L202 52 Z" fill="#3a3d44" />
-      <path d="M196 44 L322 44 L400 110" fill="none" stroke="#9ba0a8" strokeWidth={1.4} />
-      <path d="M384 226 L378 140 L314 82 L208 82" fill="none" stroke="#000" strokeWidth={1.2} opacity={0.5} />
-      {/* 후드의 각진 절개부: 위 팬 바람길 */}
-      <path d="M232 60 L300 60 L310 70 L242 70 Z" fill="#0b0c0e" />
-      <path d="M330 78 L360 104 L360 120 L330 94 Z" fill="#0b0c0e" />
-      {/* 앞 포트: 후드 앞 비스듬한 면 */}
-      <g transform="translate(346 70) rotate(40.2)">
-        <rect x={0} y={-2} width={12} height={4} rx={1} fill="#0b0c0e" />
-        <rect x={16} y={-2} width={12} height={4} rx={1} fill="#0b0c0e" />
-        <circle cx={36} cy={0} r={2} fill="#0b0c0e" />
-        <circle cx={44} cy={0} r={2} fill="#0b0c0e" />
-      </g>
+      {/* 날개: 왼쪽 끝이 하늘로 솟고 오른쪽에서 꺾여 앞 기둥으로 내려온다 */}
+      <path
+        d="M84 52 L163 60 L178 68 L384 88 L412 127 L424 134 L464 164 L474 240 L490 402 L469 399 L438 240 L428 183 L420 166 L370 150 L300 127 L240 130 L146 99 L100 74 Z"
+        fill={BLACK}
+        stroke={BLACK_EDGE}
+        strokeWidth={1.2}
+      />
+      {/* 회색으로 보이는 윗면 */}
+      <path d="M84 52 L163 60 L178 68 L384 88 L412 127 L404 128 L386 101 L240 100 L100 74 Z" fill={WING_TOP} />
+      <path d="M84 52 L163 60 L178 68 L384 88" fill="none" stroke="#b9bcc1" strokeWidth={1.4} />
+      <path d="M100 74 L240 100 L386 101 L404 128" fill="none" stroke={WING_TOP_DARK} strokeWidth={1.4} />
+      <path d="M412 127 L424 134 L464 164" fill="none" stroke="#6d7077" strokeWidth={1.4} />
+      {/* 가운데 삼각 구멍 두 개: 안쪽 팬 빛 */}
+      <path d="M228 106 L252 104 L250 125 Z" fill={FAN} />
+      <path d="M258 108 L283 118 L262 127 Z" fill={FAN} />
+      <path d="M228 106 L252 104 L250 125 Z M258 108 L283 118 L262 127 Z" fill="none" stroke="#3a3c42" strokeWidth={1.6} />
+      {/* 앞 기둥 안쪽의 은색 모서리 */}
+      <path d="M428 183 L438 240 L469 399" fill="none" stroke="#c4c7cc" strokeWidth={3} />
+      {/* 앞 기둥의 삼각 격자 구멍 */}
       {[
-        [214, 74],
-        [372, 130],
-      ].map(([cx, cy]) => (
-        <circle key={cx} cx={cx} cy={cy} r={3.5} fill="#0e0f11" stroke={FRAME_LIGHT} strokeWidth={1} />
+        "M442 196 L462 204 L460 230 Z",
+        "M444 236 L464 236 L448 262 Z",
+        "M452 260 L466 244 L468 286 Z",
+        "M450 290 L468 296 L456 322 Z",
+        "M458 326 L472 306 L476 352 Z",
+        "M458 356 L476 362 L466 388 Z",
+      ].map((d) => (
+        <path key={d} d={d} fill={SEE} />
       ))}
-
-      {/* 뒤 날개: 뒤 기둥 바깥으로 비스듬히 튀어나온 판 */}
-      <path d="M6 176 L40 150 L48 150 L48 300 L40 310 L6 336 Z" fill="#202227" stroke={FRAME_EDGE} strokeWidth={1} />
-      <path d="M6 176 L40 150 L48 150 L14 178 L14 330 L6 336 Z" fill="#33363c" />
-      <path d="M22 196 L36 186 L36 230 L22 240 Z M22 256 L36 246 L36 290 L22 300 Z" fill="#0b0c0e" />
-
-      {/* 대비를 주는 주황 알루미늄 판: 앞 아래에서 앞 다리로 이어진다 */}
-      <path d="M296 354 L372 296 L400 296 L400 332 L356 384 L284 384 Z" fill={ORANGE} />
-      <path d="M296 354 L372 296 L400 296 L398 302 L374 302 L300 358 Z" fill="#ffb27a" />
-      <path d="M356 384 L400 332 L400 340 L362 386 Z" fill={ORANGE_DARK} />
-      <path d="M318 360 L362 326 L384 326 L340 360 Z" fill={ORANGE_DARK} opacity={0.7} />
-      <circle cx={386} cy={312} r={3.5} fill="#0e0f11" stroke={ORANGE_DARK} strokeWidth={1} />
+      {[
+        [138, 90],
+        [408, 142],
+      ].map(([cx, cy]) => (
+        <g key={`${cx}-${cy}`}>
+          <circle cx={cx} cy={cy} r={7.5} fill="#3b3e44" />
+          <circle cx={cx} cy={cy} r={7.5} fill="none" stroke="#6f737b" strokeWidth={1.2} />
+          <path d={`M${(cx ?? 0) - 5} ${cy} L${(cx ?? 0) + 5} ${cy}`} stroke="#15161a" strokeWidth={1.6} />
+        </g>
+      ))}
     </g>
   );
 }
 
-/** 상품 카드용 쿠거 CONQUER: 안을 채운 조립 PC와 주황 팬 빛 */
+/** 큰 주황 판: 왼쪽 아래가 계단처럼 잘리고 각진 구멍 세 개 */
+function OrangePanel(): ReactNode {
+  return (
+    <g>
+      <path d="M272 145 L427 182 L468 398 L437 380 L397 300 L383 279 L349 272 L326 240 L266 154 Q264 147 272 145 Z" fill={ORANGE} />
+      {/* 위는 붉고 아래로 갈수록 밝은 주황 */}
+      <path d="M272 145 L427 182 L432 210 L290 176 L266 154 Q264 147 272 145 Z" fill={ORANGE_DEEP} opacity={0.6} />
+      <path d="M440 260 L468 398 L437 380 L397 300 L420 290 Z" fill={ORANGE_LIGHT} opacity={0.7} />
+      <path d="M427 182 L468 398" fill="none" stroke="#ffb36b" strokeWidth={1.4} />
+      {/* 각진 구멍 */}
+      <path d="M282 155 L304 148 L316 156 L319 172 Z" fill={SEE} stroke="#1a1b1e" strokeWidth={1.6} strokeLinejoin="round" />
+      <path d="M326 156 L375 177 L349 187 L330 179 Z" fill={SEE} stroke="#1a1b1e" strokeWidth={1.6} strokeLinejoin="round" />
+      <path d="M360 192 L390 182 L417 195 L421 221 Z" fill={SEE} stroke="#1a1b1e" strokeWidth={1.6} strokeLinejoin="round" />
+      {[
+        [310, 203],
+        [340, 249],
+      ].map(([cx, cy]) => (
+        <circle key={cx} cx={cx} cy={cy} r={2.4} fill="#4a2a1a" />
+      ))}
+    </g>
+  );
+}
+
+/** 유리를 잡는 회색 받침과 얇은 검은 다리 */
+function Feet(): ReactNode {
+  return (
+    <g>
+      {[
+        { bracket: "M112 425 L150 400 L206 432 L112 432 Z", plate: "M93 441 L205 431 L200 445 L98 445 Z", screw: [150, 414] },
+        { bracket: "M340 431 L404 400 L436 418 L446 440 Z", plate: "M339 431 L448 441 L442 445 L345 445 Z", screw: [404, 413] },
+      ].map(({ bracket, plate, screw }) => (
+        <g key={plate}>
+          <path d={bracket} fill="#7d8087" opacity={0.75} />
+          <path d={plate} fill={BLACK} stroke={BLACK_EDGE} strokeWidth={1} />
+          <circle cx={screw[0]} cy={screw[1]} r={7.5} fill="#2a2c30" stroke="#5c6068" strokeWidth={1.2} />
+        </g>
+      ))}
+    </g>
+  );
+}
+
+/** 상품 카드용 쿠거 CONQUER */
 export function cougarConquer(): ReactNode {
   return (
-    <g transform="translate(5 -2) scale(0.47)">
-      <ellipse cx={200} cy={390} rx={196} ry={7} fill="#000" opacity={0.45} />
-      <ConquerInside />
-      <ConquerFrame />
-      <ConquerGlass />
-      <ConquerSlabs />
+    <g transform="translate(3.5 12) scale(0.39)">
+      <ellipse cx={270} cy={448} rx={210} ry={6} fill="#000" opacity={0.45} />
+      <TopFans />
+      <Tray />
+      <Glass />
+      <Shell />
+      <OrangePanel />
+      <Feet />
     </g>
   );
 }
