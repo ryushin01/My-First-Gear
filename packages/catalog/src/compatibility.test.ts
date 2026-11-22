@@ -50,6 +50,13 @@ describe("checkBuild", () => {
     expect(tall.some((i) => i.parts.join() === "cooler,case")).toBe(false); // 168 < 215
   });
 
+  it("쿠거 CONQUER에는 기본 구성이 들어가고, 쿨러 높이는 190mm까지", () => {
+    expect(checkBuild({ ...goodBuild, case: p("cougar-conquer") })).toEqual([]);
+    const conquer = p("cougar-conquer");
+    const low = { ...conquer, compat: { ...conquer.compat!, maxCoolerHeightMm: 150 } } as typeof goodBuild.case;
+    expect(checkBuild({ ...goodBuild, cooler: p("noctua-nh-d15-g2"), case: low }).some((i) => i.parts.join() === "cooler,case")).toBe(true);
+  });
+
   it("파워가 예상 소비 전력보다 낮으면 오류, 여유가 적으면 주의", () => {
     expect(estimateWatts(goodBuild)).toBe(100 + 120 + 300);
     expect(recommendedWatts(goodBuild)).toBe(750);
@@ -64,6 +71,7 @@ describe("CEB 워크스테이션 보드", () => {
     const boardIssue = (slug: string) => checkBuild({ mainboard: board, case: p(slug) }).some((i) => i.parts.join() === "mainboard,case");
     expect(boardIssue("antec-torque")).toBe(false);
     expect(boardIssue("cougar-conquer-2")).toBe(false);
+    expect(boardIssue("cougar-conquer")).toBe(true); // 첫 CONQUER는 ATX까지
     expect(boardIssue("cooler-master-nr200p")).toBe(true);
   });
 

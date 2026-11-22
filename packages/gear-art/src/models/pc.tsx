@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Fan, Metal, Perforation, Shadow, range } from "./parts";
+import { cougarConquer } from "./conquer";
 import { antecTorque } from "./torque";
 
 /* ───────────── CPU: 위에서 본 모습 ───────────── */
@@ -413,6 +414,7 @@ export const pcModels: Record<string, () => ReactNode> = {
   "corsair-sf750": () => psu({ w: 100, body: "#202125", grille: "#6a6d74", label: "#9fa3aa" }),
   "micronics-classic-ii-600": () => psu({ w: 128, body: "#26272b", grille: "#4f5258", label: "#7c8088" }),
   "antec-torque": antecTorque,
+  "cougar-conquer": cougarConquer,
   "fractal-north": north,
   "cooler-master-nr200p": nr200p,
   "thermalright-peerless-assassin-120-se": () => dualTower({ fanFrame: "#141416", fanBlade: "#2a2a2f", fanEdge: "#3e3e45" }),
