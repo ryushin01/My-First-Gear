@@ -469,6 +469,19 @@ export const vFeed: PlannerFeed = {
       "cable": 180
     },
     {
+      "id": "cougar-conquer",
+      "name": "CONQUER 오픈 프레임 케이스",
+      "brand": "COUGAR",
+      "kind": "pc",
+      "category": "computing",
+      "layer": "surface",
+      "width": 25.5,
+      "depth": 68.5,
+      "watts": 550,
+      "wattsBasis": "estimate",
+      "cable": 180
+    },
+    {
       "id": "bestpiece-mattz-1800",
       "name": "모션데스크 매츠 1800 (블랙 스왈로우)",
       "brand": "Bestpiece",
