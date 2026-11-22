@@ -12,6 +12,8 @@ const securityHeaders = [
 
 // 어드민은 요청마다 DB를 읽는 동적 화면이라 Cache Components를 쓰지 않는다.
 const nextConfig: NextConfig = {
+  // next dev가 AGENTS.md에 영어 에이전트 안내 블록을 넣지 않게 합니다. 같은 내용은 AGENTS.md에 한국어로 적었습니다.
+  agentRules: false,
   poweredByHeader: false,
   transpilePackages: ["@mfg/catalog", "@mfg/db", "@mfg/hooks"],
   async headers() {
