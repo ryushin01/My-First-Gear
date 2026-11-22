@@ -71,6 +71,7 @@ export const productNamesEn: Readonly<Record<string, string>> = {
   "corsair-sf750": "Corsair SF750 PLATINUM",
   "micronics-classic-ii-600": "Micronics Classic II 600W",
   "antec-torque": "Antec Torque",
+  "cougar-conquer": "COUGAR CONQUER",
   "fractal-north": "Fractal Design North",
   "cooler-master-nr200p": "Cooler Master NR200P",
   "cougar-conquer-2": "COUGAR CONQUER 2",
