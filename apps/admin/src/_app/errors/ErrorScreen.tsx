@@ -12,7 +12,7 @@ export function ErrorScreen({ error, retry }: { error: unknown; retry: () => voi
   const digest = error instanceof Error && "digest" in error ? String((error as Error & { digest?: string }).digest ?? "") : "";
 
   return (
-    <AdminShell title="화면을 그리지 못했습니다">
+    <AdminShell title="화면을 그리지 못했습니다" label="Error">
       <p className="mb-4">잠시 연결이 끊겼거나 문제가 생겼습니다. 다시 시도하거나 대시보드로 돌아가 주세요.</p>
       {digest && <p className="mb-4 is-size-7 has-text-grey-dark">오류 식별자: {digest}</p>}
       <div className="buttons">

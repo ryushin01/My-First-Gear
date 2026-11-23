@@ -1,36 +1,819 @@
-/* Bulma 기본 스타일 외에 접근성에 꼭 필요한 것만 더한다. */
+/*
+ * 어드민 테마: 점 격자 흰 바탕, 파랑 한 가지(#005a8e), 왼쪽 고정 세로 메뉴, 중괄호 라벨, 계단 밑줄,
+ * 손으로 그은 타원 버튼, 파란 면. 값은 레퍼런스 화면에서 계산된 CSS를 그대로 옮겼다.
+ * 사용자 지시로 이번 개편 화면은 글자 대비(4.5:1) 기준을 적용하지 않는다(키보드·초점·레이블은 그대로 지킨다).
+ */
+:root {
+  --sk-blue: #005a8e;
+  --sk-white: #fff;
+  --sk-gray: #f6f6f6;
+  --sk-dot: rgb(0 90 142 / 20%);
+  --sk-line: rgb(0 90 142 / 20%);
+  --sk-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --sk-ff: var(--ff-latin), var(--ff-ko), "Hiragino Sans", "Apple SD Gothic Neo", system-ui, sans-serif;
+  --sk-ff-ko: var(--ff-ko), "Apple SD Gothic Neo", "Hiragino Sans", system-ui, sans-serif;
+  --sk-side-w: 300px;
+  --sk-gutter: 80px;
+
+  /* Bulma 변수 */
+  --bulma-family-primary: var(--sk-ff-ko);
+  --bulma-radius-small: 0;
+  --bulma-radius: 0;
+  --bulma-radius-medium: 0;
+  --bulma-radius-large: 0;
+  --bulma-link-h: 202deg;
+  --bulma-link-s: 100%;
+  --bulma-link-l: 28%;
+  --bulma-text: var(--sk-blue);
+  --bulma-text-strong: var(--sk-blue);
+  --bulma-scheme-main: transparent;
+  --bulma-border: var(--sk-line);
+  scrollbar-gutter: stable;
+}
+
+html,
+body {
+  background: var(--sk-white);
+}
+body {
+  color: var(--sk-blue);
+  font-family: var(--sk-ff-ko);
+  font-weight: 400;
+}
+/* 화면에 고정된 점 격자(2px 점, 18px 간격) */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-color: var(--sk-white);
+  background-image: radial-gradient(circle at 1px 1px, var(--sk-dot) 0 1px, transparent 1px);
+  background-size: 18px 18px;
+  pointer-events: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--sk-blue);
+  outline-offset: 3px;
+}
+.sk-footer :focus-visible,
+.sk-drawer :focus-visible,
+.sk-stats :focus-visible {
+  outline-color: var(--sk-white);
+}
+
 .skip-link {
   position: absolute;
   left: 0.5rem;
-  top: -3rem;
+  top: -4rem;
   z-index: 100;
-  padding: 0.5rem 0.75rem;
-  background: #fff;
-  color: #000;
+  padding: 0.75rem 1rem;
+  background: var(--sk-blue);
+  color: var(--sk-white);
 }
 .skip-link:focus {
   top: 0.5rem;
 }
-.admin-aside {
-  min-width: 13rem;
+
+/* ── 공통 조각 ── */
+.sk-label {
+  margin: 0;
+  color: var(--sk-blue);
+  font-family: var(--sk-ff);
+  font-size: max(1rem, 12.8px);
+  font-weight: 300;
+  line-height: 1.1875;
 }
-@media (max-width: 768px) {
-  .columns.is-mobile-wrap {
+/* 중괄호는 장식이라 보조기기 이름에서 뺀다(대체 텍스트 "") */
+.sk-label--braced::before {
+  content: "{ ";
+  content: "{ " / "";
+}
+.sk-label--braced::after {
+  content: " }";
+  content: " }" / "";
+}
+.sk-label--white {
+  color: var(--sk-white);
+}
+
+/* 손으로 그은 타원 버튼: 글자와 화살표 뒤에 타원이 깔리고, 마우스를 올리면 흐려진다 */
+.sk-btn {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  column-gap: 0.9375rem;
+  justify-content: flex-end;
+  align-items: center;
+  width: 150px;
+  min-block-size: 48px;
+  padding: 0 1.375rem 0 0;
+  border: 0;
+  background: none;
+  color: var(--sk-blue);
+  font-family: var(--sk-ff);
+  font-size: 1rem;
+  font-weight: 300;
+  line-height: 1.25;
+  cursor: pointer;
+  transition: opacity 0.3s;
+}
+.sk-btn:hover {
+  opacity: 0.7;
+}
+.sk-btn__text,
+.sk-arrow {
+  position: relative;
+  z-index: 1;
+  flex-shrink: 0;
+}
+.sk-arrow {
+  width: 0.75rem;
+  height: auto;
+}
+.sk-outline {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: -1;
+  width: 150px;
+  height: auto;
+  translate: -50% -50%;
+}
+
+/* ── 틀: 왼쪽 고정 메뉴 + 본문 ── */
+.sk-side {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 10;
+  width: var(--sk-side-w);
+  padding: 35px 0 0 var(--sk-gutter);
+  pointer-events: none;
+}
+.sk-side > * {
+  pointer-events: auto;
+}
+.sk-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  width: max-content;
+  color: var(--sk-blue);
+  transition: opacity 0.3s;
+}
+a.sk-logo:hover {
+  opacity: 0.5;
+  color: var(--sk-blue);
+}
+.sk-logo__mark {
+  width: 36px;
+  height: 36px;
+}
+.sk-logo__type {
+  display: grid;
+  justify-items: start;
+  font-family: var(--sk-ff);
+}
+.sk-logo__name {
+  font-size: 1.5rem;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.02em;
+}
+.sk-logo__line {
+  width: 74px;
+  height: auto;
+  margin-top: 2px;
+}
+.sk-logo__sub {
+  margin-top: 4px;
+  font-size: 0.5625rem;
+  font-weight: 700;
+  line-height: 1;
+}
+.sk-side__nav {
+  margin-top: 52px;
+}
+.sk-side__mobile {
+  display: none;
+}
+
+.sk-sidenav__list {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sk-sidenav__link {
+  display: flex;
+  align-items: center;
+  gap: 1.125rem;
+  min-height: 24px;
+  color: var(--sk-blue);
+  text-decoration: none;
+}
+.sk-sidenav__link:hover {
+  color: var(--sk-blue);
+}
+.sk-sidenav__dot {
+  flex-shrink: 0;
+  width: 0.375rem;
+  height: 0.375rem;
+  border-radius: 50%;
+  background-color: currentColor;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.sk-sidenav__text {
+  display: inline-grid;
+  font-family: var(--sk-ff);
+  font-size: 1rem;
+  font-weight: 300;
+  line-height: 1.4375;
+  letter-spacing: 0.08em;
+  transition: font-weight 0.3s;
+}
+/* 굵어져도 폭이 흔들리지 않도록 굵은 글자 폭을 미리 잡아 둔다 */
+.sk-sidenav__text::after {
+  content: attr(data-text);
+  content: attr(data-text) / "";
+  height: 0;
+  visibility: hidden;
+  overflow: hidden;
+  font-weight: 700;
+  user-select: none;
+}
+.sk-sidenav__link.is-current .sk-sidenav__dot {
+  opacity: 1;
+}
+.sk-sidenav__link.is-current .sk-sidenav__text,
+.sk-sidenav__link:hover .sk-sidenav__text {
+  font-weight: 700;
+}
+
+.sk-copyright {
+  position: absolute;
+  top: 646px;
+  left: var(--sk-gutter);
+  margin: 0;
+  color: var(--sk-blue);
+  font-family: var(--sk-ff);
+  font-size: 0.75rem;
+  font-weight: 300;
+  line-height: 1.25;
+  letter-spacing: 0.08em;
+}
+@media (max-height: 720px) {
+  .sk-copyright {
+    top: auto;
+    bottom: 24px;
+  }
+}
+
+.sk-body {
+  position: relative;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+.sk-logout {
+  position: absolute;
+  top: 35px;
+  right: var(--sk-gutter);
+  z-index: 5;
+}
+.sk-main {
+  flex: 1;
+  min-width: 0;
+  padding: 120px var(--sk-gutter) 120px var(--sk-side-w);
+}
+.sk-main:focus {
+  outline: none;
+}
+.sk-main:focus-visible {
+  outline: 2px solid var(--sk-blue);
+  outline-offset: -4px;
+}
+.sk-head {
+  max-width: 1061px;
+  margin-bottom: 64px;
+}
+.sk-title {
+  margin: 48px 0 0;
+  color: var(--sk-blue);
+  font-family: var(--sk-ff-ko);
+  font-size: 56px;
+  font-weight: 500;
+  line-height: 1.23;
+  letter-spacing: -0.06em;
+  overflow-wrap: anywhere;
+}
+.sk-title__line {
+  display: block;
+  width: 164px;
+  height: auto;
+  margin-top: 20px;
+}
+.sk-title__en {
+  margin-top: 12px;
+  font-family: var(--sk-ff);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.sk-content {
+  max-width: 1061px;
+  font-size: 1rem;
+  line-height: 1.5;
+  letter-spacing: 0.08em;
+}
+
+/* 차례로 떠오름: 0.6s, 아래에서 10px */
+@keyframes sk-fade-in {
+  from {
+    opacity: 0;
+    translate: 0 10px;
+  }
+}
+.sk-fade {
+  animation: sk-fade-in 0.6s var(--sk-ease) both;
+}
+.sk-fade--2 {
+  animation-delay: 0.1s;
+}
+.sk-fade--3 {
+  animation-delay: 0.2s;
+}
+
+/* ── 파란 면: 대시보드 수치 ── */
+.sk-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 48px 40px;
+  margin: 0 calc(-1 * var(--sk-gutter)) 80px -40px;
+  padding: 64px var(--sk-gutter) 64px 40px;
+  list-style: none;
+  background: var(--sk-blue);
+  color: var(--sk-white);
+}
+.sk-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.sk-stat__no {
+  font-family: var(--sk-ff);
+  font-size: 1rem;
+  font-weight: 300;
+  line-height: 1.25;
+}
+.sk-stat__value {
+  font-size: 56px;
+  font-weight: 500;
+  line-height: 1.23;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.sk-stat__value a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.15em;
+  transition: opacity 0.3s;
+}
+.sk-stat__value a:hover {
+  opacity: 0.7;
+  color: inherit;
+}
+.sk-stat__label {
+  font-size: 1rem;
+  line-height: 1.5;
+  letter-spacing: 0.08em;
+}
+
+/* ── 바닥글: 파란 면 ── */
+.sk-footer {
+  display: grid;
+  gap: 24px;
+  padding: 80px var(--sk-gutter) 96px var(--sk-side-w);
+  background: var(--sk-blue);
+  color: var(--sk-white);
+}
+.sk-footer__lead {
+  font-size: 2rem;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: -0.04em;
+}
+.sk-footer__text {
+  font-size: 1rem;
+  line-height: 1.5;
+  letter-spacing: 0.08em;
+}
+
+/* ── Bulma 요소 겉모습 ── */
+.title {
+  color: var(--sk-blue);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+.title.is-5,
+.title.is-6 {
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+  font-size: 1.5rem;
+  line-height: 1.4;
+}
+.title.is-5::after,
+.title.is-6::after {
+  content: "";
+  width: 82px;
+  height: 6px;
+  background:
+    linear-gradient(currentColor 0 0) 0 100% / 26px 1.5px no-repeat,
+    linear-gradient(currentColor 0 0) 26px 50% / 20px 1.5px no-repeat,
+    linear-gradient(currentColor 0 0) 46px 0 / 36px 1.5px no-repeat;
+}
+.subtitle,
+.heading,
+.label,
+.menu-label,
+.help {
+  color: var(--sk-blue);
+}
+.heading,
+.label {
+  font-family: var(--sk-ff);
+  font-size: 0.875rem;
+  font-weight: 300;
+  letter-spacing: 0.08em;
+}
+a {
+  color: var(--sk-blue);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  transition: opacity 0.3s;
+}
+a:hover {
+  color: var(--sk-blue);
+  opacity: 0.7;
+}
+.sk-sidenav a,
+.sk-logo,
+.tabs a,
+a.button,
+a.sk-btn {
+  text-decoration: none;
+}
+.sk-sidenav__link:hover,
+.tabs a:hover {
+  opacity: 1;
+}
+.box {
+  background: var(--sk-white);
+  border: 1px solid var(--sk-blue);
+  border-radius: 0;
+  box-shadow: none;
+}
+.content,
+p,
+li {
+  letter-spacing: 0.08em;
+}
+
+/* 버튼: 둥근 알약 모양. 채운 버튼은 파랑, 나머지는 파란 테두리 */
+.button {
+  min-height: 44px;
+  padding: 0 1.375rem;
+  border: 1px solid var(--sk-blue);
+  border-radius: 999px;
+  background: var(--sk-white);
+  color: var(--sk-blue);
+  font-family: var(--sk-ff);
+  font-size: 1rem;
+  font-weight: 300;
+  line-height: 1.25;
+  transition: opacity 0.3s;
+}
+.button:hover,
+.button:focus {
+  border-color: var(--sk-blue);
+  color: var(--sk-blue);
+  opacity: 0.7;
+}
+.button.is-small {
+  min-height: 36px;
+  padding: 0 1rem;
+  font-size: 0.875rem;
+}
+.button.is-dark,
+.button.is-link,
+.button.is-primary {
+  background: var(--sk-blue);
+  border-color: var(--sk-blue);
+  color: var(--sk-white);
+}
+.button.is-dark:hover,
+.button.is-link:hover,
+.button.is-primary:hover,
+.button.is-dark:focus,
+.button.is-link:focus,
+.button.is-primary:focus {
+  color: var(--sk-white);
+}
+.button.is-loading::after {
+  border-color: transparent transparent currentColor currentColor;
+}
+
+.input,
+.textarea,
+.select select {
+  border: 1px solid var(--sk-line);
+  border-radius: 0;
+  background: var(--sk-white);
+  box-shadow: none;
+  color: var(--sk-blue);
+  letter-spacing: 0.04em;
+}
+.input::placeholder,
+.textarea::placeholder {
+  color: rgb(0 90 142 / 50%);
+}
+.input:hover,
+.textarea:hover,
+.select select:hover {
+  border-color: rgb(0 90 142 / 50%);
+}
+.input:focus,
+.textarea:focus,
+.select select:focus {
+  border-color: var(--sk-blue);
+  box-shadow: none;
+}
+.select:not(.is-multiple):not(.is-loading)::after {
+  border-color: var(--sk-blue);
+}
+
+/* 표: 흰 판 위 파란 글자, 가는 파란 선 */
+.table-container {
+  background: var(--sk-white);
+}
+.table {
+  --bulma-table-striped-row-even-background-color: var(--sk-gray);
+  --bulma-table-row-hover-background-color: var(--sk-gray);
+  --bulma-table-color: var(--sk-blue);
+  --bulma-table-cell-heading-color: var(--sk-blue);
+  --bulma-table-head-cell-color: var(--sk-blue);
+  background: var(--sk-white);
+  color: var(--sk-blue);
+}
+.table thead th {
+  white-space: nowrap;
+  font-family: var(--sk-ff);
+  font-size: 0.875rem;
+  font-weight: 300;
+  border-bottom: 1px solid var(--sk-blue);
+}
+/* 표 안은 자간을 기본으로 두어 좁은 화면에서도 기존 폭 안에 들어가게 한다 */
+.table,
+.table * {
+  letter-spacing: normal;
+}
+.table td,
+.table th {
+  border-color: var(--sk-line);
+  vertical-align: middle;
+  color: var(--sk-blue);
+}
+
+/* 탭: 지금 탭 앞에 점, 굵게 */
+.tabs ul {
+  border-bottom-color: var(--sk-line);
+}
+.tabs a {
+  gap: 8px;
+  min-height: 44px;
+  border-bottom: 0;
+  color: var(--sk-blue);
+  font-weight: 300;
+}
+.tabs a::before {
+  content: "";
+  width: 0.375rem;
+  height: 0.375rem;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.tabs a:hover {
+  color: var(--sk-blue);
+  font-weight: 700;
+}
+.tabs li.is-active a {
+  color: var(--sk-blue);
+  font-weight: 700;
+}
+.tabs li.is-active a::before {
+  opacity: 1;
+}
+
+/* 태그: 파란 테두리 알약, 품절·주의는 파랑으로 채운다 */
+.tag {
+  border: 1px solid var(--sk-blue);
+  border-radius: 999px;
+  background: var(--sk-white);
+  color: var(--sk-blue);
+  font-family: var(--sk-ff);
+  font-weight: 400;
+}
+.tag.is-danger,
+.tag.is-warning:not(.is-light) {
+  background: var(--sk-blue);
+  color: var(--sk-white);
+}
+
+.breadcrumb a {
+  color: var(--sk-blue);
+  font-family: var(--sk-ff);
+  font-weight: 300;
+}
+
+/* ── 좁은 화면: 위쪽 머리글 + 파란 서랍 메뉴 ── */
+.sk-menu-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-family: var(--sk-ff);
+  font-size: 1rem;
+  font-weight: 300;
+  cursor: pointer;
+  transition: opacity 0.3s;
+}
+.sk-menu-toggle:hover {
+  opacity: 0.7;
+}
+.sk-menu-toggle__bars {
+  display: grid;
+  gap: 6px;
+  width: 24px;
+}
+.sk-menu-toggle__bars span {
+  height: 1px;
+  background: currentColor;
+}
+.sk-menu-toggle__x {
+  position: relative;
+  width: 18px;
+  height: 18px;
+}
+.sk-menu-toggle__x::before,
+.sk-menu-toggle__x::after {
+  content: "";
+  position: absolute;
+  inset: 50% 0 auto;
+  height: 1px;
+  background: currentColor;
+  rotate: 45deg;
+}
+.sk-menu-toggle__x::after {
+  rotate: -45deg;
+}
+.sk-drawer {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 1.5rem;
+  border: 0;
+  background: var(--sk-blue);
+  color: var(--sk-white);
+}
+.sk-drawer[open] {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+  animation: sk-fade-in 0.6s var(--sk-ease);
+}
+.sk-drawer::backdrop {
+  background: rgb(0 90 142 / 50%);
+}
+.sk-drawer__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.sk-drawer__title {
+  color: var(--sk-white);
+}
+.sk-drawer .sk-sidenav__list {
+  gap: 1.03125rem;
+}
+.sk-drawer .sk-sidenav__link,
+.sk-drawer .sk-sidenav__link:hover {
+  color: var(--sk-white);
+}
+.sk-drawer .sk-sidenav__text {
+  font-size: 1.125rem;
+}
+.sk-drawer .sk-copyright {
+  position: static;
+  margin-top: auto;
+  color: var(--sk-gray);
+}
+
+@media (max-width: 767.9px) {
+  :root {
+    --sk-gutter: 1.5rem;
+  }
+  .sk-side {
+    position: sticky;
+    top: 0;
+    inset: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: auto;
+    height: 5.5rem;
+    padding: 0 var(--sk-gutter);
+    background: rgb(255 255 255 / 90%);
+    pointer-events: auto;
+  }
+  .sk-side__nav,
+  .sk-side > .sk-copyright {
+    display: none;
+  }
+  .sk-side__mobile {
     display: block;
   }
-}
-.admin-aside {
-  min-height: calc(100dvh - 3.25rem);
-}
-@media (max-width: 768px) {
-  .admin-aside {
-    min-height: 0;
+  .sk-logout {
+    position: static;
+    align-self: flex-end;
+    margin: 1rem var(--sk-gutter) 0;
+  }
+  .sk-main {
+    padding: 2rem var(--sk-gutter) 5rem;
+  }
+  .sk-head {
+    margin-bottom: 40px;
+  }
+  .sk-title {
+    margin-top: 24px;
+    font-size: 36px;
+  }
+  .sk-stats {
+    margin-inline: calc(-1 * var(--sk-gutter));
+    padding: 48px var(--sk-gutter);
+  }
+  .sk-stat__value {
+    font-size: 40px;
+  }
+  .sk-footer {
+    padding: 56px var(--sk-gutter) 72px;
+  }
+  .sk-footer__lead {
+    font-size: 1.5rem;
   }
 }
-/* 본문 열이 표·탭 내용만큼 넓어져 화면을 넘지 않게 한다 (표는 .table-container 안에서 스크롤) */
-.admin-main {
-  min-width: 0;
+
+/* ── 로그인 ── */
+.sk-login {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 3rem 1.5rem;
 }
+.sk-login__inner {
+  width: 100%;
+  max-width: 28rem;
+}
+.sk-logo--login {
+  margin-bottom: 48px;
+}
+.sk-login .sk-title {
+  margin-top: 24px;
+  font-size: clamp(2rem, 6vw, 3rem);
+}
+.sk-login__lead {
+  margin: 16px 0 32px;
+  line-height: 1.5;
+}
+.sk-login .box {
+  padding: 2rem;
+}
+
 /*
  * 셀렉트 화살표: 오른쪽 끝과 화살표 사이를 왼쪽 끝과 글자 사이(테두리 + 안쪽 여백 = .75em)와 같게 둔다(전역 기준).
  * Bulma 화살표는 .625em 상자를 45도 돌린 것이라 보이는 폭이 약 .88em이고, 상자 가운데가 .88em/2 안쪽에 있다.
@@ -41,4 +824,111 @@
 }
 .select select:not([multiple]) {
   padding-inline-end: 2.25em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* 파란 면 위에 걸친 고정 메뉴 항목은 흰색(0.3s로 바뀜) */
+.sk-side [data-tone] {
+  transition:
+    color 0.3s,
+    opacity 0.3s;
+}
+.sk-side [data-tone][data-over-blue],
+.sk-side [data-tone][data-over-blue]:hover {
+  color: var(--sk-white);
+}
+.sk-side .sk-logo[data-over-blue] .sk-logo__mark {
+  filter: brightness(0) invert(1);
+}
+.sk-side [data-tone][data-over-blue]:focus-visible {
+  outline-color: var(--sk-white);
+}
+
+/* 데모 비밀번호 같은 코드 글자 */
+code {
+  background: var(--sk-gray);
+  color: var(--sk-blue);
+}
+
+/* ── 세로 메뉴 오른쪽의 원: 둘레 글자가 25초에 한 바퀴 돈다 ── */
+.sk-ball {
+  position: relative;
+  display: block;
+  width: 110px;
+  aspect-ratio: 1 / 1;
+  margin: 48px 0 0 14px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--sk-blue);
+  cursor: pointer;
+  isolation: isolate;
+}
+.sk-ball__svg {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 138px;
+  height: 138px;
+  translate: -50% -50%;
+  overflow: visible;
+  pointer-events: none;
+}
+.sk-ball__outer {
+  fill: rgb(230 238 244 / 40%);
+}
+.sk-ball__inner {
+  fill: #e6eef4;
+}
+.sk-ball__ring {
+  transform-origin: 0 0;
+  animation: sk-rotate 25s linear infinite;
+}
+.sk-ball__text {
+  fill: var(--sk-blue);
+  font-family: var(--ff-latin), sans-serif;
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+}
+.sk-ball__dot {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 6px;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  background: var(--sk-blue);
+  translate: -50% -50%;
+  transition: width 0.3s var(--sk-ease);
+}
+.sk-ball:focus-visible {
+  outline-offset: 16px;
+}
+@keyframes sk-rotate {
+  to {
+    rotate: 360deg;
+  }
+}
+.sk-content:focus {
+  outline: none;
+}
+@media (max-width: 767.9px) {
+  .sk-ball {
+    width: 64px;
+    margin: 32px 0 0 8px;
+  }
+  .sk-ball__svg {
+    width: 80px;
+    height: 80px;
+  }
 }

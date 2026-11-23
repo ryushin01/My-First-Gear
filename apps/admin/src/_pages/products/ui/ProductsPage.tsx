@@ -18,7 +18,7 @@ export async function ProductsPage({ searchParams }: ProductsPageProps) {
   const rows = products.filter((p) => !current || p.categoryId === current);
 
   return (
-    <AdminShell title="상품 판매 정보">
+    <AdminShell title="상품 판매 정보" label="Products">
       <p className="mb-4">
         상품 설명과 사양은 코드(카탈로그)에서 관리하고, 여기서는 가격, 재고, 추천, 노출만 바꿉니다. 저장하면 쇼핑몰에 바로 반영됩니다.
       </p>

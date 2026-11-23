@@ -20,7 +20,7 @@ export async function OrderDetailPage({ params }: OrderDetailProps) {
   if (!order) notFound();
 
   return (
-    <AdminShell title={`주문 ${order.id}`}>
+    <AdminShell title={`주문 ${order.id}`} label="Order">
       <nav className="breadcrumb" aria-label="현재 위치">
         <ul>
           <li>

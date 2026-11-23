@@ -10,7 +10,7 @@ export async function MembersPage() {
   await connection();
   const members = await listMembers(getDb());
   return (
-    <AdminShell title="회원">
+    <AdminShell title="회원" label="Members">
       <p className="mb-4">가상 데이터입니다. 데모 회원과 방문자가 가입한 회원은 매일 새벽 초기화됩니다.</p>
       <div className="table-container">
         <table className="table is-fullwidth is-striped">

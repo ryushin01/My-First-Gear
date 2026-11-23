@@ -12,7 +12,7 @@ export async function ConsultsPage() {
   await connection(); // 요청마다 DB를 읽는다
   const consults = await listConsults(getDb());
   return (
-    <AdminShell title="구매 상담">
+    <AdminShell title="구매 상담" label="Consults">
       {consults.length === 0 ? (
         <p>상담 신청이 없습니다.</p>
       ) : (
