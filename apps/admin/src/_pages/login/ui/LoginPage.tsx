@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
-import { StepLine } from "@/shared/ui";
+import { BrandLogo, StepLine } from "@/shared/ui";
 import { DEMO_PASSWORD_HINT, LoginForm } from "@/features/auth";
 
 export const loginMetadata: Metadata = { title: "로그인" };
@@ -15,7 +14,7 @@ export async function LoginPage({ searchParams }: LoginPageProps) {
     <main id="main" className="sk-login">
       <div className="sk-login__inner">
         <div className="sk-logo sk-logo--login">
-          <Image src="/brand/logo.png" alt="My First Gear" width={36} height={36} className="sk-logo__mark" />
+          <BrandLogo alt="My First Gear" size={36} className="sk-logo__mark" />
           <span className="sk-logo__type" aria-hidden="true">
             <span className="sk-logo__name">MFG</span>
             <StepLine className="sk-logo__line" />

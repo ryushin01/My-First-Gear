@@ -1,8 +1,7 @@
-import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { logoutAction } from "@/features/auth";
-import { ArrowIcon, SketchOutline, StepLine } from "@/shared/ui";
+import { ArrowIcon, BrandLogo, SketchOutline, StepLine } from "@/shared/ui";
 import { MenuDialog } from "./MenuDialog";
 import { NextSectionBall } from "./NextSectionBall";
 import { SideNav } from "./SideNav";
@@ -23,7 +22,7 @@ export function AdminShell({ title, label, children }: AdminShellProps) {
       </a>
       <header className="sk-side">
         <Link className="sk-logo" href="/" data-tone>
-          <Image src="/brand/logo.png" alt="My First Gear" width={36} height={36} className="sk-logo__mark" />
+          <BrandLogo alt="My First Gear" size={36} className="sk-logo__mark" />
           <span className="sk-logo__type" aria-hidden="true">
             <span className="sk-logo__name">MFG</span>
             <StepLine className="sk-logo__line" />
