@@ -1,6 +1,6 @@
 {
   "name": "my-first-gear",
-  "version": "1.7.1",
+  "version": "1.8.0",
   "private": true,
   "scripts": {
     "dev": "node packages/db/scripts/local-stack.mjs dev",

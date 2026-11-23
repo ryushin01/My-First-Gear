@@ -85,7 +85,7 @@ pnpm --filter shop lhci             # Lighthouse(lighthouserc.json)
 - 커밋 메시지는 **Conventional Commits**(`<타입>: <한국어 요약>`)입니다. 타입은 `feat`, `fix`, `refactor`, `perf`, `docs`, `test`, `style`, `chore`, `ci`, `build`입니다. 실제 예: `feat: 브랜드와 상품 이름에 영어를 함께 적음(영어 병기), 1.4.0`, `fix: 리뷰 반영 — 고대비 모드에서도 ON/OFF 토글의 켜진 칸이 보이게`. 이 저장소는 버전을 `, 1.4.0`처럼 쉼표 뒤에 붙이고, PR 제목은 `1.5.0: 고가 상품 44개 실사풍 그림`처럼 버전을 앞에 적어 왔습니다(표준의 끝 `(x.y.z)`와 다른 점).
 - **기여자는 ryushin01만 남깁니다.** 커밋 작성자는 항상 ryushin01(`ryushin0 <141554987+ryushin01@users.noreply.github.com>`)입니다. 이 저장소는 백엔드 코드가 있는 저장소라 공동 작성자 줄은 `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>` 하나만 넣습니다.
 - GitHub Actions가 커밋하는 워크플로는 작성자를 ryushin01로 설정합니다(`github-actions[bot]` 금지). Dependabot PR은 그대로 병합하지 말고 같은 변경을 ryushin01 커밋으로 다시 만들어 병합합니다. `gear-sync.yml`도 ryushin01로 커밋합니다.
-- **Semantic Versioning**(주.부.수): 버전은 루트 `package.json`의 `version`과 README 버전 배지에서 맞춥니다. **Keep a Changelog**를 따라 `CHANGELOG.md`에 `## x.y.z - YYYY-MM-DD` 절을 더하되, 내용은 소제목 없이 요약과 `-` 목록이고 `[Unreleased]` 절은 쓰지 않습니다(표준과 다른 점). 문서만 바뀐 PR은 보통 버전을 올리지 않습니다.
+- **Semantic Versioning**(주.부.수): 버전은 루트 `package.json`의 `version`과 README 버전 배지에서 맞춥니다. **Keep a Changelog**를 따라 `CHANGELOG.md`에 `## x.y.z - YYYY-MM-DD` 절을 더하되, 내용은 소제목 없이 요약과 `-` 목록이고 `[Unreleased]` 절은 쓰지 않습니다(표준과 다른 점). 문서만 바뀐 PR은 보통 버전을 올리지 않습니다. `CHANGELOG.md`를 고치면 `node packages/catalog/scripts/sync-release-notes.mjs`로 RSS 업데이트 소식(`releaseNotes.ts`)도 다시 만들어 함께 커밋합니다(`releaseNotes.test.ts`가 검사).
 - 병합은 merge commit(`Merge pull request #번호 …`)으로 합니다. 원격 브랜치 삭제는 저장소 설정에 맡깁니다.
 - CI가 통과하면 CodeRabbit 리뷰를 기다리지 않고 병합합니다. 이미 달린 지적 중 맞는 것은 반영합니다. Actions가 돌지 않으면 4절의 검사를 로컬에서 통과한 뒤 병합합니다.
 

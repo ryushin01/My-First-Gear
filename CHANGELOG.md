@@ -1,5 +1,12 @@
 # 버전 기록
 
+## 1.8.0 - 2026-11-23
+
+- 추가: 쇼핑몰 RSS 피드 `/feed.xml`(RSS 2.0, `application/rss+xml`). 출시일이 있는 상품을 최신 출시순 20건과 `CHANGELOG.md`의 최신 업데이트 10건을 합쳐 30건까지 싣고, 항목마다 제목·절대 주소·guid·발행일(RFC 822)·설명을 담습니다. V에서 가져와 출시일을 모르는 상품은 뺍니다. 요청 값을 읽지 않아 빌드할 때 정적으로 만들며, 파일 시스템을 읽지 않도록 업데이트 소식은 `CHANGELOG.md`에서 미리 만든 `packages/catalog/src/sync/releaseNotes.ts`(생성 파일)를 씁니다
+- 추가: 모든 쇼핑몰 화면의 `<head>`에 RSS 자동 발견 링크(`<link rel="alternate" type="application/rss+xml">`, Metadata `alternates.types`)
+- 시험: 피드 문서가 올바른 XML인지(태그 짝·이스케이프·제어 문자), 필수 필드와 절대 주소·중복 없는 guid, 최신순·건수 한도, `CHANGELOG.md` 절 읽기를 `packages/catalog/src/sync/rss.test.ts`로 검사하고, 생성 파일이 `CHANGELOG.md`와 같은지를 `releaseNotes.test.ts`로 검사하며(버전을 올릴 때는 `node packages/catalog/scripts/sync-release-notes.mjs`로 다시 만들어 함께 커밋), E2E가 운영과 같은 빌드에서 `/feed.xml`이 RSS 본문으로 응답하고 화면에 자동 발견 링크가 있는지 검사
+- 참고: 어드민에는 피드를 만들지 않습니다(어드민 `/rss.xml`·`/feed.xml`은 로그인 화면으로 가는 경로라 RSS가 아님)
+
 ## 1.7.1 - 2026-11-23
 
 - 수정: 어드민 로고(머리글, 로그인 화면)가 운영에서 `/_next/image`로 요청되어 Vercel 무료 이미지 최적화 한도(402)에 걸려 깨져 보이던 문제. 로고만 최적화를 건너뛰고(`unoptimized`) 작은 원본 파일(`/brand/logo.png`)을 그대로 보냅니다. 공용 `BrandLogo`로 모았고 `src`가 `/_next/image`가 아님을 단위 테스트로 검사합니다.

@@ -8,6 +8,7 @@ export const rootMetadata: Metadata = {
   metadataBase: SITE_URL,
   title: { default: SITE_NAME, template: `%s · ${SITE_NAME}` },
   description: SITE_DESCRIPTION,
+  alternates: { types: { "application/rss+xml": [{ url: "/feed.xml", title: `${SITE_NAME} — 신상품과 업데이트` }] } },
   openGraph: { siteName: SITE_NAME, locale: "ko_KR", type: "website" },
   twitter: { card: "summary_large_image" },
 };
