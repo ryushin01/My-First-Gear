@@ -16,7 +16,7 @@ export async function InquiriesPage() {
   const [inquiries, questions] = await Promise.all([listInquiriesForAdmin(db), listQuestionsForAdmin(db)]);
 
   return (
-    <AdminShell title="문의">
+    <AdminShell title="문의" label="Inquiries">
       <section className="mb-6" aria-labelledby="inquiries-title">
         <h2 id="inquiries-title" className="title is-5">
           1:1 문의 <span className="tag is-warning is-light">답변 대기 {inquiries.filter((i) => !i.answer).length}</span>

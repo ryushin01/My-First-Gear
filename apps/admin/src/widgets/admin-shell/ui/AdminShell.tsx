@@ -2,43 +2,79 @@ import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { logoutAction } from "@/features/auth";
-import { NavLinks } from "./NavLinks";
+import { ArrowIcon, SketchOutline, StepLine } from "@/shared/ui";
+import { MenuDialog } from "./MenuDialog";
+import { NextSectionBall } from "./NextSectionBall";
+import { SideNav } from "./SideNav";
+import { SideTone } from "./SideTone";
 
-export function AdminShell({ title, children }: { title: string; children: ReactNode }) {
+type AdminShellProps = {
+  title: string;
+  /** 제목 위 중괄호 라벨에 쓰는 영어 이름(예: Dashboard) */
+  label: string;
+  children: ReactNode;
+};
+
+export function AdminShell({ title, label, children }: AdminShellProps) {
   return (
-    <>
+    <div className="sk-layout">
       <a href="#main" className="skip-link">
         본문 바로가기
       </a>
-      <header>
-        <nav className="navbar is-dark" aria-label="어드민 상단">
-          <div className="navbar-brand">
-            <Link className="navbar-item has-text-weight-bold" href="/">
-              <Image src="/brand/logo.png" alt="My First Gear" width={28} height={28} className="mr-2" />
-              어드민
-            </Link>
-          </div>
-          <div className="navbar-end is-flex is-align-items-center px-3">
-            <form action={logoutAction}>
-              <button type="submit" className="button is-small is-dark is-outlined is-inverted">
-                로그아웃
-              </button>
-            </form>
-          </div>
-        </nav>
+      <header className="sk-side">
+        <Link className="sk-logo" href="/" data-tone>
+          <Image src="/brand/logo.png" alt="My First Gear" width={36} height={36} className="sk-logo__mark" />
+          <span className="sk-logo__type" aria-hidden="true">
+            <span className="sk-logo__name">MFG</span>
+            <StepLine className="sk-logo__line" />
+            <span className="sk-logo__sub">Admin</span>
+          </span>
+        </Link>
+        <div className="sk-side__nav">
+          <SideNav label="어드민 메뉴" />
+        </div>
+        <p className="sk-copyright" lang="en" data-tone>
+          © My First Gear Admin
+        </p>
+        <SideTone />
+        <div className="sk-side__mobile">
+          <MenuDialog />
+        </div>
       </header>
-      <div className="columns is-mobile-wrap m-0">
-        <aside className="column is-narrow px-4 py-5 admin-aside has-background-white-ter">
-          <nav className="menu" aria-label="어드민 메뉴">
-            <p className="menu-label has-text-grey-dark">관리</p>
-            <NavLinks />
-          </nav>
-        </aside>
-        <main id="main" tabIndex={-1} className="column admin-main px-5 py-5">
-          <h1 className="title">{title}</h1>
-          {children}
+      <div className="sk-body">
+        <form action={logoutAction} className="sk-logout">
+          <button type="submit" className="sk-btn">
+            <span className="sk-btn__text">로그아웃</span>
+            <ArrowIcon />
+            <SketchOutline />
+          </button>
+        </form>
+        <main id="main" tabIndex={-1} className="sk-main">
+          <div className="sk-head">
+            <p className="sk-label sk-label--braced sk-fade" lang="en">
+              {label}
+            </p>
+            <h1 className="sk-title sk-fade sk-fade--2">{title}</h1>
+            <StepLine className="sk-title__line sk-fade sk-fade--2" />
+            <p className="sk-title__en sk-fade sk-fade--2" lang="en">
+              My First Gear {label}
+            </p>
+            <div className="sk-fade sk-fade--3">
+              <NextSectionBall />
+            </div>
+          </div>
+          <div className="sk-content sk-fade sk-fade--3" tabIndex={-1}>
+            {children}
+          </div>
         </main>
+        <footer className="sk-footer" data-blue-surface>
+          <p className="sk-label sk-label--braced sk-label--white" lang="en">
+            Notice
+          </p>
+          <p className="sk-footer__lead">가격·재고·주문은 모두 가상 데이터입니다.</p>
+          <p className="sk-footer__text">포트폴리오 데모라 매일 04:00(KST)에 처음 상태로 돌아갑니다.</p>
+        </footer>
       </div>
-    </>
+    </div>
   );
 }

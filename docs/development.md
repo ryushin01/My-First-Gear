@@ -7,7 +7,7 @@ pnpm 워크스페이스와 Turborepo로 묶은 모노레포입니다.
 | 경로 | 역할 |
 |---|---|
 | `apps/shop` | 쇼핑몰. UnoCSS, Next.js 16 Cache Components(ISR 1분) |
-| `apps/admin` | 어드민. Bulma 기본 스타일만 사용, 요청마다 DB를 읽는 동적 화면 |
+| `apps/admin` | 어드민. Bulma 위에 1.7.0 테마(`src/_app/styles/admin.css`: 점 격자 바탕, `#005a8e` 한 가지 파랑, 왼쪽 고정 세로 메뉴, 중괄호 라벨, 계단 밑줄, 둘레 글자가 도는 원), 요청마다 DB를 읽는 동적 화면 |
 | `packages/catalog` | 상품·카테고리 콘텐츠, 정렬·필터 쿼리, PC 호환성 검사, 조립 서비스 요금 |
 | `packages/gear-art` | 상품 SVG 그림. 브라우저는 `<GearArt slug={…} />`로 미리 만든 그림 파일을 받고, 그림 코드는 `@mfg/gear-art/server`(서버 전용)에 있음 |
 | `packages/hooks` | 두 앱이 함께 쓰는 React 훅. 중복 제출 잠금(`useSubmitLock`, `useActionFormLock`) |
@@ -54,7 +54,7 @@ pnpm 워크스페이스와 Turborepo로 묶은 모노레포입니다.
 
 ## 오류 처리
 
-- **404·오류 화면:** 쇼핑몰은 `app/not-found.tsx`·`error.tsx`·`global-error.tsx`가 `src/_app/errors`의 HUD 화면을 다시 내보냅니다. 오류 화면은 저장값·회원 상태를 읽는 머리글 부분(장바구니 수량, 로그인 링크, 회원 동기화)을 뺀 `CrtScreen bare`로 그려, 그 부분이 원인이어도 다시 죽지 않습니다. 오류는 `reportError`로 모니터링에 보냅니다(Sentry DSN이 있을 때). 어드민은 Bulma 모양으로 같은 세 파일을 둡니다.
+- **404·오류 화면:** 쇼핑몰은 `app/not-found.tsx`·`error.tsx`·`global-error.tsx`가 `src/_app/errors`의 HUD 화면을 다시 내보냅니다. 오류 화면은 저장값·회원 상태를 읽는 머리글 부분(장바구니 수량, 로그인 링크, 회원 동기화)을 뺀 `CrtScreen bare`로 그려, 그 부분이 원인이어도 다시 죽지 않습니다. 오류는 `reportError`로 모니터링에 보냅니다(Sentry DSN이 있을 때). 어드민은 같은 테마의 어드민 틀(`AdminShell`)로 같은 세 파일을 둡니다.
 - **없는 상품·카테고리:** Cache Components에서는 `dynamicParams`를 쓸 수 없고, 부분 프리렌더가 껍데기를 먼저 보내 상태 코드는 200입니다. 대신 Next가 `noindex`를 붙이고, 그 화면의 메타데이터 제목도 404 화면과 같게 둡니다(`NOT_FOUND_TITLE`).
 - **서버 액션을 직접 부를 때**(결제, 상담, 주문 조회, 견적 저장, 찜, 재입고, 로그아웃)는 `callAction`(`@mfg/hooks`)으로 감쌉니다. 연결이 끊기거나 서버가 던져도 `{ ok: false, message }`로 받아 잠금을 풀고 입력을 그대로 둡니다. 그대로 두면 `await`가 던져 버튼이 "처리 중"에 멈추고, 전환 안에서는 오류 화면까지 올라갑니다.
 - **폼 액션(`useActionState`)**은 감싸지 않고 서버 액션을 그대로 넘깁니다(JS를 받기 전에도 제출되게). 대신 액션 안에서 `guardAction`(각 앱 `shared/lib/server`)으로 예상하지 못한 DB 오류를 잡아 입력값과 함께 안내합니다. `redirect()` 같은 Next 신호는 그대로 던집니다.

@@ -149,7 +149,8 @@ for (const path of ["/", "/products", "/orders", "/consults", "/inquiries", "/me
     await page.goto(path);
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     expect(overflow).toBeLessThanOrEqual(0);
-    const { violations } = await new AxeBuilder({ page }).analyze();
+    // 사용자 지시로 레퍼런스 색을 그대로 써서 글자 대비(color-contrast) 규칙만 뺀다. 키보드·이름·역할 규칙은 그대로 검사한다.
+    const { violations } = await new AxeBuilder({ page }).disableRules(["color-contrast"]).analyze();
     expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
   });
 }
@@ -185,6 +186,32 @@ test("재입고 알림을 신청한 상품이 다시 들어오면 회원 머리�
   await expect(shop.getByText("닌텐도 스위치 2을(를) 장바구니에 담고 재입고 알림을 마쳤습니다.")).toBeVisible();
   await expect(shop.getByRole("link", { name: /입고 \d/ })).toHaveCount(0);
   await expect(shop.getByRole("link", { name: /장바구니/ }).first()).toContainText("[1]");
+});
+
+test("세로 메뉴는 지금 화면을 알리고, 좁은 화면의 메뉴 서랍은 키보드로 열고 닫으면 초점이 돌아온다", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await login(page);
+  const sideNav = page.getByRole("navigation", { name: "어드민 메뉴" });
+  await expect(sideNav.getByRole("link", { name: "상품 판매 정보" })).toHaveAttribute("aria-current", "page");
+
+  await page.setViewportSize({ width: 375, height: 812 });
+  const toggle = page.getByRole("button", { name: "Menu" });
+  await toggle.focus();
+  await page.keyboard.press("Enter");
+  const drawer = page.getByRole("dialog", { name: "Menu" });
+  await expect(drawer).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(drawer).toBeHidden();
+  await expect(toggle).toBeFocused();
+
+  await toggle.click();
+  await drawer.getByRole("link", { name: "회원" }).click();
+  await expect(page).toHaveURL(/\/members$/);
+  await expect(drawer).toBeHidden();
+
+  // 세로 메뉴 오른쪽의 원을 누르면 다음 섹션(본문 내용)으로 간다
+  await page.getByRole("button", { name: /CLICK HERE/ }).click();
+  await expect(page.locator(".sk-content")).toBeFocused();
 });
 
 test("두 앱 모두 보안 헤더를 붙이고 프레임워크를 드러내지 않는다", async ({ request }) => {

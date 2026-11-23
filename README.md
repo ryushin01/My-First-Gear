@@ -1,7 +1,7 @@
 # My First Gear
 
 [![CI](https://github.com/ryushin01/My-First-Gear/actions/workflows/ci.yml/badge.svg)](https://github.com/ryushin01/My-First-Gear/actions/workflows/ci.yml)
-![version](https://img.shields.io/badge/version-1.6.2-ff3131)
+![version](https://img.shields.io/badge/version-1.7.0-ff3131)
 
 컴퓨터 부품과 데스크 셋업(의자·책상·모니터암·조명)부터 오디오, 악기, 전자제품, 게임기, 자전거, 자동차, 시계, 캠핑까지 **첫 장비를 고르는 기어 숍**입니다. 부품을 골라 PC 견적을 내면 호환성을 바로 확인하고, 조립까지 맡길 수 있습니다. 데스크·게이밍 셋업 배치도 [V](https://github.com/ryushin01/V)와 제품 목록을 매일 주고받아, 서로에게 없는 제품을 자동으로 채웁니다.
 
@@ -29,7 +29,7 @@
 
 | 어드민 대시보드 (Bulma) | 어드민 판매 정보 |
 |---|---|
-| ![최근 주문, 매출, 조립 중, 상담 신청 건수 카드와 재고 부족 목록](docs/images/admin-dashboard.jpg) | ![그래픽카드 상품의 판매가, 정가, 재고, 추천, 노출을 표에서 바로 고치는 화면](docs/images/admin-products.jpg) |
+| ![점 격자 바탕에 왼쪽 세로 메뉴, 둘레에 CLICK HERE 글자가 도는 원, 파란 면 위 번호 붙은 주문·매출·조립 중·상담·문의 수치와 재고 부족 목록](docs/images/admin-dashboard.jpg) | ![그래픽카드 상품의 판매가, 정가, 재고, 추천, 노출을 표에서 바로 고치는 화면](docs/images/admin-products.jpg) |
 
 | 홈 조립 장면 (스크롤 고정) | 모바일 조립 장면 |
 |---|---|

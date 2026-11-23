@@ -15,7 +15,7 @@ export async function OrdersPage({ searchParams }: OrdersPageProps) {
   const orders = await listOrders(getDb(), { status: current });
 
   return (
-    <AdminShell title="주문">
+    <AdminShell title="주문" label="Orders">
       <nav className="tabs is-small" aria-label="주문 상태">
         <ul>
           <li className={current ? undefined : "is-active"}>

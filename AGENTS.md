@@ -73,7 +73,7 @@ pnpm --filter shop lhci             # Lighthouse(lighthouserc.json)
 - 디자인(1.2.0부터 HUD 화면, 글꼴 조합)은 [개발 가이드](docs/development.md#디자인-기준-쇼핑몰)를 따릅니다. 로고는 바꾸지 않습니다.
 - 접근성은 **WCAG 2.2와 KWCAG 2.2**를 따르고([접근성 점검표](docs/accessibility.md)), 자동 검사는 eslint-plugin-jsx-a11y(recommended 전체)와 axe(Vitest·Playwright)로 합니다:
   - 네이티브 요소를 먼저 씁니다(`<button type="button">`, `<a href>`, `<dialog>`).
-  - 텍스트 대비 4.5:1 이상, 모든 기능은 키보드로 되고 초점 표시를 지우지 않습니다.
+  - 텍스트 대비 4.5:1 이상(어드민은 1.7.0부터 사용자 지시로 레퍼런스 색을 써서 예외, axe `color-contrast`만 끔), 모든 기능은 키보드로 되고 초점 표시를 지우지 않습니다.
   - 조작 요소는 24×24px 이상(헤더 링크 32px, 버튼 44px)이며 E2E가 24px 미만을 검사합니다.
   - 폼은 레이블·필수 표시·도움말·오류를 `aria-describedby`로 잇고, 실패하면 오류 요약으로 초점을 옮기며 입력값을 되살립니다. 화면 전환 없이 바뀌는 안내는 `role="status"`입니다.
   - 움직이는 효과는 하단 "효과" 토글과 `prefers-reduced-motion`으로 멈출 수 있어야 합니다.

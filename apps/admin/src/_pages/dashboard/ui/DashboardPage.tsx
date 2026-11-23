@@ -19,17 +19,18 @@ export async function DashboardPage() {
   ];
 
   return (
-    <AdminShell title="대시보드">
-      <div className="columns is-multiline">
-        {cards.map((card) => (
-          <div key={card.label} className="column is-6-tablet is-one-fifth-desktop">
-            <div className="box">
-              <p className="heading">{card.label}</p>
-              <p className="title is-4">{card.href ? <Link href={card.href}>{card.value}</Link> : card.value}</p>
-            </div>
-          </div>
+    <AdminShell title="대시보드" label="Dashboard">
+      <ul className="sk-stats" aria-label="오늘의 지표" data-blue-surface>
+        {cards.map((card, index) => (
+          <li key={card.label} className="sk-stat">
+            <span className="sk-stat__no" lang="en" aria-hidden="true">
+              {String(index + 1).padStart(2, "0")}
+            </span>
+            <p className="sk-stat__value">{card.href ? <Link href={card.href}>{card.value}</Link> : card.value}</p>
+            <p className="sk-stat__label">{card.label}</p>
+          </li>
         ))}
-      </div>
+      </ul>
 
       <div className="columns">
         <section className="column" aria-labelledby="recent-title">

@@ -25,8 +25,11 @@ function watch(page: Page) {
   return { errors, failed };
 }
 
-async function expectAccessible(page: Page) {
-  const { violations } = await new AxeBuilder({ page }).exclude(".crt-overlay").analyze();
+/** 어드민은 사용자 지시로 레퍼런스 색을 그대로 써서 글자 대비(color-contrast) 규칙만 뺀다. 쇼핑몰은 모든 규칙을 검사한다. */
+async function expectAccessible(page: Page, { admin = false } = {}) {
+  const builder = new AxeBuilder({ page }).exclude(".crt-overlay");
+  if (admin) builder.disableRules(["color-contrast"]);
+  const { violations } = await builder.analyze();
   expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
 }
 
@@ -61,7 +64,7 @@ test("쇼핑몰: 인터넷 없이도 로컬 DB로 주문까지 된다", async ({
 test("어드민 로그인: 인터넷 없이도 데모 비밀번호 안내가 보이고 axe 위반이 없다", async ({ page }) => {
   await page.goto("/login");
   await expect(page.getByLabel("비밀번호")).toBeVisible();
-  await expectAccessible(page);
+  await expectAccessible(page, { admin: true });
 });
 
 // 새 로컬 DB에는 주문이 없어 주문 화면은 빈 안내를 보여 줍니다(표는 상품·회원 화면에서 봅니다).
@@ -79,7 +82,7 @@ for (const path of ["/products", "/orders", "/members"]) {
     await expect(page.locator("main")).not.toBeEmpty();
     if (path !== "/orders") await expect(page.locator("table").first()).toBeVisible();
     await expect(page.getByText("서버에 연결할 수 없습니다")).toHaveCount(0);
-    await expectAccessible(page);
+    await expectAccessible(page, { admin: true });
     expect(failed, "사이트 안 요청 실패").toEqual([]);
     expect(errors, "런타임 오류").toEqual([]);
   });
