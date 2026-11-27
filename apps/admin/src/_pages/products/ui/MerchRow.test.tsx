@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { MerchRow } from "./MerchRow";
@@ -37,15 +37,20 @@ describe("MerchRow", () => {
   });
 
   it("저장에 실패하면 입력한 값을 그대로 두고 안내한다", async () => {
-    updateMerchAction.mockImplementation(async (_: unknown, data: FormData) => ({
-      ok: false,
-      message: "정가는 판매가보다 커야 합니다.",
-      values: Object.fromEntries(["price", "listPrice", "stock", "featured", "visible"].map((k) => [k, String(data.get(k) ?? "")])),
-    }));
+    // 서버 액션은 네트워크를 거쳐 늦게 답한다. 안내 영역(role="status")은 처음부터 비어 있는 채로 있으므로,
+    // 영역이 나타나기를 기다리지 말고 안내 문구가 들어오기를 기다려야 한다(CI에서 간헐적으로 실패하던 원인).
+    updateMerchAction.mockImplementation(async (_: unknown, data: FormData) => {
+      await new Promise((resolve) => setTimeout(resolve, 50));
+      return {
+        ok: false,
+        message: "정가는 판매가보다 커야 합니다.",
+        values: Object.fromEntries(["price", "listPrice", "stock", "featured", "visible"].map((k) => [k, String(data.get(k) ?? "")])),
+      };
+    });
     renderRow();
     await userEvent.type(screen.getByLabelText("WD BLACK SN850X 1TB 정가"), "1000");
     await userEvent.click(screen.getByRole("button", { name: /저장/ }));
-    expect(await screen.findByRole("status")).toHaveTextContent("정가는 판매가보다 커야 합니다.");
+    await waitFor(() => expect(screen.getByRole("status")).toHaveTextContent("정가는 판매가보다 커야 합니다."));
     expect(screen.getByLabelText("WD BLACK SN850X 1TB 정가")).toHaveValue("1000");
   });
 
