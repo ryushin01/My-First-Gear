@@ -19,8 +19,11 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   poweredByHeader: false,
   transpilePackages: ["@mfg/catalog", "@mfg/gear-art", "@mfg/db", "@mfg/hooks"],
-  // 공유 이미지(OG)에 쓰는 한글 글꼴 파일을 서버 함수에 함께 넣는다.
+  // 데모 DB(PGlite, WASM)는 번들에 넣지 않고 설치한 패키지를 그대로 읽는다(번들하면 WASM 파일 경로가 깨진다).
+  serverExternalPackages: ["@electric-sql/pglite"],
+  // 공유 이미지(OG)에 쓰는 한글 글꼴 파일과, 데모 DB에 적용할 마이그레이션(시드 포함)을 모든 서버 함수에 넣는다(운영 DB에 닿지 않을 때 대신 쓰는 데모 DB).
   outputFileTracingIncludes: {
+    "/**": ["../../packages/db/migrations/**/*"],
     "/product/[slug]/opengraph-image": ["./node_modules/pretendard/dist/public/static/Pretendard-Bold.otf"],
     "/opengraph-image": ["./node_modules/pretendard/dist/public/static/Pretendard-Bold.otf"],
     "/api/og/build": ["./node_modules/pretendard/dist/public/static/Pretendard-Bold.otf"],

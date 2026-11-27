@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { BrandLogo, StepLine } from "@/shared/ui";
-import { DEMO_PASSWORD_HINT, LoginForm } from "@/features/auth";
+import { DEMO_PASSWORD_HINT, LoginForm, usesDemoPassword } from "@/features/auth";
 
 export const loginMetadata: Metadata = { title: "로그인" };
 
@@ -9,7 +9,7 @@ type LoginPageProps = { searchParams: Promise<{ next?: string }> };
 export async function LoginPage({ searchParams }: LoginPageProps) {
   const { next } = await searchParams;
   // 데모 비밀번호를 쓰는 동안에만 화면에 알려 준다.
-  const hint = !process.env.MFG_ADMIN_PASSWORD || process.env.MFG_ADMIN_PASSWORD === DEMO_PASSWORD_HINT ? DEMO_PASSWORD_HINT : null;
+  const hint = usesDemoPassword() ? DEMO_PASSWORD_HINT : null;
   return (
     <main id="main" className="sk-login">
       <div className="sk-login__inner">

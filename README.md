@@ -1,7 +1,7 @@
 # My First Gear
 
 [![CI](https://github.com/ryushin01/My-First-Gear/actions/workflows/ci.yml/badge.svg)](https://github.com/ryushin01/My-First-Gear/actions/workflows/ci.yml)
-![version](https://img.shields.io/badge/version-1.9.0-ff3131)
+![version](https://img.shields.io/badge/version-1.9.1-ff3131)
 
 컴퓨터 부품과 데스크 셋업(의자·책상·모니터암·조명)부터 오디오, 악기, 전자제품, 게임기, 자전거, 자동차, 시계, 캠핑까지 **첫 장비를 고르는 기어 숍**입니다. 부품을 골라 PC 견적을 내면 호환성을 바로 확인하고, 조립까지 맡길 수 있습니다. 데스크·게이밍 셋업 배치도 [V](https://github.com/ryushin01/V)와 제품 목록을 매일 주고받아, 서로에게 없는 제품을 자동으로 채웁니다.
 
@@ -90,7 +90,25 @@ pnpm install
 pnpm dev     # 로컬 Postgres(PGlite) 하나 + 쇼핑몰 http://localhost:3000 + 어드민 http://localhost:3001 (비밀번호 demo-admin)
 ```
 
-`.env` 없이 `pnpm dev`, `pnpm build` → `pnpm start`가 바로 시드 데이터(상품·데모 회원)로 돕니다. DB 연결 문자열이 없으면 로컬 Postgres(PGlite, `apps/shop/.local-db`)를 띄워 두 앱이 같은 DB를 쓰고, 어드민에서 바꾼 가격·노출이 쇼핑몰에 바로 반영됩니다. 상품 그림(SVG)·글꼴·카탈로그는 저장소 안에 있어 화면을 열 때 인터넷이 필요 없습니다(`apps/admin/e2e/offline.spec.ts`가 localhost 밖 요청을 막고 확인). 인터넷이 필요한 것은 설치와 빌드(`next/font/google`이 빌드할 때 글꼴을 받아 사이트에 넣음)뿐입니다.
+`.env` 없이 `pnpm dev`, `pnpm build` → `pnpm start`가 바로 시드 데이터(상품·데모 회원)로 돕니다. DB 연결 문자열이 없으면 로컬 Postgres(PGlite, `apps/shop/.local-db`)를 띄워 두 앱이 같은 DB를 쓰고, 어드민에서 바꾼 가격·노출이 쇼핑몰에 바로 반영됩니다. 상품 그림(SVG)·글꼴·카탈로그는 저장소와 설치한 패키지 안에 있어 빌드와 화면 모두 인터넷이 필요 없습니다(`apps/admin/e2e/offline.spec.ts`가 localhost 밖 요청을 막고 확인). 인터넷이 필요한 것은 처음 설치(`pnpm install`)뿐입니다.
+
+### 오프라인·로컬 데모
+
+API·DB·외부 서비스가 끊겨도 화면이 비지 않게 만들었습니다.
+
+| 상황 | 동작 |
+|---|---|
+| `.env`가 없음(DB 연결 문자열 없음) | 앱 서버 안에 임시 데모 DB(PGlite, 시드 상품·데모 회원)를 띄워 회원·주문·상담·어드민이 그대로 됩니다. 화면 위에 "데모 DB로 보고 있습니다" 안내가 보이고, 바꾼 내용은 서버를 다시 켜면 처음 상태로 돌아갑니다. 앱마다 따로 띄우면 두 앱의 데모 DB는 서로 다릅니다(같은 DB가 필요하면 루트 `pnpm dev`·`pnpm start`) |
+| 설정한 DB에 닿지 않음 | 접속 오류(연결 거부·시간 초과 등)면 30초 동안 같은 데모 DB로 바꿔 쓰고 다시 접속해 봅니다. 화면에 같은 안내가 보입니다 |
+| 로그인 | 쇼핑몰은 "데모 회원으로 둘러보기", 어드민은 데모 비밀번호를 쓰는 동안 "데모로 둘러보기" 버튼으로 바로 들어갑니다 |
+| 인터넷이 끊긴 브라우저 | 한 번 본 화면과 정적 파일은 서비스 워커(`public/sw.js`, 프로덕션 빌드에서만)가 기기에 담아 두어 다시 열리고, 화면 위에 "인터넷 연결이 끊겼습니다" 안내(`role="status"`)가 보입니다. 본 적 없는 화면은 오프라인 안내 화면과 홈 링크를 보여 줍니다 |
+| 빌드 | 글꼴·그림·카탈로그가 모두 로컬이라 인터넷 없이 됩니다 |
+
+| `.env` 없이 띄운 쇼핑몰 (데모 DB 안내) | 인터넷이 끊긴 뒤 다시 연 화면 | `.env` 없이 띄운 어드민 (데모로 둘러보기) |
+|---|---|---|
+| ![화면 맨 위에 데모 DB로 보고 있다는 점선 안내 줄이 있는 쇼핑몰 로그인 화면](docs/images/offline-shop-demo-db.jpg) | ![맨 위에 인터넷 연결이 끊겼다는 안내 줄이 있고 기기에 담아 둔 그래픽카드 목록이 그대로 보이는 화면](docs/images/offline-shop-revisit.jpg) | ![데모 DB 안내 줄 아래 비밀번호 칸과 데모 비밀번호 안내, 데모로 둘러보기 버튼이 있는 어드민 로그인 화면](docs/images/offline-admin-demo-login.jpg) |
+
+`MFG_DEMO_DB=off`로 데모 DB를 끄면 원래처럼 DB가 없을 때 "서버에 연결할 수 없습니다"로 안내합니다. E2E가 `.env` 없이 띄운 서버(`e2e/no-env.spec.ts`)와 브라우저 연결 끊김(`e2e/offline-revisit.spec.ts`)을 검사합니다.
 
 | 명령 | 설명 |
 |---|---|
@@ -141,7 +159,7 @@ packages/
 | IBM Plex Mono | 영문 라벨·숫자·금액 | 400·500 |
 | 나눔고딕코딩 | 한글 라벨 | 400 |
 
-저작자·라이선스·원본은 아래 출처 표에 있습니다. 모두 `next/font/google`이 빌드 때 받아 같은 사이트에서 제공합니다(외부 글꼴 CDN 없음).
+저작자·라이선스·원본은 아래 출처 표에 있습니다. 모두 Fontsource 패키지(`@fontsource/*`, Google Fonts와 같은 파일과 글자 묶음 조각)를 설치해 빌드에 넣고 같은 사이트에서 제공합니다(외부 글꼴 CDN 없음, 빌드에도 인터넷이 필요 없음). 어드민은 Lexend와 Noto Sans KR을 같은 방식으로 씁니다.
 
 ## 출처
 

@@ -16,6 +16,10 @@ const nextConfig: NextConfig = {
   agentRules: false,
   poweredByHeader: false,
   transpilePackages: ["@mfg/catalog", "@mfg/db", "@mfg/hooks"],
+  // 데모 DB(PGlite, WASM)는 번들에 넣지 않고 설치한 패키지를 그대로 읽는다(번들하면 WASM 파일 경로가 깨진다).
+  serverExternalPackages: ["@electric-sql/pglite"],
+  // 데모 DB에 적용할 마이그레이션(시드 포함)을 모든 서버 함수에 넣는다(운영 DB에 닿지 않을 때 대신 쓰는 데모 DB).
+  outputFileTracingIncludes: { "/**": ["../../packages/db/migrations/**/*"] },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },

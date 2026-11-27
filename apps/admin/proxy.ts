@@ -11,9 +11,10 @@ export async function proxy(request: NextRequest) {
 }
 
 /**
- * 로그인 화면, Next 내부 파일, 정적 파일(탭 아이콘, public/brand의 로고)은 검사하지 않는다.
+ * 로그인 화면, Next 내부 파일, 정적 파일(탭 아이콘, public/brand의 로고), 서비스 워커(sw.js, 리다이렉트되면 등록되지 않음),
+ * 데모 DB 상태(api/demo-status)는 검사하지 않는다.
  * 로고는 next/image 최적화가 쿠키 없이 가져가므로, 여기서 막으면 로그인해도 로고가 깨진다.
  */
 export const config = {
-  matcher: ["/((?!login|_next/|favicon\\.ico|icon\\.png|apple-icon\\.png|brand/).*)"],
+  matcher: ["/((?!login|sw\\.js|api/demo-status|_next/|favicon\\.ico|icon\\.png|apple-icon\\.png|brand/).*)"],
 };

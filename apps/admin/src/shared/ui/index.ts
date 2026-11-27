@@ -5,3 +5,4 @@ export { ArrowIcon } from "./ArrowIcon";
 export { SketchOutline } from "./SketchOutline";
 export { StepLine } from "./StepLine";
 export { BrandLogo } from "./BrandLogo";
+export { OfflineNotice } from "./OfflineNotice";

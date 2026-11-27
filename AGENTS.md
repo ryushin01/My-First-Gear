@@ -34,11 +34,12 @@ pnpm --filter admin dev:db    # 같은 DB 폴더로 어드민만
 
 - 루트 `pnpm dev`·`pnpm start`(`packages/db/scripts/local-stack.mjs`)는 `MFG_DATABASE_URL`·`DATABASE_URL`이 없으면 PGlite(`apps/shop/.local-db`)를 띄워 마이그레이션·시드를 적용하고 두 앱에 같은 DB와 캐시 갱신 값을 넘깁니다. `.env`·인터넷 없이 쇼핑몰과 어드민이 시드 데이터로 뜹니다. 포트는 `MFG_SHOP_PORT`·`MFG_ADMIN_PORT`, turbo로 두 앱 `dev`만 띄우려면 `pnpm dev:turbo`.
 - PGlite 폴더는 한 프로세스만 열 수 있어 루트 `pnpm dev`와 앱별 `dev:db`를 함께 띄우지 않습니다.
-- 쇼핑몰 글꼴은 `next/font/google`이라 **빌드할 때만** 인터넷이 필요합니다(화면은 인터넷 없이 됨).
-- DB 없이 `pnpm --filter shop dev`만 돌려도 화면은 뜨지만 주문·조회·상담은 "서버에 연결할 수 없습니다"로 안내합니다.
+- 글꼴은 `@fontsource/*` 패키지를 `next/font/local`·CSS로 넣어 **빌드도 인터넷 없이** 됩니다. `next/font/google`은 쓰지 않습니다(`src/_app/fonts/fonts.test.ts`가 검사).
+- DB 연결 문자열이 없거나(`.env` 없음) 설정한 DB에 닿지 않으면 앱 서버 안 임시 데모 DB(PGlite, 시드)를 씁니다(`packages/db/src/client.ts`, 화면에 "데모 DB" 안내). `MFG_DEMO_DB=off`면 끄고 원래처럼 "서버에 연결할 수 없습니다"로 안내합니다. 빌드 중에는 띄우지 않습니다.
+- 두 앱은 프로덕션 빌드에서 재방문 오프라인용 서비스 워커(`public/sw.js`)를 등록하고, 연결이 끊기면 `role="status"` 안내를 보입니다.
 - 스키마를 바꾸면 `pnpm --filter @mfg/db db:generate`로 새 마이그레이션을 만들어 커밋합니다.
 - README 화면: 먼저 `pnpm build`, 그다음 `pnpm --filter admin screenshots`.
-- 환경 변수(이름만, `apps/*/.env.example`·[배포](docs/deploy.md)): `DATABASE_URL`, `DATABASE_URL_UNPOOLED`, `MFG_DATABASE_URL`, `MFG_SESSION_SECRET`, `MFG_REVALIDATE_SECRET`, `MFG_SHOP_URL`, `MFG_ADMIN_SECRET`(Vercel에서만 필수, 로컬은 로컬 전용 값), `MFG_ADMIN_PASSWORD`, `MFG_DEMO_RESET`, `MFG_MIGRATE_ON_PREVIEW`, `CRON_SECRET`, `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_SENTRY_DSN`.
+- 환경 변수(이름만, `apps/*/.env.example`·[배포](docs/deploy.md)): `DATABASE_URL`, `DATABASE_URL_UNPOOLED`, `MFG_DATABASE_URL`, `MFG_SESSION_SECRET`, `MFG_REVALIDATE_SECRET`, `MFG_SHOP_URL`, `MFG_ADMIN_SECRET`(Vercel에서만 필수, 로컬은 로컬 전용 값), `MFG_ADMIN_PASSWORD`, `MFG_DEMO_RESET`, `MFG_DEMO_DB`, `MFG_MIGRATE_ON_PREVIEW`, `CRON_SECRET`, `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_SENTRY_DSN`.
 
 ## 4. 검사·테스트 명령
 
