@@ -1,4 +1,4 @@
-import { relations } from "drizzle-orm";
+import { relations, sql } from "drizzle-orm";
 import { boolean, date, index, integer, jsonb, pgTable, primaryKey, serial, text, timestamp, uniqueIndex } from "drizzle-orm/pg-core";
 
 /**
@@ -15,12 +15,23 @@ export const productMerch = pgTable("product_merch", {
   updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
 });
 
-/** 쇼핑몰 회원. 비밀번호는 scrypt 해시로만 저장한다. */
+/**
+ * 쇼핑몰 회원. 비밀번호는 scrypt 해시로만 저장한다.
+ * auth_id·email_verified·image는 Auth.js(Drizzle 어댑터)가 보는 회원 열이다(authTables.ts).
+ * 주문·후기 등은 그대로 정수 id를 가리키고, Auth.js 테이블은 문자열 auth_id를 가리킨다.
+ * password_hash가 비어 있는 회원은 비밀번호 로그인을 할 수 없다(나중에 OAuth로 가입한 회원 자리).
+ */
 export const users = pgTable("users", {
   id: serial("id").primaryKey(),
+  authId: text("auth_id")
+    .notNull()
+    .unique()
+    .default(sql`gen_random_uuid()::text`),
   email: text("email").notNull().unique(),
+  emailVerified: timestamp("email_verified", { withTimezone: true, mode: "date" }),
   name: text("name").notNull(),
-  passwordHash: text("password_hash").notNull(),
+  image: text("image"),
+  passwordHash: text("password_hash"),
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
 });
 
@@ -188,7 +199,10 @@ export const memberStates = pgTable("member_states", {
   updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
 });
 
-/** 로그인 세션. 쿠키에는 서명한 세션 id만 두고, 로그아웃하면 행을 지워 바로 무효로 만든다. */
+/**
+ * 1.8.x까지 쓰던 로그인 세션. 1.9.0부터는 auth_sessions를 쓰고 이 테이블에는 새 행을 넣지 않는다.
+ * 배포하는 동안 이전 배포가 계속 읽을 수 있게 이번 버전에서는 남겨 두고(남은 행은 7일 안에 만료되어 정리됨) 다음 버전에서 지운다.
+ */
 export const sessions = pgTable(
   "sessions",
   {
@@ -244,3 +258,52 @@ export const orderEvents = pgTable(
 export const orderEventsRelations = relations(orderEvents, ({ one }) => ({
   order: one(orders, { fields: [orderEvents.orderId], references: [orders.id] }),
 }));
+
+// Auth.js(@auth/drizzle-adapter) 테이블. 열 이름(TS 키)은 어댑터가 정한 이름을 따른다.
+// 비밀번호 로그인(Credentials)은 JWT 세션이라 어댑터가 쓰지 않고, 로그아웃·데모 초기화로 바로 끊을 수 있게
+// 로그인마다 auth_sessions에 행을 하나 두고 JWT에는 그 토큰만 담는다(entities/member/api/auth.ts).
+
+/** 외부 로그인 계정(OAuth). 지금은 공급자를 넣지 않아 비어 있다. */
+export const authAccounts = pgTable(
+  "auth_accounts",
+  {
+    userId: text("user_id")
+      .notNull()
+      .references(() => users.authId, { onDelete: "cascade" }),
+    type: text("type").$type<"email" | "oauth" | "oidc" | "webauthn">().notNull(),
+    provider: text("provider").notNull(),
+    providerAccountId: text("provider_account_id").notNull(),
+    refresh_token: text("refresh_token"),
+    access_token: text("access_token"),
+    expires_at: integer("expires_at"),
+    token_type: text("token_type"),
+    scope: text("scope"),
+    id_token: text("id_token"),
+    session_state: text("session_state"),
+  },
+  (table) => [primaryKey({ columns: [table.provider, table.providerAccountId] }), index("auth_accounts_user_idx").on(table.userId)],
+);
+
+/** 로그인 세션. 행을 지우면 그 세션의 JWT 쿠키는 바로 무효가 된다. */
+export const authSessions = pgTable(
+  "auth_sessions",
+  {
+    sessionToken: text("session_token").primaryKey(),
+    userId: text("user_id")
+      .notNull()
+      .references(() => users.authId, { onDelete: "cascade" }),
+    expires: timestamp("expires", { withTimezone: true, mode: "date" }).notNull(),
+  },
+  (table) => [index("auth_sessions_user_idx").on(table.userId)],
+);
+
+/** 이메일 인증 토큰(Auth.js). 지금은 메일 발송을 하지 않아 비어 있다. */
+export const authVerificationTokens = pgTable(
+  "auth_verification_tokens",
+  {
+    identifier: text("identifier").notNull(),
+    token: text("token").notNull(),
+    expires: timestamp("expires", { withTimezone: true, mode: "date" }).notNull(),
+  },
+  (table) => [primaryKey({ columns: [table.identifier, table.token] })],
+);

@@ -5,7 +5,7 @@ import { addToCart, readCart } from "@/entities/cart";
 import { LogoutButton } from "./AuthForms";
 
 const { logoutAction, flushMemberSaves } = vi.hoisted(() => ({ logoutAction: vi.fn(), flushMemberSaves: vi.fn() }));
-vi.mock("../api/actions", () => ({ loginAction: vi.fn(), signupAction: vi.fn(), logoutAction }));
+vi.mock("../api/actions", () => ({ loginAction: vi.fn(), demoLoginAction: vi.fn(), signupAction: vi.fn(), logoutAction }));
 vi.mock("@/entities/member", async (importOriginal) => ({ ...(await importOriginal<object>()), flushMemberSaves }));
 
 describe("LogoutButton", () => {

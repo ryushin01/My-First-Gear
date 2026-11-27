@@ -3,6 +3,12 @@ import type { ReleaseNote } from "./rss";
 
 export const releaseNotes: ReleaseNote[] = [
   {
+    version: "1.9.0",
+    date: "2026-11-27",
+    summary:
+      "쇼핑몰 회원 로그인을 직접 만든 세션에서 Auth.js v5(next-auth 5.0.0-beta.32)의 Credentials 공급자와 Drizzle 어댑터(@auth/drizzle-adapter 1.11.3)로 옮겼습니다. 기존 회원은 다시 가입하지 않고 같은 비밀번호로 로그인합니다. 변경: 로그인·가입·로그아웃이 Auth.js signIn·signOut(서버 액션)을 거칩니다. 비밀번호(scrypt 해시) 확인과 로그인 시도 제한(같은 이메일+IP 10분 5번, 한 IP 10분 30번)은 …",
+  },
+  {
     version: "1.8.1",
     date: "2026-11-27",
     summary:
@@ -55,11 +61,5 @@ export const releaseNotes: ReleaseNote[] = [
     date: "2026-11-20",
     summary:
       "브랜드와 상품 이름에 영어를 함께 적었습니다. 영문 이름: 이름에 한글이 있는 상품 260개(직접 올린 상품 123개, V에서 가져온 상품 137개)에 제조사의 영문 제품명을 붙임(nameEn). 예: 두카티 파니갈레 V4 S → Ducati Panigale V4 S, 허먼밀러 뉴 에어론 → Herman Miller Aeron 브랜드 영문 표기: 한글 브랜드 30곳에 영문 표기를 붙임(brandEn). 삼성전자 Samsung Electronics, LG전자 LG Electronics, SK하이닉…",
-  },
-  {
-    version: "1.3.0",
-    date: "2026-11-20",
-    summary:
-      "상품 그림을 빌드할 때 만든 SVG 파일로 옮겨 브라우저가 받는 JS를 줄였습니다. 그림 파일: 쇼핑몰이 빌드할 때 상품 290개의 그림을 /art/<slug>.svg로 미리 만들고(app/art/[file]/route.ts), 화면은 GearArt로 이 파일을 이미지로 받음. 첫 화면의 큰 그림(상품 화면, 홈 신호 카드)은 바로, 나머지는 화면에 다가올 때 받음 그림 코드(실사풍 그림 92개, 종류별 선 그림 35종)는 @mfg/gear-art/server로만 내보내 브라우저 번들에서 빠짐.…",
   },
 ];

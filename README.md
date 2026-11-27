@@ -1,11 +1,11 @@
 # My First Gear
 
 [![CI](https://github.com/ryushin01/My-First-Gear/actions/workflows/ci.yml/badge.svg)](https://github.com/ryushin01/My-First-Gear/actions/workflows/ci.yml)
-![version](https://img.shields.io/badge/version-1.8.1-ff3131)
+![version](https://img.shields.io/badge/version-1.9.0-ff3131)
 
 컴퓨터 부품과 데스크 셋업(의자·책상·모니터암·조명)부터 오디오, 악기, 전자제품, 게임기, 자전거, 자동차, 시계, 캠핑까지 **첫 장비를 고르는 기어 숍**입니다. 부품을 골라 PC 견적을 내면 호환성을 바로 확인하고, 조립까지 맡길 수 있습니다. 데스크·게이밍 셋업 배치도 [V](https://github.com/ryushin01/V)와 제품 목록을 매일 주고받아, 서로에게 없는 제품을 자동으로 채웁니다.
 
-**[쇼핑몰 바로 보기](https://my-first-gear-ryushin01.vercel.app/)** · **[어드민](https://my-first-gear-admin-ryushin01.vercel.app/)** (비밀번호 `demo-admin`) · 데모 회원 `demo@myfirstgear.dev` / `demo1234`
+**[쇼핑몰 바로 보기](https://my-first-gear-ryushin01.vercel.app/)** · **[어드민](https://my-first-gear-admin-ryushin01.vercel.app/)** (비밀번호 `demo-admin`) · 데모 회원 `demo@myfirstgear.dev` / `demo1234`(로그인 화면의 "데모 회원으로 둘러보기" 버튼으로도 들어감)
 
 > **프로젝트 상태:** 실제로 판매하지 않는 **포트폴리오 프로젝트**입니다. 상품명은 실제 모델명이지만 가격, 재고, 평점, 주문은 모두 가상 데이터이고, 결제는 모의 결제입니다. 상품 이미지는 사진 대신 실제 제품을 보고 로고 없이 직접 그린 SVG입니다.
 
@@ -52,7 +52,7 @@
 | PC 견적·조립 | 부품 8칸 선택, 소켓·메모리·보드 크기·그래픽카드 길이·두께·전원 커넥터·쿨러 높이·파워 용량 검사, 예산·용도별 빠른 견적, 견적 주소 공유(메신저 미리보기에 구성 이미지)·되돌리기, 조립 옵션 |
 | 데스크 셋업 | 책상·의자·모니터·모니터암·조명 등 9칸 선택, 모니터암 크기·무게와 책상 폭 검사, 주소 공유(메신저 미리보기에 셋업 이미지), 한 번에 담기 |
 | 주문·상담 | 장바구니(담긴 부품 호환성 재검사), 모의 결제(서버에서 금액·재고 재계산), 주문 취소, 배송 단계, 비회원 조회, 고가 상품 상담 |
-| 회원 | 가입·로그인(데모 `demo@myfirstgear.dev` / `demo1234`, 시도 제한), 후기·Q&A·찜, 재입고 알림(입고되면 머리글에 알림), 기기 간 장바구니·견적 동기화, 마이페이지 |
+| 회원 | 가입·로그인(Auth.js, 데모 `demo@myfirstgear.dev` / `demo1234` 또는 "데모 회원으로 둘러보기" 버튼, 시도 제한), 후기·Q&A·찜, 재입고 알림(입고되면 머리글에 알림), 기기 간 장바구니·견적 동기화, 마이페이지 |
 
 **어드민** (`apps/admin`, Bulma)
 
@@ -74,6 +74,7 @@
 | 구조 | pnpm 워크스페이스 + Turborepo 모노레포, Feature-Sliced Design v2.1 (steiger 검사) |
 | 스타일 | 쇼핑몰 UnoCSS (`presetWind4`), 어드민 Bulma 1 |
 | 데이터 | PostgreSQL (Neon 싱가포르, 로컬·테스트는 PGlite), Drizzle ORM, 서버 액션, `next/og` 공유 이미지 |
+| 인증 | Auth.js v5 (`next-auth`, Credentials 공급자 + `@auth/drizzle-adapter`, JWT 세션을 DB 세션 행으로 즉시 무효화), zod 입력 검증 |
 | 품질 | ESLint, Steiger, Vitest + Testing Library(컴포넌트·접근성(axe)·호환성·로컬 Postgres 통합 테스트), Playwright E2E(데스크톱·모바일, axe, 조작 크기·중복 id·더블 클릭 검사), eslint-plugin-jsx-a11y, size-limit, Lighthouse CI |
 | 모니터링 | Sentry(쇼핑몰, DSN이 있을 때만), web-vitals |
 | 배포 | Vercel (쇼핑몰·어드민 두 프로젝트, 싱가포르 함수, Cron), GitHub Actions (CI, 배포 직후 운영 스모크 테스트) |

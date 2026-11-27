@@ -32,6 +32,17 @@ test("데모 계정으로 로그인하고 로그아웃한다", async ({ page }) 
   await expect(page.getByRole("link", { name: "로그인" })).toBeVisible();
 });
 
+test("데모 회원으로 둘러보기: 가입 없이 데모 계정으로 들어가고, Auth.js 세션 쿠키는 HttpOnly·SameSite=Lax다", async ({ page, context }) => {
+  await page.goto("/login?next=/my");
+  await page.getByRole("button", { name: "데모 회원으로 둘러보기" }).click();
+  await expect(page.getByRole("heading", { name: "김기어님의 채널" })).toBeVisible();
+  const cookies = await context.cookies();
+  const session = cookies.find((c) => c.name === "authjs.session-token");
+  expect(session).toMatchObject({ httpOnly: true, sameSite: "Lax" });
+  // 1.8.x의 세션 쿠키는 더 이상 쓰지 않는다
+  expect(cookies.map((c) => c.name)).not.toContain("mfg_session");
+});
+
 test("회원은 후기와 질문을 남기고 찜한다", async ({ page }) => {
   await signup(page);
   await page.goto("/product/wd-black-sn850x-1tb");
@@ -154,7 +165,7 @@ test("서버 세션이 사라지면 머리글·찜·후기 폼이 로그인 전 
   await signup(page);
   await expect(page.getByRole("link", { name: /페이지 \(테스트회원님\)/ })).toBeVisible();
   // 세션 쿠키만 지운다: 화면 표시용 쿠키는 남고 서버 세션은 없는 상태(데모 초기화·만료와 같다)
-  await context.clearCookies({ name: "mfg_session" });
+  await context.clearCookies({ name: "authjs.session-token" });
   await page.goto("/product/antec-torque");
   const menu = page.getByRole("navigation", { name: "주요 메뉴" });
   await expect(menu.getByRole("link", { name: "로그인" })).toBeVisible();
