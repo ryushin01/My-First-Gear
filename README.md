@@ -1,7 +1,8 @@
 # My First Gear
 
 [![CI](https://github.com/ryushin01/My-First-Gear/actions/workflows/ci.yml/badge.svg)](https://github.com/ryushin01/My-First-Gear/actions/workflows/ci.yml)
-![version](https://img.shields.io/badge/version-1.9.1-ff3131)
+![version](https://img.shields.io/badge/version-1.9.2-ff3131)
+![coverage](https://img.shields.io/badge/%EB%A1%9C%EC%A7%81%20%EC%BB%A4%EB%B2%84%EB%A6%AC%EC%A7%80-80%25%2B-2e7d32)
 
 컴퓨터 부품과 데스크 셋업(의자·책상·모니터암·조명)부터 오디오, 악기, 전자제품, 게임기, 자전거, 자동차, 시계, 캠핑까지 **첫 장비를 고르는 기어 숍**입니다. 부품을 골라 PC 견적을 내면 호환성을 바로 확인하고, 조립까지 맡길 수 있습니다. 데스크·게이밍 셋업 배치도 [V](https://github.com/ryushin01/V)와 제품 목록을 매일 주고받아, 서로에게 없는 제품을 자동으로 채웁니다.
 
@@ -75,7 +76,7 @@
 | 스타일 | 쇼핑몰 UnoCSS (`presetWind4`), 어드민 Bulma 1 |
 | 데이터 | PostgreSQL (Neon 싱가포르, 로컬·테스트는 PGlite), Drizzle ORM, 서버 액션, `next/og` 공유 이미지 |
 | 인증 | Auth.js v5 (`next-auth`, Credentials 공급자 + `@auth/drizzle-adapter`, JWT 세션을 DB 세션 행으로 즉시 무효화), zod 입력 검증 |
-| 품질 | ESLint, Steiger, Vitest + Testing Library(컴포넌트·접근성(axe)·호환성·로컬 Postgres 통합 테스트), Playwright E2E(데스크톱·모바일, axe, 조작 크기·중복 id·더블 클릭 검사), eslint-plugin-jsx-a11y, size-limit, Lighthouse CI |
+| 품질 | ESLint, Steiger, Vitest + Testing Library(컴포넌트·접근성(axe)·호환성·로컬 Postgres 통합 테스트), Playwright E2E(데스크톱·모바일, axe, 조작 크기·중복 id·더블 클릭 검사), eslint-plugin-jsx-a11y, size-limit, Lighthouse CI, Vitest 커버리지(v8), Playwright 시각 회귀 |
 | 모니터링 | Sentry(쇼핑몰, DSN이 있을 때만), web-vitals |
 | 배포 | Vercel (쇼핑몰·어드민 두 프로젝트, 싱가포르 함수, Cron), GitHub Actions (CI, 배포 직후 운영 스모크 테스트) |
 
@@ -117,9 +118,11 @@ API·DB·외부 서비스가 끊겨도 화면이 비지 않게 만들었습니�
 | `pnpm build` | 두 앱 프로덕션 빌드 |
 | `pnpm lint` / `typecheck` | ESLint + FSD 검사 / 타입 검사 |
 | `pnpm format` / `format:check` | Prettier로 서식 맞추기 / 서식 검사(CI) |
-| `pnpm test` | 컴포넌트·접근성·호환성·DB 통합 테스트 |
+| `pnpm check` | CI와 같은 검사 전부: 형식·린트·타입·단위 테스트(커버리지 기준) → 빌드 → E2E(시각 회귀 포함) → 번들 크기·Lighthouse. `pnpm check static`·`build`·`e2e`·`budget`으로 단계만 |
+| `pnpm test` | 컴포넌트·접근성·호환성·DB 통합 테스트와 커버리지(로직 계층 80% 이상) |
 | `pnpm test:e2e` | 프로덕션 빌드를 로컬 DB로 띄워 쇼핑몰·어드민 E2E |
-| `pnpm --filter shop size` / `lhci` | 쇼핑몰 번들 크기 / Lighthouse 기준 검사 (먼저 `build` 필요) |
+| `pnpm --filter shop size` / `lhci` | 쇼핑몰 번들 크기 / Lighthouse 기준 검사(빈 포트, 결과는 `.lighthouseci/`에 파일로) (먼저 `build` 필요) |
+| `pnpm --filter admin size` | 어드민 번들 크기 |
 | `pnpm --filter shop test:smoke` | 운영 주소 스모크 테스트 (읽기 전용) |
 | `pnpm --filter admin screenshots` | README 화면 다시 찍기 (먼저 `build`, 임시 DB에 가상 주문·견적·문의를 만들어 찍음) |
 

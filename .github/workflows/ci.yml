@@ -5,12 +5,35 @@ on:
     branches: [main]
   pull_request:
 
+# 같은 PR에 새로 푸시하면 이전 실행을 취소한다(main은 끝까지 돌린다).
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
+# 각 단계는 로컬과 같은 `pnpm check <단계>`(scripts/check.mjs)를 부른다.
 jobs:
-  check:
+  changes:
+    name: 바뀐 파일
+    runs-on: ubuntu-latest
+    outputs:
+      code: ${{ steps.diff.outputs.code }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      # 문서(docs/, *.md)만 바뀌었으면 빌드·E2E·예산 검사를 건너뛰고 정적 검사만 한다.
+      - id: diff
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then base="${{ github.event.pull_request.base.sha }}"; else base="${{ github.event.before }}"; fi
+          if files=$(git diff --name-only "$base" "${{ github.sha }}" 2>/dev/null) && [ -n "$files" ] && ! printf '%s\n' "$files" | grep -qvE '^(docs/|.*\.md$)'; then
+            echo "code=false" >> "$GITHUB_OUTPUT"
+            echo "문서만 바뀌어 정적 검사만 합니다." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "code=true" >> "$GITHUB_OUTPUT"
+          fi
+
+  static:
+    name: 정적 검사·단위 테스트
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -20,30 +43,115 @@ jobs:
           node-version-file: .nvmrc
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm format:check
-      - run: pnpm lint
-      - run: pnpm typecheck
-      - run: pnpm test
-      - run: pnpm build
-      - run: pnpm --filter shop exec playwright install --with-deps chromium
-      - name: E2E (쇼핑몰)
-        run: pnpm --filter shop test:e2e
-        env:
-          CI: "1"
-      - name: E2E (어드민 + 쇼핑몰)
-        run: pnpm --filter admin test:e2e
-        env:
-          CI: "1"
-      # 쇼핑몰의 번들 크기와 Lighthouse 점수
-      - run: pnpm --filter shop size
-      - run: pnpm --filter shop lhci
-      - uses: actions/upload-artifact@v7
-        if: failure()
+      # 형식·린트·타입·단위 테스트(커버리지 기준). 커버리지 표는 실행 요약에 쓴다.
+      - run: pnpm check static
+
+  build:
+    name: 빌드
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
         with:
-          name: reports
-          # .lighthouseci는 숨김 폴더라 따로 켜야 올라간다.
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/cache@v6
+        with:
+          path: apps/*/.next/cache
+          key: nextjs-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}-${{ hashFiles('apps/*/src/**', 'apps/*/app/**', 'packages/*/src/**') }}
+          restore-keys: nextjs-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}-
+      - run: pnpm check build
+      # E2E·예산 작업이 같은 빌드를 받아 쓴다(.next는 숨김 폴더라 따로 켠다).
+      - uses: actions/upload-artifact@v7
+        with:
+          name: next-build
           include-hidden-files: true
           path: |
-            apps/*/test-results/
-            apps/shop/.lighthouseci/
-          retention-days: 7
+            apps/shop/.next
+            apps/admin/.next
+            !apps/*/.next/cache
+          retention-days: 1
+
+  e2e:
+    name: E2E (${{ matrix.app }} ${{ matrix.shard }})
+    needs: build
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        app: [shop, admin]
+        shard: [1/2, 2/2]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v8
+        with:
+          name: next-build
+          path: apps
+      - id: playwright
+        run: echo "version=$(pnpm --filter shop exec playwright --version | awk '{print $2}')" >> "$GITHUB_OUTPUT"
+      - id: browsers
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ steps.playwright.outputs.version }}
+      - if: steps.browsers.outputs.cache-hit != 'true'
+        run: pnpm --filter shop exec playwright install --with-deps chromium
+      - if: steps.browsers.outputs.cache-hit == 'true'
+        run: pnpm --filter shop exec playwright install-deps chromium
+      - run: pnpm check e2e ${{ matrix.app }} --shard=${{ matrix.shard }}
+      # 실패할 때만 결과(추적 파일, 시각 회귀의 새 이미지·차이)를 짧게 남긴다.
+      - if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: e2e-${{ matrix.app }}-${{ strategy.job-index }}
+          path: |
+            apps/${{ matrix.app }}/test-results/
+            apps/${{ matrix.app }}/e2e/*-snapshots/
+          retention-days: 3
+
+  budget:
+    name: 번들 크기·Lighthouse
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v8
+        with:
+          name: next-build
+          path: apps
+      - run: pnpm check budget
+      - if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: lighthouse
+          # .lighthouseci는 숨김 폴더라 따로 켜야 올라간다.
+          include-hidden-files: true
+          path: apps/shop/.lighthouseci/
+          retention-days: 3
+
+  # PR 화면에서 한 이름으로 결과를 본다. 문서만 바뀌어 건너뛴 작업은 통과로 본다.
+  check:
+    name: check
+    needs: [changes, static, build, e2e, budget]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          NEEDS: ${{ toJSON(needs) }}
+        run: echo "$NEEDS" | jq -e 'to_entries | all(.value.result == "success" or .value.result == "skipped")'

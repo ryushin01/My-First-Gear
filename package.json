@@ -1,6 +1,6 @@
 {
   "name": "my-first-gear",
-  "version": "1.9.1",
+  "version": "1.9.2",
   "private": true,
   "scripts": {
     "dev": "node packages/db/scripts/local-stack.mjs dev",
@@ -12,7 +12,8 @@
     "format:check": "prettier --check .",
     "typecheck": "turbo run typecheck",
     "test": "turbo run test",
-    "test:e2e": "turbo run test:e2e --concurrency=1"
+    "test:e2e": "turbo run test:e2e --concurrency=1",
+    "check": "node scripts/check.mjs"
   },
   "devDependencies": {
     "@feature-sliced/steiger-plugin": "^0.8.2",
