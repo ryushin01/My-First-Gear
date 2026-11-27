@@ -14,14 +14,14 @@
   },
   "devDependencies": {
     "@types/pg": "8.23.1",
-    "@vitest/coverage-v8": "5.1.0",
+    "@vitest/coverage-v8": "5.1.1",
     "drizzle-kit": "0.31.11",
     "typescript": "^5.9.3",
-    "vitest": "^5.1.0"
+    "vitest": "^5.1.1"
   },
   "dependencies": {
     "@auth/drizzle-adapter": "1.11.3",
-    "@electric-sql/pglite": "0.5.16",
+    "@electric-sql/pglite": "0.6.0",
     "@mfg/catalog": "workspace:*",
     "drizzle-orm": "0.45.4",
     "pg": "8.23.1",
