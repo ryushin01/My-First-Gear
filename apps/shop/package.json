@@ -11,10 +11,10 @@
     "test:e2e": "playwright test",
     "dev:db": "node ../../packages/db/scripts/with-db.mjs --persist .local-db -- next dev --port 3000",
     "start:db": "node ../../packages/db/scripts/with-db.mjs -- next start",
-    "test": "vitest run",
+    "test": "vitest run --coverage",
     "test:smoke": "playwright test -c playwright.smoke.config.ts",
     "size": "size-limit",
-    "lhci": "lhci autorun"
+    "lhci": "node scripts/lhci.mjs"
   },
   "dependencies": {
     "@fontsource-variable/bodoni-moda": "5.3.0",
@@ -47,6 +47,7 @@
     "@types/react-dom": "^19",
     "@unocss/postcss": "66.13.0",
     "@vitejs/plugin-react": "6.3.0",
+    "@vitest/coverage-v8": "5.1.0",
     "axe-core": "4.14.1",
     "eslint": "^9",
     "eslint-config-next": "16.4.6",

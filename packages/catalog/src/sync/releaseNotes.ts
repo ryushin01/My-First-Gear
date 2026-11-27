@@ -3,6 +3,12 @@ import type { ReleaseNote } from "./rss";
 
 export const releaseNotes: ReleaseNote[] = [
   {
+    version: "1.9.2",
+    date: "2026-11-27",
+    summary:
+      "검사를 한 명령으로 모으고, 커버리지·시각 회귀·예산 검사를 더하고, CI를 나눠 시간을 줄였습니다. 화면과 기능은 그대로입니다. 유료 도구는 쓰지 않습니다. 추가: pnpm check(scripts/check.mjs) — 형식·린트·타입·단위 테스트(static) → 빌드(build) → E2E(e2e [shop|admin] [--shard=1/2]) → 번들 크기·Lighthouse(budget). CI도 단계마다 같은 명령을 부릅니다 추가: Vitest 커버리지(v8, @vitest/cov…",
+  },
+  {
     version: "1.9.1",
     date: "2026-11-27",
     summary:
@@ -55,11 +61,5 @@ export const releaseNotes: ReleaseNote[] = [
     date: "2026-11-21",
     summary:
       ".env와 인터넷 없이 내려받은 그대로 쇼핑몰과 어드민을 띄울 수 있게 했습니다. 루트 pnpm dev·pnpm start: DB 연결 문자열이 없으면 로컬 Postgres(PGlite) 하나를 띄워 시드 상품·데모 회원으로 쇼핑몰(3000)과 어드민(3001)을 함께 띄움(packages/db/scripts/local-stack.mjs). 두 앱이 같은 DB와 캐시 갱신 값을 써서 어드민에서 바꾼 가격·노출이 쇼핑몰에 바로 보임. 연결 문자열이 있으면 그 DB를 씀. 예전 turbo run d…",
-  },
-  {
-    version: "1.5.0",
-    date: "2026-11-20",
-    summary:
-      "1.1.0에서 더한 고가 상품 44개에 실사풍 그림을 그렸습니다. 그동안은 종류별 선 그림이었습니다. PC 부품 26개: i9-12900K(계단형 히트스프레더), 스레드리퍼 PRO 9995WX·9980X(주황 캐리어 프레임), ROG MAXIMUS Z690 EXTREME(I/O 덮개의 LED 점 행렬, 전원 버튼·Q-Code), MSI 프로젝트 제로 X870E·Z890(뒷면 커넥터라 가장자리 전원 단자가 없는 보드, 위장 무늬 방열판), Pro WS TRX50-SAGE(나사 셋 sTR5 소켓, …",
   },
 ];

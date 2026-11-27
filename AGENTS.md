@@ -43,21 +43,22 @@ pnpm --filter admin dev:db    # 같은 DB 폴더로 어드민만
 
 ## 4. 검사·테스트 명령
 
-CI(`.github/workflows/ci.yml`)가 푸시와 PR마다 도는 순서입니다. PR 전에 로컬에서도 돌립니다.
+`pnpm check`(`scripts/check.mjs`) 하나가 CI와 같은 검사를 돌립니다. CI(`.github/workflows/ci.yml`)도 단계별로 같은 명령을 부릅니다. PR 전에 로컬에서 돌립니다.
 
 ```bash
 pnpm install --frozen-lockfile
-pnpm format:check
-pnpm lint                 # ESLint(turbo) + Steiger(shop, admin)
-pnpm typecheck
-pnpm test                 # 컴포넌트·접근성·호환성·PGlite 통합 테스트
-pnpm build
-pnpm --filter shop exec playwright install --with-deps chromium
-CI=1 pnpm --filter shop test:e2e
-CI=1 pnpm --filter admin test:e2e   # 어드민 + 쇼핑몰, 외부 요청을 막는 e2e/offline.spec.ts 포함
-pnpm --filter shop size             # 전체 JS·CSS 예산(.size-limit.json)
-pnpm --filter shop lhci             # Lighthouse(lighthouserc.json)
+pnpm --filter shop exec playwright install --with-deps chromium   # 처음 한 번
+pnpm check                # 아래 네 단계를 차례로
+pnpm check static         # 형식, ESLint(turbo)+Steiger, 타입, 단위 테스트(Vitest 커버리지 기준 포함)
+pnpm check build          # 두 앱 프로덕션 빌드
+pnpm check e2e [shop|admin] [--shard=1/2]   # 쇼핑몰·어드민 E2E(외부 요청 차단·.env 없음·재방문 오프라인·시각 회귀 포함)
+pnpm check budget         # 번들 크기(두 앱 .size-limit.json), Lighthouse CI(빈 포트, 결과는 .lighthouseci/ 파일)
 ```
+
+- 커버리지(v8, `vitest.coverage.ts`): 로직 계층(`packages/catalog`·`db`·`hooks` 전체, 두 앱의 `model`·`shared/lib`, 어드민 `shared/api`)은 줄·문장·함수·분기 80% 이상, 앱 전체는 1.9.2에 잰 기준선 이상. CI는 표를 실행 요약에 씁니다(`scripts/coverage-summary.mjs`). 기준을 낮추지 말고 테스트를 더합니다.
+- 시각 회귀(`apps/*/e2e/visual.spec.ts`)는 리눅스에서만 돌고 기준 이미지(`*-snapshots/*-linux.png`)는 CI가 만듭니다. 화면을 의도해서 바꿨으면 CI 실패 결과물(`e2e-*`)의 새 이미지로 기준 이미지를 바꿔 커밋합니다. 레퍼런스·다른 서비스 화면은 찍지 않습니다.
+- 이미 있는 예산(쇼핑몰 `.size-limit.json`)과 Lighthouse 기준(`lighthouserc.json`)의 숫자는 바꾸지 않습니다. 넘으면 고치거나 보고합니다.
+- CI: 이전 실행 취소(PR), 빌드 한 번을 E2E(앱별 2개로 나눔)·예산 작업이 결과물로 받아 씀, pnpm·`.next/cache`·Playwright 브라우저 캐시, 문서(`docs/`, `*.md`)만 바뀌면 정적 검사만, 실패할 때만 결과물(3일). 모든 작업 결과는 `check` 작업 하나로 모읍니다.
 
 - `pnpm --filter shop test:smoke`는 운영 주소를 읽기 전용으로 검사합니다. 운영 배포가 끝나면 `.github/workflows/smoke.yml`이 자동으로 돌립니다.
 - E2E를 다시 돌릴 때는 예전 서버를 끄고 `.next`를 지운 뒤 빌드합니다.
