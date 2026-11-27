@@ -3,6 +3,12 @@ import type { ReleaseNote } from "./rss";
 
 export const releaseNotes: ReleaseNote[] = [
   {
+    version: "1.8.1",
+    date: "2026-11-27",
+    summary:
+      "변경: 어드민 서버가 쇼핑몰 /api/revalidate로 캐시 갱신을 요청할 때 Fetch API 대신 SuperAgent(superagent 10.4.2)를 씁니다(apps/admin/src/shared/api/shop.ts). 서버 액션에서만 부르는 코드라 Node 런타임에서만 돕니다. 보내는 내용(POST, x-revalidate-secret·content-type 헤더, JSON 본문)과 실패 처리(설정이 없으면 건너뛰고, 4xx·5xx 응답은 그대로 넘어가며, 연결 실패만 오류로 남기…",
+  },
+  {
     version: "1.8.0",
     date: "2026-11-23",
     summary:
@@ -55,11 +61,5 @@ export const releaseNotes: ReleaseNote[] = [
     date: "2026-11-20",
     summary:
       "상품 그림을 빌드할 때 만든 SVG 파일로 옮겨 브라우저가 받는 JS를 줄였습니다. 그림 파일: 쇼핑몰이 빌드할 때 상품 290개의 그림을 /art/<slug>.svg로 미리 만들고(app/art/[file]/route.ts), 화면은 GearArt로 이 파일을 이미지로 받음. 첫 화면의 큰 그림(상품 화면, 홈 신호 카드)은 바로, 나머지는 화면에 다가올 때 받음 그림 코드(실사풍 그림 92개, 종류별 선 그림 35종)는 @mfg/gear-art/server로만 내보내 브라우저 번들에서 빠짐.…",
-  },
-  {
-    version: "1.2.1",
-    date: "2026-11-20",
-    summary:
-      "뱅앤올룹슨 A8 이어폰을 쇼핑몰이 직접 올린 상품으로 더함(p-ep-003, 26만 원). 그동안은 V에서 가져온 상품(놓는 자리·전력만 있는 사양)이었는데, 행거형 오픈에어·14mm 다이내믹·19Ω·20Hz~20kHz·약 22g 같은 실제 사양과 설명, 실사풍 그림을 넣음. 그림은 영디비 리뷰 사진의 정면 배치를 따라 세로 알루미늄 막대와 육각 경첩, 은색 띠 두 줄을 감은 광택 검정 걸이, 납작한 알루미늄 판이 잡은 검은 이어피스, 가늘어지는 고무 부싱을 그림(회사 이름 글자는 넣지 않음).…",
   },
 ];

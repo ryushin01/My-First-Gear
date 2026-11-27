@@ -1,5 +1,11 @@
 # 버전 기록
 
+## 1.8.1 - 2026-11-27
+
+- 변경: 어드민 서버가 쇼핑몰 `/api/revalidate`로 캐시 갱신을 요청할 때 Fetch API 대신 SuperAgent(`superagent` 10.4.2)를 씁니다(`apps/admin/src/shared/api/shop.ts`). 서버 액션에서만 부르는 코드라 Node 런타임에서만 돕니다. 보내는 내용(POST, `x-revalidate-secret`·`content-type` 헤더, JSON 본문)과 실패 처리(설정이 없으면 건너뛰고, 4xx·5xx 응답은 그대로 넘어가며, 연결 실패만 오류로 남기고 예외를 던지지 않음)는 그대로입니다
+- 변경: 쇼핑몰이 응답하지 않을 때 어드민 작업이 끝없이 기다리지 않도록 요청에 10초 시간 제한을 두었습니다(넘기면 연결 실패와 같이 오류만 남김)
+- 시험: 실제 Node HTTP 서버로 요청 방식·주소·헤더·본문, 설정이 없을 때 건너뛰기, 오류 응답과 연결 실패 처리를 `apps/admin/src/shared/api/shop.test.ts`로 검사
+
 ## 1.8.0 - 2026-11-23
 
 - 추가: 쇼핑몰 RSS 피드 `/feed.xml`(RSS 2.0, `application/rss+xml`). 출시일이 있는 상품을 최신 출시순 20건과 `CHANGELOG.md`의 최신 업데이트 10건을 합쳐 30건까지 싣고, 항목마다 제목·절대 주소·guid·발행일(RFC 822)·설명을 담습니다. V에서 가져와 출시일을 모르는 상품은 뺍니다. 요청 값을 읽지 않아 빌드할 때 정적으로 만들며, 파일 시스템을 읽지 않도록 업데이트 소식은 `CHANGELOG.md`에서 미리 만든 `packages/catalog/src/sync/releaseNotes.ts`(생성 파일)를 씁니다
