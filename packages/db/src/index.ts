@@ -1,5 +1,5 @@
-export { createDb, getDb, hasDatabase, resolveConnectionString } from "./client";
-export type { Db } from "./client";
+export { createDb, databaseMode, demoDatabaseEnabled, getDb, hasDatabase, resolveConnectionString, warmDemoDb } from "./client";
+export type { DatabaseMode, Db } from "./client";
 export * from "./schema";
 export { applyMerch, listMerch, seedMerch, updateMerch } from "./merch";
 export type { Merch, MerchPatch } from "./merch";

@@ -3,6 +3,12 @@ import type { ReleaseNote } from "./rss";
 
 export const releaseNotes: ReleaseNote[] = [
   {
+    version: "1.9.1",
+    date: "2026-11-27",
+    summary:
+      "포트폴리오가 API·DB·외부 서비스 없이도, .env 없이도, 인터넷이 끊겨도 비거나 깨지지 않게 했습니다. 수정: 쇼핑몰·어드민 빌드가 Google Fonts(next/font/google)에서 글꼴을 받아 인터넷이 없으면 실패하던 문제. 같은 글꼴 파일을 Fontsource 패키지(@fontsource/ 5.3)로 설치해 라틴 글꼴은 next/font/local, 한글 글꼴은 글자 묶음 조각 CSS로 넣고 대체 글꼴 지표는 이전 값 그대로 둡니다. 글꼴과 굵기, 화면 모양은 같습니다 수정:…",
+  },
+  {
     version: "1.9.0",
     date: "2026-11-27",
     summary:
@@ -55,11 +61,5 @@ export const releaseNotes: ReleaseNote[] = [
     date: "2026-11-20",
     summary:
       "1.1.0에서 더한 고가 상품 44개에 실사풍 그림을 그렸습니다. 그동안은 종류별 선 그림이었습니다. PC 부품 26개: i9-12900K(계단형 히트스프레더), 스레드리퍼 PRO 9995WX·9980X(주황 캐리어 프레임), ROG MAXIMUS Z690 EXTREME(I/O 덮개의 LED 점 행렬, 전원 버튼·Q-Code), MSI 프로젝트 제로 X870E·Z890(뒷면 커넥터라 가장자리 전원 단자가 없는 보드, 위장 무늬 방열판), Pro WS TRX50-SAGE(나사 셋 sTR5 소켓, …",
-  },
-  {
-    version: "1.4.0",
-    date: "2026-11-20",
-    summary:
-      "브랜드와 상품 이름에 영어를 함께 적었습니다. 영문 이름: 이름에 한글이 있는 상품 260개(직접 올린 상품 123개, V에서 가져온 상품 137개)에 제조사의 영문 제품명을 붙임(nameEn). 예: 두카티 파니갈레 V4 S → Ducati Panigale V4 S, 허먼밀러 뉴 에어론 → Herman Miller Aeron 브랜드 영문 표기: 한글 브랜드 30곳에 영문 표기를 붙임(brandEn). 삼성전자 Samsung Electronics, LG전자 LG Electronics, SK하이닉…",
   },
 ];

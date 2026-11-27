@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/shared/config";
 import { fontVariables } from "../fonts";
 import "../styles/globals.css";
+import { SiteNotices } from "./SiteNotices";
 
 export const rootMetadata: Metadata = {
   metadataBase: SITE_URL,
@@ -18,6 +19,7 @@ export function RootLayout({ children }: { children: ReactNode }) {
     <html lang="ko" className={fontVariables} data-bw="off">
       <body>
         <div aria-hidden="true" className="crt-overlay" />
+        <SiteNotices />
         {children}
       </body>
     </html>

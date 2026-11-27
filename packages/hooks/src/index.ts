@@ -2,3 +2,5 @@
 export { ACTION_FAILED_MESSAGE, callAction } from "./actions";
 export type { ActionFailure } from "./actions";
 export { useActionFormLock, useSubmitLock } from "./useSubmitLock";
+export { useOnline } from "./useOnline";
+export { useServiceWorker } from "./useServiceWorker";

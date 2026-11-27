@@ -6,12 +6,21 @@ import { ACTION_FAILED_MESSAGE, createSessionValue, SESSION_COOKIE, SESSION_TTL_
 import { guardAction, samePassword } from "@/shared/lib/server";
 import type { ActionState } from "@/shared/ui";
 import { attemptKey, getDb, hasDatabase, LOGIN_WINDOW_MINUTES, RATE_LIMITS, recordAttempt, reserveAttempt } from "@mfg/db";
-import { DEMO_PASSWORD_HINT } from "../model/demo";
+import { DEMO_PASSWORD_HINT, usesDemoPassword } from "../model/demo";
 
 export async function loginAction(_: ActionState, formData: FormData): Promise<ActionState> {
+  return signIn(String(formData.get("password") ?? ""), formData);
+}
+
+/** "데모로 둘러보기": 데모 비밀번호를 쓰는 동안(MFG_ADMIN_PASSWORD가 없거나 데모 값)에만 비밀번호 없이 들어간다. */
+export async function demoLoginAction(_: ActionState, formData: FormData): Promise<ActionState> {
+  if (!usesDemoPassword()) return { ok: false, message: "데모 입장을 쓸 수 없습니다. 비밀번호로 로그인해 주세요." };
+  return signIn(DEMO_PASSWORD_HINT, formData);
+}
+
+async function signIn(password: string, formData: FormData): Promise<ActionState> {
   // 공개 포트폴리오 데모라 따로 정하지 않으면 데모 비밀번호를 쓴다. (데이터는 매일 초기화)
   const expected = process.env.MFG_ADMIN_PASSWORD || DEMO_PASSWORD_HINT;
-  const password = String(formData.get("password") ?? "");
   return guardAction<ActionState>(
     "admin-login",
     async () => {

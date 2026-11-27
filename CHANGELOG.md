@@ -1,5 +1,19 @@
 # 버전 기록
 
+## 1.9.1 - 2026-11-27
+
+포트폴리오가 API·DB·외부 서비스 없이도, `.env` 없이도, 인터넷이 끊겨도 비거나 깨지지 않게 했습니다.
+
+- 수정: 쇼핑몰·어드민 빌드가 Google Fonts(`next/font/google`)에서 글꼴을 받아 인터넷이 없으면 실패하던 문제. 같은 글꼴 파일을 Fontsource 패키지(`@fontsource/*` 5.3)로 설치해 라틴 글꼴은 `next/font/local`, 한글 글꼴은 글자 묶음 조각 CSS로 넣고 대체 글꼴 지표는 이전 값 그대로 둡니다. 글꼴과 굵기, 화면 모양은 같습니다
+- 수정: DB 연결 문자열이 없을 때(`.env` 없음) 주문·조회·상담·회원 로그인이 "서버에 연결할 수 없습니다"로 막히고 어드민 화면이 오류로 끝나던 문제. 앱 서버 안에 임시 데모 DB(PGlite 메모리, 마이그레이션의 시드 상품·데모 회원)를 띄워 그대로 씁니다. 서버를 켤 때 미리 띄웁니다(`instrumentation.ts`)
+- 추가: 설정한 DB가 접속 오류(연결 거부·이름 풀이 실패·시간 초과 8초 등)를 내면 30초 동안 같은 데모 DB로 바꿔 쓰고 다시 접속해 봅니다. 쿼리 오류는 그대로 냅니다. `MFG_DEMO_DB=off`면 데모 DB를 끄고 원래 동작으로 돌아갑니다(빌드 중에는 늘 꺼짐)
+- 추가: 데모 DB를 쓰는 동안 두 앱 화면 위에 "데모 DB로 보고 있습니다" 안내와 서버를 다시 켜면 처음 상태로 돌아간다는 안내(쇼핑몰은 `/api/demo-status`를 읽음)
+- 추가: 어드민 로그인 화면의 "데모로 둘러보기" 버튼. 데모 비밀번호를 쓰는 동안(`MFG_ADMIN_PASSWORD` 없음)에만 보이고, 서버가 데모 비밀번호를 넣어 같은 로그인(시도 제한 포함)을 합니다
+- 추가: 재방문 오프라인. 두 앱이 프로덕션 빌드에서 서비스 워커(`public/sw.js`)를 등록해 한 번 본 화면과 정적 파일을 기기에 담아 두고, 인터넷이 끊기면 그 화면이나 오프라인 안내 화면(홈 링크)을 보여 줍니다. 서버 액션·API·RSC 요청과 다른 사이트 요청은 건드리지 않고, 어드민 프록시는 `sw.js`·`/api/demo-status`를 로그인 없이 엽니다
+- 추가: 인터넷 연결이 끊기면 화면 위에 "인터넷 연결이 끊겼습니다" 안내(`role="status"`, `@mfg/hooks`의 `useOnline`)
+- 변경: 로컬 DB 스크립트(`packages/db/scripts/local-db.mjs`)가 앱의 데모 DB와 같은 `packages/db/src/localServer.ts`를 씁니다(Node 24가 타입을 지워 바로 실행). `@electric-sql/pglite`·`pg-gateway`를 `@mfg/db`의 실행 의존성으로 옮기고, 두 앱이 PGlite를 번들하지 않고(`serverExternalPackages`) 마이그레이션 폴더를 서버 함수에 넣습니다(`outputFileTracingIncludes`)
+- 시험: 고치기 전에 실패하는 테스트를 먼저 넣었습니다. `.env` 없이 띄운 쇼핑몰에서 데모 DB 안내·데모 회원 둘러보기·모의 결제와 주문 조회, `.env` 없이 띄운 어드민에서 데모 DB 안내·데모로 둘러보기·상품 표(`e2e/no-env.spec.ts`), 본 화면을 인터넷 없이 다시 열기·끊김 안내·본 적 없는 화면의 오프라인 안내(`e2e/offline-revisit.spec.ts`), `.env` 없음·DB 끊김·`MFG_DEMO_DB=off`·빌드 중 동작(`packages/db/src/demo-db.test.ts`), 글꼴을 Google Fonts에서 받지 않고 파일이 모두 로컬에 있는지(`src/_app/fonts/fonts.test.ts`), 연결 상태 훅, 안내·데모 입장 컴포넌트(Testing Library·axe). 네트워크를 막고(`https_proxy`를 닫힌 포트로) 두 앱 빌드가 되는 것도 확인했습니다
+
 ## 1.9.0 - 2026-11-27
 
 쇼핑몰 회원 로그인을 직접 만든 세션에서 Auth.js v5(`next-auth` 5.0.0-beta.32)의 Credentials 공급자와 Drizzle 어댑터(`@auth/drizzle-adapter` 1.11.3)로 옮겼습니다. 기존 회원은 다시 가입하지 않고 같은 비밀번호로 로그인합니다.

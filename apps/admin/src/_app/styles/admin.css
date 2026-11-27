@@ -932,3 +932,32 @@ code {
     height: 80px;
   }
 }
+
+/* ── 연결 끊김·데모 DB 안내 ── */
+.sk-offline-notice p {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 1000;
+  margin: 0;
+  padding: 10px 16px;
+  background: var(--sk-blue);
+  color: var(--sk-white);
+  text-align: center;
+  line-height: 1.5;
+}
+.sk-demo-notice {
+  padding: 10px 24px;
+  border-bottom: 1px dashed var(--sk-blue);
+  background: var(--sk-white);
+  color: var(--sk-blue);
+  line-height: 1.5;
+}
+/* 왼쪽 고정 세로 메뉴가 있는 화면에서는 메뉴 오른쪽부터 쓴다. */
+body:has(.sk-layout) .sk-demo-notice {
+  padding-left: calc(var(--sk-side-w) + 24px);
+}
+@media (max-width: 767.9px) {
+  body:has(.sk-layout) .sk-demo-notice {
+    padding-left: 24px;
+  }
+}

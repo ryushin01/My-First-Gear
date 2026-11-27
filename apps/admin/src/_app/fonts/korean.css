@@ -1,0 +1,16 @@
+/*
+ * 한글 글꼴(Noto Sans KR)의 CSS 변수와 대체 글꼴.
+ * 대체 글꼴 지표(ascent·descent·size-adjust)는 이전 next/font/google이 만든 값과 같아, 글꼴이 늦게 와도 줄 높이가 덜 흔들린다.
+ */
+:root {
+  --ff-ko: "Noto Sans KR", "Noto Sans KR Fallback";
+}
+
+@font-face {
+  font-family: "Noto Sans KR Fallback";
+  src: local("Arial");
+  ascent-override: 110.73%;
+  descent-override: 27.49%;
+  line-gap-override: 0%;
+  size-adjust: 104.76%;
+}
