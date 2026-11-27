@@ -1,5 +1,18 @@
 # 버전 기록
 
+## 1.9.0 - 2026-11-27
+
+쇼핑몰 회원 로그인을 직접 만든 세션에서 Auth.js v5(`next-auth` 5.0.0-beta.32)의 Credentials 공급자와 Drizzle 어댑터(`@auth/drizzle-adapter` 1.11.3)로 옮겼습니다. 기존 회원은 다시 가입하지 않고 같은 비밀번호로 로그인합니다.
+
+- 변경: 로그인·가입·로그아웃이 Auth.js `signIn`·`signOut`(서버 액션)을 거칩니다. 비밀번호(scrypt 해시) 확인과 로그인 시도 제한(같은 이메일+IP 10분 5번, 한 IP 10분 30번)은 Credentials 공급자의 `authorize`가 하고, 입력은 zod로 검사합니다
+- 변경: 세션은 Auth.js JWT 세션(7일, 암호화된 `authjs.session-token` 쿠키, `HttpOnly`·`SameSite=Lax`, https에서 `Secure`)입니다. 로그인마다 `auth_sessions`에 행을 만들고 JWT에는 그 토큰만 담아, 로그아웃·데모 초기화·만료로 행이 없어지면 쿠키가 남아 있어도 바로 로그인이 아닙니다(Credentials 공급자는 Auth.js에서 데이터베이스 세션을 지원하지 않음)
+- 변경: Auth.js 비밀값은 새로 만들지 않고 기존 `MFG_SESSION_SECRET`을 `secret` 옵션으로 씁니다(`AUTH_SECRET` 없음)
+- 추가: 마이그레이션 `20261127044105_authjs` — `users`에 Auth.js 회원 id(`auth_id`, 기존 회원마다 자동으로 채움)·`email_verified`·`image` 열을 더하고 `password_hash`를 비워 둘 수 있게 하며(나중에 외부 로그인 회원 자리), `auth_accounts`·`auth_sessions`·`auth_verification_tokens` 테이블을 더합니다. 기존 회원·주문·후기 데이터는 그대로입니다
+- 추가: 로그인 화면에 "데모 회원으로 둘러보기" 버튼(공개 데모 계정으로 바로 로그인)
+- 참고: 1.8.x의 `mfg_session` 쿠키는 더 이상 읽지 않아 배포 뒤 한 번 다시 로그인해야 합니다. 이전 `sessions` 테이블은 배포 중 이전 배포가 읽을 수 있게 이번 버전에 남겨 두고 매일 기록 정리가 만료된 행을 지웁니다
+- 참고: 어드민 로그인은 회원 계정이 아니라 공용 비밀번호와 별도 서명 쿠키(`MFG_ADMIN_SECRET`)라 이번에 옮기지 않았습니다. OAuth 공급자는 키가 필요해 넣지 않았습니다
+- 시험: 1.8.x 마이그레이션까지 적용한 DB에 회원을 넣고 새 마이그레이션을 적용해 회원이 남고 `auth_id`가 채워지며 같은 비밀번호로 확인되고 어댑터로 찾아지는지(`packages/db/src/authjs-migration.test.ts`), 로그인 결과 구분·서버 세션 행이 없을 때 쿠키 정리(`session.test.ts`), 로그인 실패 안내와 데모 입장 버튼(Testing Library·axe), E2E로 데모 입장과 세션 쿠키 속성, 로그인 성공·실패, 시도 제한, 보호 경로 리다이렉트, 로그아웃 뒤 이전 쿠키 무효를 검사
+
 ## 1.8.1 - 2026-11-27
 
 - 변경: 어드민 서버가 쇼핑몰 `/api/revalidate`로 캐시 갱신을 요청할 때 Fetch API 대신 SuperAgent(`superagent` 10.4.2)를 씁니다(`apps/admin/src/shared/api/shop.ts`). 서버 액션에서만 부르는 코드라 Node 런타임에서만 돕니다. 보내는 내용(POST, `x-revalidate-secret`·`content-type` 헤더, JSON 본문)과 실패 처리(설정이 없으면 건너뛰고, 4xx·5xx 응답은 그대로 넘어가며, 연결 실패만 오류로 남기고 예외를 던지지 않음)는 그대로입니다

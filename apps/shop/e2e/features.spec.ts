@@ -99,7 +99,7 @@ test("주문 취소와 배송 단계, 재입고 알림", async ({ page }) => {
 
 test("로그인 시도 제한과 로그아웃 뒤 세션 무효화", async ({ page, context }) => {
   const email = await signup(page);
-  const cookie = (await context.cookies()).find((c) => c.name === "mfg_session")!;
+  const cookie = (await context.cookies()).find((c) => c.name === "authjs.session-token")!;
   await page.getByRole("button", { name: "로그아웃" }).click();
   await page.waitForURL(/\/$/);
   await context.addCookies([cookie]); // 로그아웃 전 쿠키를 다시 넣어도

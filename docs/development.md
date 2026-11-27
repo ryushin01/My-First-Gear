@@ -30,7 +30,14 @@ pnpm 워크스페이스와 Turborepo로 묶은 모노레포입니다.
 - 주문은 서버 액션 `placeOrderAction`이 처리합니다. 클라이언트가 보낸 가격은 쓰지 않고, 한 트랜잭션 안에서 DB 가격으로 다시 계산하고 재고를 줄입니다. 같은 상품이 여러 줄이면 합친 수량으로 재고를 확인하고(서버 액션은 누구나 직접 부를 수 있음), 조립 서비스는 한 번만 받습니다. 주문 번호(`MFG-YYMMDD-NNNNNN`)는 암호학적 난수로 만들고 겹치면 새 번호로 다시 넣습니다. 그 뒤 `updateTag("merch")`로 캐시를 갱신합니다.
 - 어드민이 판매 정보를 바꾸면 쇼핑몰의 `POST /api/revalidate`(헤더 `x-revalidate-secret`)를 호출해 캐시를 비웁니다.
 - 장바구니와 PC 견적은 브라우저 `localStorage`에 둡니다. 견적은 `/build?b=…` 주소로 공유하고, 회원은 마이페이지에 저장할 수 있습니다.
-- **회원 세션:** 이메일·비밀번호(scrypt 해시, 비동기로 계산해 이벤트 루프를 막지 않음) 로그인. 없는 이메일도 가짜 해시를 한 번 검사해 응답 시간으로 가입 여부가 드러나지 않게 합니다. 세션은 DB(`sessions`)에 두고 `httpOnly` 쿠키 `mfg_session`에는 서명한 세션 id만 담습니다. 로그아웃하면 행을 지워 그 쿠키는 바로 무효가 됩니다. 화면 표시용 이름만 `mfg_member` 쿠키에 둡니다. 서버 세션이 사라졌는데(데모 초기화·만료) 이 쿠키가 남으면, 서버 액션(`getActionUserId`)이 두 쿠키를 지우고 회원 동기화가 화면을 로그인 전 모습으로 바꿉니다. 로그아웃하면 이 기기의 장바구니·견적을 비웁니다(서버에 저장되어 다음 로그인 때 돌아옴).
+- **회원 세션(1.9.0부터 Auth.js):** 쇼핑몰 회원 로그인은 Auth.js v5(`next-auth`)의 Credentials 공급자와 Drizzle 어댑터(`@auth/drizzle-adapter`)로 합니다. 설정은 `apps/shop/src/entities/member/api/auth.ts` 하나이고, 화면·액션은 `entities/member`의 `signInWithPassword`·`getSessionUser`·`getActionUserId`·`endSession`만 부릅니다.
+  - 비밀번호: 이메일·비밀번호(scrypt 해시, 비동기로 계산해 이벤트 루프를 막지 않음)를 `authorize`에서 확인합니다. 입력은 zod로 검사하고, 없는 이메일도 가짜 해시를 한 번 검사해 응답 시간으로 가입 여부가 드러나지 않게 합니다. 기존 회원의 해시(`users.password_hash`)를 그대로 검사하므로 1.8.x 회원은 다시 가입하지 않고 같은 비밀번호로 로그인합니다.
+  - 회원 테이블: Auth.js 회원 테이블을 따로 두지 않고 기존 `users`에 `auth_id`(문자열, Auth.js의 회원 id)·`email_verified`·`image` 열을 더했습니다. 어댑터는 `packages/db/src/authAdapter.ts`의 `authUsersView`로 같은 행을 Auth.js 모양으로 봅니다. 주문·후기 등은 그대로 정수 `users.id`를 가리키고, `auth_accounts`·`auth_sessions`·`auth_verification_tokens`는 `auth_id`를 가리킵니다(회원을 지우면 함께 지워짐). 외부 로그인(OAuth) 공급자는 키가 필요해 넣지 않았고, 넣으면 `auth_accounts`에 계정을 잇습니다.
+  - 세션: Auth.js는 Credentials 공급자에 데이터베이스 세션을 지원하지 않아 JWT 세션(7일)을 쓰되, 로그인마다 `auth_sessions`에 행을 만들고 JWT에는 그 토큰(`sid`)만 담습니다. 회원을 읽을 때마다 이 행을 한 번의 질의로 확인하므로 로그아웃·데모 초기화·만료로 행이 없어지면 쿠키가 남아 있어도 바로 로그인이 아닙니다. 세션 쿠키는 Auth.js 기본값 `authjs.session-token`(https에서는 `__Secure-` 접두사와 `Secure`)이고 `HttpOnly`·`SameSite=Lax`이며, JWT는 암호화(JWE)되어 브라우저에서 내용을 볼 수 없습니다. 1.8.x의 `mfg_session` 쿠키와 `sessions` 테이블은 더 이상 쓰지 않습니다(배포 중 이전 배포가 읽을 수 있게 테이블은 이번 버전에 남겨 두고, 남은 행은 기록 정리가 지움).
+  - 비밀값: Auth.js의 `AUTH_SECRET` 대신 `secret` 옵션에 기존 `MFG_SESSION_SECRET`을 넣습니다(새 비밀값 없음). 운영(Vercel)에는 꼭 있어야 하고, 이 컴퓨터에서 띄운 빌드는 로컬 전용 값을 씁니다.
+  - CSRF·라우트: 로그인·로그아웃은 서버 액션에서 Auth.js의 `signIn`·`signOut`을 부르고(Next 서버 액션의 Origin 검사가 CSRF를 막음), `/api/auth/*` 경로는 열지 않습니다. `debug`를 끄고 로그인 실패는 로그에 남기지 않아 비밀번호가 로그에 나가지 않습니다.
+  - 데모 입장: 로그인 화면의 "데모 회원으로 둘러보기"가 공개 데모 계정(`demo@myfirstgear.dev`)으로 같은 Credentials 로그인을 합니다. DB가 없으면(오프라인) 어댑터 없이 뜨고, 로그인·가입·데모 입장은 "회원 서버에 연결할 수 없습니다"로 안내하며 화면은 그대로 뜹니다.
+  - 화면 표시용 이름만 `mfg_member` 쿠키에 둡니다(Auth.js `events.signIn`이 둠). 서버 세션이 사라졌는데(데모 초기화·만료) 이 쿠키가 남으면, 서버 액션(`getActionUserId`)이 두 쿠키를 지우고 회원 동기화가 화면을 로그인 전 모습으로 바꿉니다. 로그아웃하면 이 기기의 장바구니·견적을 비웁니다(서버에 저장되어 다음 로그인 때 돌아옴).
 - **시도 제한:** `login_attempts`(키는 해시)에 기록하고 `RATE_LIMITS`(`packages/db/src/member.ts`)의 규칙으로 막습니다.
 
   | 대상 | 키 | 한도 |
@@ -87,7 +94,7 @@ PGlite를 PostgreSQL 주 버전이 다른 판으로 올리면(0.3 → 0.5는 Pos
 | `DATABASE_URL` | 두 앱 | 운영 Postgres(Neon) 연결 문자열. Vercel의 Neon 연동이 넣어 준다 |
 | `MFG_DATABASE_URL` | 두 앱 | 로컬·테스트 DB 연결 문자열 (`with-db.mjs`가 넣어 줌, `DATABASE_URL`보다 우선) |
 | `MFG_REVALIDATE_SECRET` | 두 앱 | 쇼핑몰 캐시 갱신 엔드포인트의 비밀 값 |
-| `MFG_SESSION_SECRET` | 쇼핑몰 | 회원 세션 쿠키 서명 키 (Vercel 운영 필수, 로컬은 개발용 기본값) |
+| `MFG_SESSION_SECRET` | 쇼핑몰 | 회원 세션(Auth.js JWT) 암호화·서명 키. Auth.js `secret` 옵션으로 넘기므로 `AUTH_SECRET`은 따로 두지 않는다 (Vercel 운영 필수, 로컬은 개발용 기본값) |
 | `CRON_SECRET` | 쇼핑몰 | 데모 초기화 크론(`/api/cron/reset-demo`) 확인용 |
 | `NEXT_PUBLIC_SITE_URL` | 쇼핑몰 | 선택. sitemap·OG 절대 주소. 없으면 Vercel의 운영 주소(`VERCEL_PROJECT_PRODUCTION_URL`) |
 | `MFG_SHOP_URL` | 어드민 | 쇼핑몰 주소 (캐시 갱신 호출용) |

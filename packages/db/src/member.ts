@@ -2,47 +2,51 @@ import { and, count, eq, gt, lt, sql } from "drizzle-orm";
 import { createHash, randomBytes } from "node:crypto";
 import type { Db } from "./client";
 import type { PublicUser } from "./auth";
-import { loginAttempts, memberStates, restockRequests, sessions, users, type StoredBuild, type StoredCartLine } from "./schema";
+import { authSessions, loginAttempts, memberStates, restockRequests, sessions, users, type StoredBuild, type StoredCartLine } from "./schema";
 
-// 세션
+// 세션 (Auth.js의 auth_sessions. 회원 쪽에서는 정수 id로 다룬다)
 
+/** 로그인 세션을 하나 만든다. 쿠키(JWT)에는 이 id만 담는다. */
 export async function createSession(db: Db, userId: number, ttlSeconds: number): Promise<{ id: string; expiresAt: Date }> {
   const id = randomBytes(32).toString("base64url");
   const expiresAt = new Date(Date.now() + ttlSeconds * 1000);
-  await db.insert(sessions).values({ id, userId, expiresAt });
+  const [user] = await db.select({ authId: users.authId }).from(users).where(eq(users.id, userId)).limit(1);
+  if (!user) throw new Error("세션을 만들 회원이 없습니다.");
+  await db.insert(authSessions).values({ sessionToken: id, userId: user.authId, expires: expiresAt });
   return { id, expiresAt };
-}
-
-/** 살아 있는 세션이면 회원 id, 아니면 null */
-export async function getSessionUser(db: Db, id: string): Promise<number | null> {
-  const row = await db.query.sessions.findFirst({ where: and(eq(sessions.id, id), gt(sessions.expiresAt, new Date())) });
-  return row?.userId ?? null;
 }
 
 /** 살아 있는 세션의 회원(id, 이메일, 이름)을 한 번의 질의로 읽는다. 없으면 null */
 export async function getSessionMember(db: Db, id: string): Promise<PublicUser | null> {
   const [row] = await db
     .select({ id: users.id, email: users.email, name: users.name })
-    .from(sessions)
-    .innerJoin(users, eq(users.id, sessions.userId))
-    .where(and(eq(sessions.id, id), gt(sessions.expiresAt, new Date())))
+    .from(authSessions)
+    .innerJoin(users, eq(users.authId, authSessions.userId))
+    .where(and(eq(authSessions.sessionToken, id), gt(authSessions.expires, new Date())))
     .limit(1);
   return row ?? null;
 }
 
+/** 살아 있는 세션이면 회원 id, 아니면 null */
+export async function getSessionUser(db: Db, id: string): Promise<number | null> {
+  return (await getSessionMember(db, id))?.id ?? null;
+}
+
 export async function deleteSession(db: Db, id: string) {
-  await db.delete(sessions).where(eq(sessions.id, id));
+  await db.delete(authSessions).where(eq(authSessions.sessionToken, id));
 }
 
 /**
- * 쌓이기만 하는 기록을 지운다: 만료된 세션, 하루 지난 시도 기록(제한 창은 길어야 1시간).
+ * 쌓이기만 하는 기록을 지운다: 만료된 세션(1.8.x의 sessions 포함), 하루 지난 시도 기록(제한 창은 길어야 1시간).
  * 매일 크론이 부른다. 데모 초기화를 끈 실제 운영에서도 DB가 계속 커지지 않게 한다.
  */
 export async function purgeStaleRecords(db: Db): Promise<{ sessions: number; attempts: number }> {
-  const expired = await db.delete(sessions).where(lt(sessions.expiresAt, new Date())).returning({ id: sessions.id });
+  const now = new Date();
+  const expired = await db.delete(authSessions).where(lt(authSessions.expires, now)).returning({ id: authSessions.sessionToken });
+  const legacy = await db.delete(sessions).where(lt(sessions.expiresAt, now)).returning({ id: sessions.id });
   const dayAgo = new Date(Date.now() - 24 * 60 * 60 * 1000);
   const old = await db.delete(loginAttempts).where(lt(loginAttempts.createdAt, dayAgo)).returning({ id: loginAttempts.id });
-  return { sessions: expired.length, attempts: old.length };
+  return { sessions: expired.length + legacy.length, attempts: old.length };
 }
 
 // 시도 제한 (로그인, 비회원 주문 조회, 상담 신청, 가입)

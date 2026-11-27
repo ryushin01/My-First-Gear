@@ -7,7 +7,7 @@ import { clearCart } from "@/entities/cart";
 import { flushMemberSaves, notifyMemberChanged } from "@/entities/member";
 import { callAction, useActionFormLock } from "@/shared/lib";
 import { ErrorSummary, TextField } from "@/shared/ui";
-import { loginAction, logoutAction, signupAction, type AuthState } from "../api/actions";
+import { demoLoginAction, loginAction, logoutAction, signupAction, type AuthState } from "../api/actions";
 
 /** 클라이언트 상태를 모두 버리는 전체 페이지 이동 (로그인 상태가 바뀔 때만 쓴다) */
 function hardNavigate(path: string) {
@@ -77,6 +77,30 @@ export function LoginForm({ next }: { next: string }) {
           회원 가입
         </Link>
       </p>
+    </form>
+  );
+}
+
+/** 공개 데모 계정으로 바로 들어가는 버튼. 데모 데이터는 매일 04:00(KST)에 처음 상태로 돌아간다. */
+export function DemoLoginButton({ next }: { next: string }) {
+  const [state, action, pending] = useActionState(demoLoginAction, null);
+  const guardSubmit = useActionFormLock(state, true);
+  const ref = useAfterAuth(state);
+  const titleId = useId();
+  return (
+    <form action={action} onSubmit={guardSubmit} className="flex max-w-md flex-col gap-2">
+      <div ref={ref}>
+        <Feedback state={state} titleId={titleId} />
+      </div>
+      <input type="hidden" name="next" value={next} />
+      <button
+        type="submit"
+        disabled={pending}
+        className="min-h-12 rounded-md border border-white/30 px-6 font-medium hover:border-white disabled:cursor-wait disabled:opacity-60"
+      >
+        {pending ? "들어가는 중…" : "데모 회원으로 둘러보기"}
+      </button>
+      <p className="text-sm text-mute-200">가입 없이 데모 회원(김기어)으로 들어갑니다. 데모 데이터는 매일 새벽 4시에 처음 상태로 돌아갑니다.</p>
     </form>
   );
 }

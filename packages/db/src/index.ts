@@ -18,6 +18,7 @@ export type { Order, OrderEvent, OrderLine, OrderWithLines, PlaceOrderInput, Sta
 export { createConsult, listConsults, updateConsultStatus } from "./consults";
 export type { ConsultRequest } from "./consults";
 export { resetDemoData } from "./reset";
+export { authUsersView, createAuthAdapter } from "./authAdapter";
 export { authenticate, AuthError, createUser, getUser, hashPassword, listMembers, verifyPassword } from "./auth";
 export type { PublicUser } from "./auth";
 export {
