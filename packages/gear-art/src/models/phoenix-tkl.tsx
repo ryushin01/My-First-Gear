@@ -19,26 +19,26 @@ const HALF = W / 2;
 const CASE_X = HALF + 0.55; // 케이스 가로 반
 const CASE_D = 7.35; // 케이스 앞뒤 길이
 const KEY_Y0 = 0.62; // 맨 앞줄 키캡이 시작하는 y
-const TOP = 1.3; // 케이스 윗면 높이
-const PLATE = 1.17; // 키캡이 서는 플레이트 높이
+const TOP = 1.6; // 케이스 윗면 높이
+const PLATE = 1.46; // 키캡이 서는 플레이트 높이
 
-const SILVER = "#c3c7cd";
-const SILVER_DARK = "#7f848c";
+const BLACK = "#17181b";
 const RED = "#b3151f";
 const RED_DARK = "#5e0a10";
-const PLATE_COLOR = "#2b2d33";
+const PLATE_COLOR = "#520b12";
 
 /* ───────────── 카메라 ───────────── */
 
 const TYPING = (6.5 * Math.PI) / 180;
-const YAW = (36 * Math.PI) / 180;
-const PITCH = (35 * Math.PI) / 180;
-const CAM = 34;
+const YAW = (52 * Math.PI) / 180;
+const PITCH = (33 * Math.PI) / 180;
+const CAM = 26;
 
 /** 투영 전 좌표(배율·위치 보정 전) */
-function rawProject([x, y, z]: P3): P2 {
-  const ty = y * Math.cos(TYPING) - z * Math.sin(TYPING);
-  const tz = y * Math.sin(TYPING) + z * Math.cos(TYPING);
+function rawProject([x, y, z]: P3, tilt = true): P2 {
+  const a = tilt ? TYPING : 0;
+  const ty = y * Math.cos(a) - z * Math.sin(a);
+  const tz = y * Math.sin(a) + z * Math.cos(a);
   const x1 = x * Math.cos(YAW) - ty * Math.sin(YAW);
   const y1 = x * Math.sin(YAW) + ty * Math.cos(YAW);
   const depth = CAM + y1 * Math.cos(PITCH) - tz * Math.sin(PITCH);
@@ -55,12 +55,12 @@ const FIT = (() => {
   const maxX = Math.max(...xs);
   const minY = Math.min(...ys);
   const maxY = Math.max(...ys);
-  const scale = 450 / (maxX - minX);
-  return { scale, ox: 250 - ((minX + maxX) / 2) * scale, oy: 262 - ((minY + maxY) / 2) * scale };
+  const scale = Math.min(460 / (maxX - minX), 380 / (maxY - minY));
+  return { scale, ox: 250 - ((minX + maxX) / 2) * scale, oy: 255 - ((minY + maxY) / 2) * scale };
 })();
 
-function project(p: P3): P2 {
-  const [x, y] = rawProject(p);
+function project(p: P3, tilt = true): P2 {
+  const [x, y] = rawProject(p, tilt);
   return [FIT.ox + x * FIT.scale, FIT.oy + y * FIT.scale];
 }
 
@@ -133,42 +133,40 @@ const caseLoop = (inset: number): P2[] => loop(-CASE_X + inset, inset, CASE_X - 
  * 둘레를 따라 세운 옆면 띠. 카메라 쪽을 보는 면만 그린다.
  * inner가 참이면 안쪽 벽(열린 구멍의 벽)이라 보는 쪽이 반대가 된다.
  */
+type Map2 = (p: P2) => P2;
+const at =
+  (z: number): Map2 =>
+  ([x, y]) =>
+    project([x, y, z]);
+
+/**
+ * 둘레를 따라 세운 옆면 띠(a 둘레를 fa로, b 둘레를 fb로 옮겨 잇는다). 카메라 쪽을 보는 면만 그린다.
+ * inner가 참이면 안쪽 벽(열린 구멍의 벽)이라 보는 쪽이 반대가 된다.
+ */
 function Wall({
   a,
-  za,
+  fa,
   b,
-  zb,
+  fb,
   tone,
   inner = false,
 }: {
   a: readonly P2[];
-  za: number;
+  fa: Map2;
   b: readonly P2[];
-  zb: number;
+  fb: Map2;
   tone: (light: number) => string;
   inner?: boolean;
 }): ReactNode {
   // 앞쪽 가운데 선분(마지막 점 → 첫 점)은 바깥에서 항상 보이므로 그 방향을 기준 삼는다.
-  const ref = Math.sign(
-    area([
-      project([a[a.length - 1][0], a[a.length - 1][1], za]),
-      project([a[0][0], a[0][1], za]),
-      project([b[0][0], b[0][1], zb]),
-      project([b[b.length - 1][0], b[b.length - 1][1], zb]),
-    ]),
-  );
+  const last = a.length - 1;
+  const ref = Math.sign(area([fa(a[last]), fa(a[0]), fb(b[0]), fb(b[last])]));
   return (
     <g>
       {a.map((p, i) => {
         const j = (i + 1) % a.length;
-        const quad: P2[] = [
-          project([p[0], p[1], za]),
-          project([a[j][0], a[j][1], za]),
-          project([b[j][0], b[j][1], zb]),
-          project([b[i][0], b[i][1], zb]),
-        ];
-        const seen = Math.sign(area(quad)) === (inner ? -ref : ref);
-        if (!seen) return null;
+        const quad: P2[] = [fa(p), fa(a[j]), fb(b[j]), fb(b[i])];
+        if (Math.sign(area(quad)) !== (inner ? -ref : ref)) return null;
         // 빛은 왼쪽 위 앞에서 온다. 바깥 법선(y가 앞쪽이 음수)과 내적해 밝기를 정한다.
         const dx = a[j][0] - p[0];
         const dy = a[j][1] - p[1];
@@ -191,54 +189,65 @@ function GroundShadow(): ReactNode {
     <g>
       {[1.06, 1.035, 1.015, 1].map((k, i) => {
         const pts = caseLoop(0).map(([x, y]): P2 => project([x * k + 0.35, (y - CASE_D / 2) * k + CASE_D / 2 + 0.15, 0]));
-        return <path key={k} d={path(pts)} fill="#000" opacity={[0.07, 0.1, 0.14, 0.22][i]} />;
+        return <path key={k} d={path(pts)} fill="#000" opacity={[0.1, 0.14, 0.2, 0.3][i]} />;
       })}
     </g>
   );
 }
 
-/** 빨간 하판: 위에서 아래로 갈수록 안쪽으로 말려 들어가는 곡선 옆선, 아래에서 빛이 번진 빨간 반사 */
+const BASE_Z = 0.5; // 검은 상판 옆면이 시작하는 높이
+
+/**
+ * 빨간 하판: 바닥에 평평하게 놓인 쐐기. 위로 갈수록 바깥으로 불룩해졌다가 상판 아래에서 말려 들어가는 곡선 옆선.
+ * 상판은 6.5도 기울어 있으므로 뒤쪽일수록 하판이 높다.
+ */
 function RedBase(): ReactNode {
-  const STEPS = 7;
-  const HEIGHT = 0.6;
-  const inset = (k: number) => 0.015 + 0.16 * Math.pow(1 - k / STEPS, 2);
+  const STEPS = 8;
+  const inset = (k: number) => 0.18 * Math.pow(1 - k / STEPS, 2.4) + 0.02 * Math.sin((k / STEPS) * Math.PI);
+  const blend =
+    (t: number): Map2 =>
+    ([x, y]) => {
+      const g = project([x, y, 0], false);
+      const s = project([x, y, BASE_Z]);
+      return [g[0] + (s[0] - g[0]) * t, g[1] + (s[1] - g[1]) * t];
+    };
   return (
     <g>
-      <path d={path(lift(caseLoop(0.34), 0))} fill={RED_DARK} />
       {Array.from({ length: STEPS }, (_, k) => (
         <Wall
           key={k}
           a={caseLoop(inset(k))}
-          za={(HEIGHT * k) / STEPS}
+          fa={blend(k / STEPS)}
           b={caseLoop(inset(k + 1))}
-          zb={(HEIGHT * (k + 1)) / STEPS}
-          tone={(light) => mix(RED_DARK, "#e0434c", light * 0.85 + 0.12 + (k / STEPS) * 0.1)}
+          fb={blend((k + 1) / STEPS)}
+          tone={(light) => mix(RED_DARK, "#e0434c", Math.min(1, light * 0.8 + 0.1 + (k / STEPS) * 0.18))}
         />
       ))}
     </g>
   );
 }
 
-/** 실버 알루미늄 윗부분: 옆면, 윗가장자리 모따기, 윗면, 열린 플레이트 구멍 */
-function SilverTop(): ReactNode {
-  const base = 0.6;
-  const bevel = 0.07;
+/** 검은 아노다이징 알루미늄 상판: 옆면, 윗가장자리 모따기, 윗면, 빨간 플레이트가 보이는 구멍 */
+function BlackTop(): ReactNode {
+  const bevel = 0.05;
   const topFace = lift(caseLoop(bevel), TOP);
   const hole = loop(-HALF - 0.2, 0.38, HALF + 0.2, CASE_D - 0.32, 0.16);
   const holeTop = lift(hole, TOP);
   return (
     <g>
-      <Wall a={caseLoop(0)} za={base} b={caseLoop(0)} zb={TOP - bevel} tone={(light) => mix("#8d929a", "#d6d9de", light)} />
-      <Wall a={caseLoop(0)} za={TOP - bevel} b={caseLoop(bevel)} zb={TOP} tone={(light) => mix("#aeb2b9", "#ffffff", light)} />
-      {/* 하판과 만나는 가는 어두운 줄 */}
-      <Wall a={caseLoop(0.02)} za={base - 0.02} b={caseLoop(0)} zb={base} tone={() => "#3c3f45"} />
-      <path d={path(topFace)} fill={SILVER} />
-      {/* 솔질한 알루미늄 윗면: 왼쪽 앞이 어둡고 오른쪽 뒤가 밝다 */}
-      <Sheen pts={topFace} dir={[0.8, -0.6]} color="#ffffff" opacity={0.3} />
-      <Sheen pts={topFace} dir={[-0.5, 0.85]} color="#5a5f68" opacity={0.18} />
+      <Wall a={caseLoop(0)} fa={at(BASE_Z)} b={caseLoop(0)} fb={at(TOP - bevel)} tone={(light) => mix("#0d0e10", "#33363c", light)} />
+      {/* 옆면 위쪽에 빛이 스치는 무광 결 */}
+      <Wall a={caseLoop(0)} fa={at(TOP - 0.45)} b={caseLoop(0)} fb={at(TOP - bevel)} tone={(light) => mix("#15161a", "#565a62", light * 0.8)} />
+      {/* 윗가장자리 모따기: 가장 밝은 하이라이트 */}
+      <Wall a={caseLoop(0)} fa={at(TOP - bevel)} b={caseLoop(bevel)} fb={at(TOP)} tone={(light) => mix("#26282d", "#8a8e96", light)} />
+      {/* 하판과 만나는 가는 이음매 */}
+      <Wall a={caseLoop(0.025)} fa={at(BASE_Z - 0.03)} b={caseLoop(0)} fb={at(BASE_Z)} tone={() => "#050506"} />
+      <path d={path(topFace)} fill={BLACK} />
+      <Sheen pts={topFace} dir={[0.8, -0.6]} color="#ffffff" opacity={0.2} />
+      <Sheen pts={topFace} dir={[-0.5, 0.85]} color="#000000" opacity={0.2} />
       <path d={path(holeTop)} fill={PLATE_COLOR} />
-      <Wall a={hole} za={PLATE} b={hole} zb={TOP} tone={(light) => mix("#6d7179", "#c4c8ce", light)} inner />
-      <path d={path(holeTop)} fill="none" stroke="#e8eaed" strokeWidth={0.7} opacity={0.55} />
+      <Wall a={hole} fa={at(PLATE)} b={hole} fb={at(TOP)} tone={(light) => mix("#0c0d0f", "#43464d", light)} inner />
+      <path d={path(holeTop)} fill="none" stroke="#6a6e76" strokeWidth={0.7} opacity={0.55} />
     </g>
   );
 }
@@ -248,7 +257,7 @@ function SilverTop(): ReactNode {
 type Tone = "alpha" | "mod" | "accent";
 type Key = { x: number; v: number; w: number; tone: Tone };
 
-const BASE: Record<Tone, string> = { alpha: "#e3dfd2", mod: "#bdb8a9", accent: "#c4222c" };
+const BASE: Record<Tone, string> = { alpha: "#f3f3f1", mod: "#d6d7d9", accent: "#cfd0d2" };
 /** 줄 높이(키캡 높이): 뒤쪽 줄이 높아 계단처럼 보인다 */
 const ROW_HEIGHT = [0.56, 0.62, 0.58, 0.54, 0.54, 0.5];
 
@@ -282,6 +291,11 @@ add(2.25, 15.25, ones(3), mods);
 add(4.25, 16.25, [1], mods);
 add(5.25, 15.25, ones(3), mods);
 
+const depth = (k: Key) => (k.x + k.w / 2 - HALF) * Math.sin(YAW) + (D - k.v - 0.5) * Math.cos(YAW);
+const DEPTHS = keys.map(depth);
+const NEAR = Math.min(...DEPTHS);
+const FAR = Math.max(...DEPTHS);
+
 const ROW_OF: Record<number, number> = { 0: 0, 1.25: 1, 2.25: 2, 3.25: 3, 4.25: 4, 5.25: 5 };
 
 /** 키캡 한 개: 앞면·왼쪽 면·오목한 윗면 */
@@ -292,7 +306,8 @@ function Keycap({ k }: { k: Key }): ReactNode {
   const yf = KEY_Y0 + (D - 1 - k.v) + 0.035;
   const yb = yf + 0.93;
   const top = { x0: x0 + 0.16, x1: x1 - 0.16, yf: yf + 0.1, yb: yb - 0.2, zf: PLATE + height - 0.07, zb: PLATE + height + 0.03 };
-  const c = BASE[k.tone];
+  // 멀리 있는 키캡은 빛이 덜 닿아 살짝 회색으로 가라앉는다.
+  const c = mix(BASE[k.tone], "#8d929a", ((depth(k) - NEAR) / (FAR - NEAR)) * 0.16);
   const topFace: P2[] = [
     project([top.x0, top.yf, top.zf]),
     project([top.x1, top.yf, top.zf]),
@@ -316,8 +331,8 @@ function Keycap({ k }: { k: Key }): ReactNode {
       <path d={path(left)} fill={mix(c, "#ffffff", 0.08)} stroke={mix(c, "#ffffff", 0.08)} strokeWidth={0.4} />
       <path d={path(front)} fill={mix(c, "#000000", 0.3)} stroke={mix(c, "#000000", 0.3)} strokeWidth={0.4} />
       <path d={path(topFace)} fill={mix(c, "#ffffff", 0.1)} />
-      <Sheen pts={topFace} dir={[0.6, -0.8]} color="#000000" opacity={0.12} steps={3} />
-      <path d={path(inner)} fill={mix(c, "#000000", 0.1)} opacity={0.75} />
+      <Sheen pts={topFace} dir={[0.6, -0.8]} color="#000000" opacity={0.06} steps={3} />
+      <path d={path(inner)} fill={mix(c, "#000000", 0.06)} opacity={0.7} />
       <path d={`M${f(inner[1][0])} ${f(inner[1][1])} L${f(inner[2][0])} ${f(inner[2][1])}`} stroke="#ffffff" strokeWidth={0.7} opacity={0.35} />
       <path
         d={`M${f(topFace[3][0])} ${f(topFace[3][1])} L${f(topFace[2][0])} ${f(topFace[2][1])}`}
@@ -352,7 +367,7 @@ function KeyShadows(): ReactNode {
 }
 
 /** 뒤쪽 줄부터, 줄 안에서는 멀리 있는 오른쪽부터 그려 앞 키캡이 뒤를 가린다 */
-const ordered = [...keys].sort((a, b) => a.v - b.v || b.x - a.x);
+const ordered = [...keys].sort((a, b) => depth(b) - depth(a));
 
 /** 상품 카드용 피닉스 TKL */
 export function phoenixTkl(): ReactNode {
@@ -360,7 +375,7 @@ export function phoenixTkl(): ReactNode {
     <g transform="scale(0.4)">
       <GroundShadow />
       <RedBase />
-      <SilverTop />
+      <BlackTop />
       <KeyShadows />
       {ordered.map((k) => (
         <Keycap key={`${k.v}-${k.x}`} k={k} />
