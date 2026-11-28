@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { samsungOdysseyOledG9 } from "./odyssey-g9";
+import { astellKernAk120 } from "./astell-kern-ak120";
 import { Shadow, range } from "./parts";
 import { sonyNwWm1zm2 } from "./sony-nw-wm1zm2";
 
@@ -501,6 +502,7 @@ export const deviceModels: Record<string, () => ReactNode> = {
   "phoenix-keyboard": tklKeyboard,
   "macbook-air-13-m4": () => laptop({ body: "#a9c4d8", deck: "#bcd3e3", screenTone: ["#1c2c4c", "#5f8fd6"], notch: true }),
   "lg-gram-16": () => laptop({ body: "#d4d6da", deck: "#e1e3e6", screenTone: ["#14243a", "#c94d6a"], wide: true }),
+  "astell-kern-ak120": astellKernAk120,
   "astell-kern-sp3000": () => astell({ body: "#c3c6cc", edge: "#9da1a8", screen: ["#111318", "#c78f3a"] }),
   "astell-kern-a-norma-sr35": () => astell({ body: "#3b3e45", edge: "#5b5f68", screen: ["#111318", "#3d78c9"] }),
   "sony-nw-wm1zm2": sonyNwWm1zm2,
