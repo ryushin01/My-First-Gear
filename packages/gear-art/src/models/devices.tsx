@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { samsungOdysseyOledG9 } from "./odyssey-g9";
 import { Shadow, range } from "./parts";
+import { sonyNwWm1zm2 } from "./sony-nw-wm1zm2";
 
 /* ───────────── 키보드: 텐키리스, 비스듬히 위에서 ───────────── */
 
@@ -502,7 +503,7 @@ export const deviceModels: Record<string, () => ReactNode> = {
   "lg-gram-16": () => laptop({ body: "#d4d6da", deck: "#e1e3e6", screenTone: ["#14243a", "#c94d6a"], wide: true }),
   "astell-kern-sp3000": () => astell({ body: "#c3c6cc", edge: "#9da1a8", screen: ["#111318", "#c78f3a"] }),
   "astell-kern-a-norma-sr35": () => astell({ body: "#3b3e45", edge: "#5b5f68", screen: ["#111318", "#3d78c9"] }),
-  "sony-nw-wm1zm2": () => walkman({ body: "#c59a52", bodyLight: "#e8c98c", screen: ["#101216", "#7a5a2e"], flagship: true }),
+  "sony-nw-wm1zm2": sonyNwWm1zm2,
   "sony-nw-a306": () => walkman({ body: "#2f5d8c", bodyLight: "#5d8fc4", screen: ["#101216", "#2d6fb3"] }),
   "sony-wf-1000xm5": wf1000xm5,
   "moondrop-blessing-3": blessing3,
