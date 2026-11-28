@@ -14,6 +14,101 @@ const k = 500 / 1100;
 const px = (x: number) => Math.round(x * k * 10) / 10;
 const py = (y: number) => Math.round(((y - 380) * k + 172) * 10) / 10;
 
+type Pt = readonly [number, number];
+/** 점들을 닫힌 경로로(첫 점만 절대, 나머지는 차이). 각인은 사진 확대본(900×900 조각) 좌표 */
+function poly(pts: readonly Pt[]): string {
+  const d = pts
+    .slice(1)
+    .map(([x, y], i) => `${x - pts[i][0]} ${y - pts[i][1]}`)
+    .join(" ")
+    .replaceAll(" -", "-");
+  return `M${pts[0][0]} ${pts[0][1]}l${d}z`;
+}
+
+/** 날개깃 윤곽: 세 번째 값이 1이면 뾰족한 모서리, 아니면 둥글게 이어진다(이차 곡선, 첫 점만 절대·나머지 차이) */
+type Sp = readonly [number, number, number?];
+function smooth(pts: readonly Sp[]): string {
+  const mid = (a: Sp, b: Sp): Pt => [Math.round((a[0] + b[0]) / 2), Math.round((a[1] + b[1]) / 2)];
+  const n = pts.length;
+  let cur = mid(pts[n - 1], pts[0]);
+  let d = `M${cur[0]} ${cur[1]}`;
+  for (let i = 0; i < n; i++) {
+    const c = pts[i];
+    const e = c[2] ? c : mid(c, pts[(i + 1) % n]);
+    const end: Pt = c[2] ? [c[0], c[1]] : [e[0], e[1]];
+    d += `q${c[0] - cur[0]} ${c[1] - cur[1]} ${end[0] - cur[0]} ${end[1] - cur[1]}`.replaceAll(" -", "-");
+    cur = end;
+    if (c[2]) {
+      // 뾰족한 점에서 다음 구간의 시작 중간점까지 직선
+      const m = mid(c, pts[(i + 1) % n]);
+      d += `l${m[0] - cur[0]} ${m[1] - cur[1]}`.replaceAll(" -", "-");
+      cur = m;
+    }
+  }
+  return `${d}z`;
+}
+
+/** 왼쪽 날개깃 네 장(오른쪽은 가운데 축 x=443을 기준으로 뒤집어 그린다) */
+const LEFT: Sp[][] = [
+  [
+    [262, 268, 1],
+    [236, 312],
+    [228, 330, 1],
+    [250, 342, 1],
+    [222, 372, 1],
+    [250, 412],
+    [300, 455, 1],
+    [297, 405],
+    [284, 330],
+  ],
+  [
+    [178, 357, 1],
+    [166, 400],
+    [190, 430, 1],
+    [164, 440, 1],
+    [182, 480],
+    [226, 512],
+    [290, 520, 1],
+    [297, 482],
+    [232, 420],
+  ],
+  [
+    [145, 512, 1],
+    [165, 556],
+    [220, 588],
+    [305, 607],
+    [345, 590, 1],
+    [300, 552],
+    [235, 527],
+  ],
+  [
+    [268, 640, 1],
+    [300, 622],
+    [350, 606],
+    [395, 613, 1],
+    [383, 640],
+    [330, 656],
+  ],
+];
+const TAIL_HALF: Pt[] = [
+  [443, 676],
+  [422, 688],
+  [360, 690],
+  [402, 713],
+  [364, 719],
+  [398, 746],
+  [422, 744],
+  [423, 800],
+  [443, 830],
+];
+/** 꼬리깃: 왼쪽 절반과 그 좌우 반사를 이어 한 도형으로 */
+const TAIL: Pt[] = [
+  ...TAIL_HALF,
+  ...TAIL_HALF.slice(1, -1)
+    .reverse()
+    .map(([x, y]): Pt => [886 - x, y]),
+];
+
 const SCREWS: [number, number][] = [
   [105, 383],
   [490, 383],
@@ -51,6 +146,21 @@ export function phoenixTklRear(): ReactNode {
           <stop offset="0.25" stopColor="#1a1b1f" />
           <stop offset="1" stopColor="#0b0b0d" />
         </linearGradient>
+        <g id="phx-rear-art">
+          {LEFT.map((pts) => (
+            <path key={pts[0].join()} d={smooth(pts)} />
+          ))}
+          <path d="M308 497Q326 575 430 605L443 592L456 605Q560 575 578 497Q538 546 443 546Q348 546 308 497Z" />
+          <path
+            d={poly([
+              [443, 612],
+              [455, 632],
+              [443, 662],
+              [431, 632],
+            ])}
+          />
+          <path d={poly(TAIL)} />
+        </g>
       </defs>
       <g transform="scale(0.4)">
         {/* 바닥 그림자 */}
@@ -70,16 +180,15 @@ export function phoenixTklRear(): ReactNode {
           d={`M${px(98)} ${py(384)} Q${px(550)} ${py(374)} ${px(992)} ${py(384)} L${px(1042)} ${py(690)} L${px(52)} ${py(690)} Z`}
           fill="url(#phx-rear-sheen)"
         />
-        {/* 가운데 둥글게 파낸 자리(안의 로고는 그리지 않는다) */}
-        <ellipse cx={px(550)} cy={py(545)} rx={px(112)} ry={px(100)} fill="#c01c26" opacity={0.55} />
-        <ellipse cx={px(550)} cy={py(545)} rx={px(112)} ry={px(100)} fill="none" stroke="#6e0a12" strokeWidth={1.6} />
-        <path
-          d={`M${px(450)} ${py(600)} A${px(112)} ${px(100)} 0 0 0 ${px(650)} ${py(600)}`}
-          fill="none"
-          stroke="#ef5a62"
-          strokeWidth={1.2}
-          opacity={0.6}
-        />
+        {/* 가운데 둥글게 파낸 자리와 불사조 새김(사진을 확대해 윤곽을 옮김, 글자는 없음) */}
+        <g transform={`translate(${px(550)} ${py(565)}) scale(0.1389) translate(-443 -515)`}>
+          <ellipse cx={443} cy={515} rx={365} ry={330} fill="none" stroke="#6a0b13" strokeWidth={6} />
+          <ellipse cx={450} cy={522} rx={353} ry={318} fill="none" stroke="#ff8d93" strokeWidth={3} opacity={0.4} />
+          <use href="#phx-rear-art" fill="none" stroke="#ff9aa0" strokeWidth={4.5} opacity={0.65} transform="translate(-4 -4)" />
+          <use href="#phx-rear-art" fill="none" stroke="#ff9aa0" strokeWidth={4.5} opacity={0.65} transform="translate(882 -4) scale(-1 1)" />
+          <use href="#phx-rear-art" fill="#a30f19" fillOpacity={0.16} stroke="#66090f" strokeWidth={4.5} />
+          <use href="#phx-rear-art" fill="#a30f19" fillOpacity={0.16} stroke="#66090f" strokeWidth={4.5} transform="translate(886 0) scale(-1 1)" />
+        </g>
         {/* 고무발: 슬롯에 박힌 검은 막대 */}
         {FEET.map(([x, y]) => (
           <g key={`${x}-${y}`}>
