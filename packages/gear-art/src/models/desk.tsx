@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { monitor } from "./devices";
+import { hermanMillerAeron } from "./herman-miller-aeron";
 import { Perforation, Shadow, range } from "./parts";
 
 /* 데스크 셋업 장비. 로고, 상표 문양, 글자는 그리지 않는다. */
@@ -18,41 +19,6 @@ function base5(color: string, y = 166): ReactNode {
       ))}
       <rect x={96} y={y - 30} width={8} height={26} rx={2} fill="#2b2b2f" />
       <rect x={97} y={y - 30} width={2} height={26} fill="#ffffff" opacity={0.25} />
-    </g>
-  );
-}
-
-function aeron(): ReactNode {
-  const frame = "#2c2d31";
-  return (
-    <g>
-      {base5("#3a3b40")}
-      {/* 등판: 아래가 좁고 위가 넓은 그물망 */}
-      <path d="M58 22 C 80 14, 120 14, 142 22 L134 104 C 120 110, 80 110, 66 104 Z" fill={frame} />
-      <path d="M63 27 C 82 20, 118 20, 137 27 L130 100 C 118 105, 82 105, 70 100 Z" fill="#45474d" />
-      {range(18).map((i) => (
-        <path key={`v${i}`} d={`M${66 + i * 4} ${24 - (i > 3 && i < 14 ? 3 : 0)} L${72 + i * 3.3} 103`} stroke="#2a2b2f" strokeWidth={0.8} />
-      ))}
-      {range(14).map((i) => (
-        <path key={`h${i}`} d={`M${63 + i * 0.5} ${30 + i * 5} H${137 - i * 0.5}`} stroke="#2a2b2f" strokeWidth={0.6} opacity={0.8} />
-      ))}
-      {/* 포스처핏 허리 받침 */}
-      <path d="M72 86 C 86 92, 114 92, 128 86 L127 96 C 114 101, 86 101, 73 96 Z" fill="#1f2023" />
-      {/* 등판 옆 기둥 */}
-      <path d="M62 60 L56 112 L66 118" fill="none" stroke={frame} strokeWidth={5} strokeLinecap="round" />
-      <path d="M138 60 L144 112 L134 118" fill="none" stroke={frame} strokeWidth={5} strokeLinecap="round" />
-      {/* 좌판 */}
-      <path d="M58 112 C 70 104, 130 104, 142 112 L138 130 C 120 138, 80 138, 62 130 Z" fill={frame} />
-      <path d="M62 113 C 74 107, 126 107, 138 113 L135 126 C 118 133, 82 133, 65 126 Z" fill="#4a4c52" />
-      {range(10).map((i) => (
-        <path key={`s${i}`} d={`M${66 + i * 7} 110 L${68 + i * 6.6} 130`} stroke="#2f3034" strokeWidth={0.7} />
-      ))}
-      {/* 팔걸이 */}
-      <path d="M44 100 h22 l-2 8 h-18 Z" fill="#1d1e21" />
-      <path d="M54 108 V132" stroke={frame} strokeWidth={5} />
-      <path d="M134 100 h22 l-2 8 h-18 Z" fill="#1d1e21" />
-      <path d="M146 108 V132" stroke={frame} strokeWidth={5} />
-      <rect x={86} y={134} width={28} height={6} rx={2} fill="#1d1e21" />
     </g>
   );
 }
@@ -852,7 +818,7 @@ function steamDeck(): ReactNode {
 }
 
 export const deskModels: Record<string, () => ReactNode> = {
-  "herman-miller-aeron": aeron,
+  "herman-miller-aeron": hermanMillerAeron,
   "sidiz-t50-air": t50Air,
   "secretlab-titan-evo": titanEvo,
   "libernovo-omni": omni,
