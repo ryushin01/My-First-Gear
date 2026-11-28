@@ -57,9 +57,12 @@ const stops = (list: Stop[]): ReactNode => list.map(([o, c, a = 1]) => <stop key
 
 /** 방사형(가운데 색에서 바깥 투명으로) 그라데이션 id와 색 */
 const GLOWS: [string, string][] = [
-  ["or", "#f58a2a"],
-  ["am", "#ffcb6e"],
-  ["dk", "#000000"],
+  ["nv", "#06164a"],
+  ["b0", "#0a4cc0"],
+  ["b1", "#2394f0"],
+  ["b2", "#7cbcf2"],
+  ["b3", "#d8e5fb"],
+  ["wh", "#ffffff"],
 ];
 
 /** 곡선 하나를 만들 때 쓰는 단순한 결정적 값(같은 그림이 늘 같게) */
@@ -176,97 +179,218 @@ function Body(): ReactNode {
   const r = RIGHT;
   const side = (x: number, dx: number, fill: string) => (
     <path
-      d={`M${x} ${n(edgeTop(x) - 5)}L${x + dx} ${n(edgeTop(x) - 3.6)}L${x + dx} ${n(edgeBottom(x) + 7)}L${x} ${n(edgeBottom(x) + 8)}Z`}
+      d={`M${x} ${n(edgeTop(x) - 5)}L${x + dx} ${n(edgeTop(x) - 3.6)}L${x + dx} ${n(edgeBottom(x) + 5)}L${x} ${n(edgeBottom(x) + 6)}Z`}
       fill={fill}
     />
   );
   return (
     <g>
-      <path d={shape(LEFT + 5, RIGHT - 5, edgeTop, 1, edgeBottom, 14)} fill={BEZEL_DARK} opacity={0.8} />
-      <path d={shape(LEFT, RIGHT, edgeTop, -5, edgeBottom, 8)} fill="url(#g9-chin)" />
+      <path d={shape(LEFT + 5, RIGHT - 5, edgeTop, 1, edgeBottom, 11)} fill={BEZEL_DARK} opacity={0.8} />
+      <path d={shape(LEFT, RIGHT, edgeTop, -5, edgeBottom, 6)} fill="url(#g9-chin)" />
       <path d={stripTop(-4, -3, 2)} fill={BEZEL_LIGHT} opacity={0.95} />
       <path d={stripTop(-2.4, -1.6, 3)} fill="#000" opacity={0.35} />
-      <path d={stripBottom(6.4, 7.2, 3)} fill="#000" opacity={0.3} />
-      <path d={stripBottom(8.4, 9.2, 2)} fill={BEZEL_LIGHT} opacity={0.5} />
+      <path d={stripBottom(4.4, 5, 3)} fill="#000" opacity={0.3} />
+      <path d={stripBottom(6.2, 6.8, 2)} fill={BEZEL_LIGHT} opacity={0.5} />
       {side(l, 3, "url(#g9-edge-l)")}
       {side(r, -3, "url(#g9-edge-r)")}
       {/* 양 끝에서 베젤이 안쪽으로 휘어 멀어지며 어두워진다 */}
-      <path d={shape(RIGHT - 70, RIGHT, edgeTop, -5, edgeBottom, 8)} fill="url(#g9-edge-r)" opacity={0.45} />
-      <path d={shape(LEFT, LEFT + 40, edgeTop, -5, edgeBottom, 8)} fill="url(#g9-edge-l)" opacity={0.3} />
+      <path d={shape(RIGHT - 70, RIGHT, edgeTop, -5, edgeBottom, 6)} fill="url(#g9-edge-r)" opacity={0.45} />
+      <path d={shape(LEFT, LEFT + 40, edgeTop, -5, edgeBottom, 6)} fill="url(#g9-edge-l)" opacity={0.3} />
       <path d={stripTop(-4.9, -4.3, 12)} fill="#fff" opacity={0.7} />
-      <path d={`M${l} ${n(edgeTop(l) - 5)}V${n(edgeBottom(l) + 8)}`} stroke="#f4f5fa" strokeWidth={1.2} />
-      <path d={`M${r} ${n(edgeTop(r) - 5)}V${n(edgeBottom(r) + 8)}`} stroke="#6c7086" strokeWidth={1.2} />
-      <ellipse cx={MID} cy={n(edgeBottom(MID) + 4.6)} rx={3.2} ry={1.3} fill="#3a3d4d" />
-      <ellipse cx={MID - 0.8} cy={n(edgeBottom(MID) + 4.2)} rx={1.2} ry={0.4} fill="#9a9db0" />
+      <path d={`M${l} ${n(edgeTop(l) - 5)}V${n(edgeBottom(l) + 6)}`} stroke="#f4f5fa" strokeWidth={1.2} />
+      <path d={`M${r} ${n(edgeTop(r) - 5)}V${n(edgeBottom(r) + 6)}`} stroke="#6c7086" strokeWidth={1.2} />
+      <ellipse cx={MID} cy={n(edgeBottom(MID) + 3.6)} rx={3.2} ry={1.3} fill="#3a3d4d" />
+      <ellipse cx={MID - 0.8} cy={n(edgeBottom(MID) + 3.2)} rx={1.2} ry={0.4} fill="#9a9db0" />
     </g>
   );
 }
 
-/** 블랙홀 중심(화면 중앙에서 황금비만큼 오른쪽)과 사건의 지평선 반지름 */
-const HX = 292;
-const HY = 222;
-const HR = 36;
+/*
+ * 바탕화면: 푸른 나선 은하. 좌표는 참고 사진 화면 부분을 가로 1800, 세로 460으로 편 값(px)이고,
+ * P()가 유리 곡면의 그림 좌표로 바꾼다. 핵은 가로 44%·세로 76%, 소용돌이의 눈은 (780, 262)다.
+ */
+const SX = 0.2644;
+const GX = (px: number) => LEFT + 6 + px * SX;
+const GY = (px: number, py: number) => level(py / 460)(GX(px));
+const P = (px: number, py: number): [number, number] => [Math.round(GX(px)), Math.round(GY(px, py))];
 
-/** 부호 있는 호: 중심 기준 가로 폭 w, 세로 h의 반원 호(위쪽이면 up) */
-const arch = (w: number, h: number, up: boolean, dy = 0) => `M${HX - w} ${HY + dy}A${w} ${h} 0 0 ${up ? 1 : 0} ${HX + w} ${HY + dy}`;
+/** 같은 그림이 늘 같게 나오는 난수 */
+function rng(seed: number) {
+  let a = seed;
+  return () => {
+    a = (a + 0x6d2b79f5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
 
-/** 별: 가로·세로·반지름·밝기. 블랙홀 가까이에는 두지 않는다. */
-const STARS: [number, number, number, number][] = Array.from({ length: 34 }, (_, i): [number, number, number, number] => [
-  16 + pick(i, 468, 131),
-  152 + pick(i, 130, 47),
-  0.45 + pick(i, 6, 5) / 10,
-  0.3 + pick(i, 7, 3) / 10,
-]).filter(([x, y]) => Math.hypot((x - HX) / 3, y - HY) > 52);
+/** 타원 번짐(px 좌표) */
+const glow = (px: number, py: number, rx: number, ry: number, id: string, o: number, key: string) => (
+  <ellipse key={key} cx={n(GX(px))} cy={n(GY(px, py))} rx={n(rx * SX)} ry={n(ry * 0.278)} fill={`url(#g9-${id})`} opacity={o} />
+);
 
-/** 화면 전체를 채우는 블랙홀 하나: 후광, 기울어진 강착원반, 중력 렌즈 호, 광자 고리, 지평선 */
-function BlackHole(): ReactNode {
+const EYE_X = 780;
+const EYE_Y = 262;
+
+/** 팔 세 개의 중심선(굵은 붓으로 넓은 빛 띠를 낼 때 쓴다). 반지름 88에서 시작해 점 jmax개까지 */
+const armSpirals = (jmax: number) =>
+  [0, 1, 2]
+    .map((arm) => {
+      const pts = Array.from({ length: jmax + 1 }, (_, j) => {
+        const r = 88 * 1.13 ** j;
+        const phi = (arm * Math.PI * 2) / 3 + Math.log(r / 100) / 0.22 + 0.4;
+        return P(EYE_X + r * 2.3 * Math.cos(phi), EYE_Y + r * 0.95 * Math.sin(phi)).join(" ");
+      });
+      return `M${pts[0]}Q${pts[1]} ${pts[2]}${pts
+        .slice(3)
+        .map((q) => `T${q}`)
+        .join("")}`;
+    })
+    .join("");
+
+/** 나선 팔의 섬유: 눈 둘레에서 바깥으로 감기는 납작한 로그 나선(팔 세 개)을 따라 흐르는 짧은 가닥들. 반지름이 클수록 어둡고 푸르다. */
+function strands(count: number, rMin: number, rMax: number, seed: number, shift = 0, spreadPhi = 0.5): { r: number; d: string }[] {
+  const rand = rng(seed);
+  return Array.from({ length: count }, () => {
+    const arm = Math.floor(rand() * 3);
+    const lateral = (rand() - 0.5) * spreadPhi;
+    const r0 = rMin + rand() ** 1.3 * (rMax - rMin);
+    const grow = 1.1 + rand() * 0.2;
+    const pts = Array.from({ length: 4 }, (_, j) => {
+      const r = r0 * grow ** (j / 3) * (1 + (rand() - 0.5) * 0.035);
+      const phi = (arm * Math.PI * 2) / 3 + Math.log(r / 100) / 0.22 + lateral + (rand() - 0.5) * 0.04 + 0.4 + shift;
+      return P(EYE_X + r * 2.3 * Math.cos(phi), EYE_Y + r * 0.95 * Math.sin(phi)).join(" ");
+    });
+    return { r: r0, d: `M${pts[0]}Q${pts[1]} ${pts[2]}T${pts[3]}` };
+  });
+}
+
+/** 섬유 묶음: [반지름 상한, 색] */
+const ARM_COLORS: [number, string][] = [
+  [100, "#e4f0ff"],
+  [140, "#a5d2f8"],
+  [185, "#5fb0f2"],
+  [240, "#2a8cec"],
+  [400, "#0f5cc4"],
+];
+
+/** 별 한 종류를 길이 0 선(둥근 끝)으로 한 경로에 모아 찍는다. */
+function Stars(): ReactNode {
+  const rand = rng(7);
+  const classes: { r: number; o: number; d: string }[] = [
+    { r: 0.38, o: 0.55, d: "" },
+    { r: 0.6, o: 0.8, d: "" },
+    { r: 0.95, o: 0.95, d: "" },
+  ];
+  const halos: [number, number, number][] = [];
+  for (let i = 0; i < 1500; i++) {
+    const px = rand() * 1780 + 10;
+    const py = rand() * 450 + 5;
+    const dx = (px - 800) / 760;
+    const dy = (py - 270) / 250;
+    // 은하 쪽은 촘촘하고 바깥은 듬성듬성
+    const dens = 0.32 + 0.68 * Math.exp(-(dx * dx + dy * dy) * 0.9);
+    if (rand() > dens) continue;
+    const k = rand();
+    const cls = k < 0.62 ? classes[0] : k < 0.92 ? classes[1] : classes[2];
+    if (cls) {
+      const [x, y] = [GX(px), GY(px, py)];
+      cls.d += cls === classes[2] ? `M${n(x)} ${n(y)}h0` : `M${Math.round(x)} ${Math.round(y)}h0`;
+      if (cls === classes[2] && rand() < 0.2 && halos.length < 12) halos.push([n(x), n(y), 3 + rand() * 3]);
+    }
+  }
+  return (
+    <g strokeLinecap="round" stroke="#fff">
+      {classes.map((c) => (
+        <path key={c.r} d={c.d} strokeWidth={c.r * 2} opacity={c.o} />
+      ))}
+      {halos.map(([x, y, r]) => (
+        <ellipse key={`${x}-${y}`} cx={x} cy={y} rx={r} ry={r} fill="url(#g9-b2)" stroke="none" opacity={0.8} />
+      ))}
+    </g>
+  );
+}
+
+function Galaxy(): ReactNode {
+  const arms = strands(260, 70, 250, 3);
+  const dust = strands(46, 80, 250, 11, 1.05, 0.3);
   return (
     <g>
-      {STARS.map(([x, y, r, o]) => (
-        <circle key={`${x}-${y}`} cx={x} cy={y} r={r} fill="#fff" opacity={o} />
+      {glow(900, 240, 950, 330, "nv", 0.9, "a")}
+      {glow(770, 250, 700, 340, "b0", 0.95, "b")}
+      {glow(800, 230, 760, 270, "b1", 0.75, "b2")}
+      {glow(1250, 230, 440, 260, "b0", 0.7, "c")}
+      {glow(1010, 70, 520, 100, "b1", 0.5, "d")}
+      {glow(470, 240, 220, 270, "b1", 0.45, "e")}
+      {glow(780, 250, 470, 250, "b1", 0.95, "f")}
+      {glow(1230, 200, 380, 200, "b1", 0.85, "g")}
+      {glow(1150, 150, 320, 90, "b1", 0.7, "g4")}
+      {glow(1350, 260, 280, 130, "b0", 0.9, "g5")}
+      {glow(1480, 300, 280, 200, "b0", 0.7, "g2")}
+      {glow(360, 240, 260, 250, "b1", 0.55, "g3")}
+      {glow(760, 235, 300, 185, "b2", 0.8, "h")}
+      {glow(770, 240, 210, 130, "b2", 0.75, "i")}
+      {glow(780, 268, 120, 82, "b2", 0.55, "j")}
+      {glow(950, 405, 190, 70, "b1", 0.6, "k")}
+      {glow(800, 355, 130, 85, "b2", 0.9, "l")}
+      {/* 팔을 따라 넓고 부드러운 빛 띠: 굵기를 조금씩 줄이며 같은 선을 겹쳐 가장자리를 번지게 한다 */}
+      {/* 굵은 층은 짧게, 얇은 층은 길게 그려 팔 끝이 서서히 가늘어지게 한다 */}
+      <path id="g9-arms-a" d={armSpirals(6)} fill="none" />
+      <path id="g9-arms-b" d={armSpirals(8)} fill="none" />
+      <path id="g9-arms-c" d={armSpirals(9)} fill="none" />
+      {[
+        ["#1a87eb", 64, 0.11, "a"],
+        ["#1a87eb", 54, 0.11, "a"],
+        ["#2a8cec", 45, 0.11, "a"],
+        ["#2a8cec", 37, 0.11, "b"],
+        ["#4a9ef0", 30, 0.11, "b"],
+        ["#5fb0f2", 24, 0.11, "b"],
+        ["#7cbcf2", 18, 0.12, "b"],
+        ["#a5d2f8", 13, 0.09, "c"],
+        ["#bcdcfa", 9, 0.1, "c"],
+        ["#d4e8ff", 5.5, 0.12, "c"],
+        ["#eef6ff", 2.4, 0.18, "c"],
+      ].map(([color, w, o, id]) => (
+        <use key={Number(w)} href={`#g9-arms-${id}`} stroke={String(color)} strokeWidth={Number(w)} opacity={Number(o)} strokeLinecap="round" />
       ))}
-      {/* 렌즈 효과로 늘어난 별빛 호 */}
+      {ARM_COLORS.map(([max, color], k) => {
+        const lo = k ? (ARM_COLORS[k - 1]?.[0] ?? 0) : 0;
+        const mine = arms.filter((a) => a.r >= lo && a.r < max);
+        return [0, 1].map((part) => (
+          <path
+            key={`${color}-${part}`}
+            d={mine
+              .filter((_, i) => i % 2 === part)
+              .map((a) => a.d)
+              .join("")}
+            fill="none"
+            stroke={color}
+            strokeWidth={part ? 0.8 : 0.4}
+            opacity={part ? 0.7 : 0.5}
+            strokeLinecap="round"
+          />
+        ));
+      })}
+      <path id="g9-dust" d={dust.map((a) => a.d).join("")} fill="none" />
+      {[10, 6, 3].map((w) => (
+        <use key={w} href="#g9-dust" stroke="#020a34" strokeWidth={w} opacity={0.09} strokeLinecap="round" />
+      ))}
+      {glow(780, 365, 190, 80, "b2", 0.8, "m1")}
+      {glow(810, 365, 150, 62, "b3", 0.85, "m0")}
+      {glow(805, 358, 62, 36, "b3", 0.9, "m")}
+      {glow(808, 362, 26, 16, "wh", 0.95, "n")}
+      <Stars />
+      {/* 오른쪽 아래의 렌즈 플레어가 있는 밝은 별 */}
+      {glow(1035, 392, 70, 70, "b2", 0.5, "s1")}
+      {glow(1035, 392, 34, 34, "wh", 1, "s2")}
+      <circle cx={n(GX(1035))} cy={n(GY(1035, 392))} r={1.5} fill="#fff" />
       <path
-        d={`${arch(86, 70, true, -4)}M${HX - 120} ${HY + 8}A130 92 0 0 0 ${HX - 60} ${HY + 58}M${HX + 96} ${HY - 60}A100 90 0 0 1 ${HX + 128} ${HY - 18}`}
-        fill="none"
+        d={`M${n(GX(1035) - 9)} ${n(GY(1035, 392))}h18M${n(GX(1035))} ${n(GY(1035, 392) - 6)}v12`}
         stroke="#fff"
-        strokeWidth={0.6}
-        opacity={0.35}
+        strokeWidth={0.5}
+        opacity={0.6}
       />
-      <g transform={`rotate(-9 ${HX} ${HY})`}>
-        {/* 주황 후광 */}
-        <ellipse cx={HX} cy={HY} rx={250} ry={96} fill="url(#g9-or)" opacity={0.38} />
-        <ellipse cx={HX} cy={HY} rx={170} ry={56} fill="url(#g9-or)" opacity={0.55} />
-        {/* 강착원반: 안쪽은 황백색, 바깥으로 주황·붉은 갈색, 가장자리는 투명. 왼쪽이 더 밝다(도플러). */}
-        <ellipse cx={HX} cy={HY} rx={176} ry={19} fill="url(#g9-disc)" />
-        <ellipse cx={HX} cy={HY} rx={96} ry={11} fill="url(#g9-disc)" />
-        <ellipse cx={HX} cy={HY} rx={64} ry={7} fill="url(#g9-disc)" />
-        <ellipse cx={HX - 78} cy={HY} rx={96} ry={12} fill="url(#g9-am)" opacity={0.5} />
-        <ellipse cx={HX + 100} cy={HY} rx={76} ry={14} fill="url(#g9-dk)" opacity={0.55} />
-        {/* 원반의 가는 동심 줄무늬: 같은 중심의 납작한 호 */}
-        <g fill="none" stroke="#ffe2b0" strokeWidth={0.5} opacity={0.4}>
-          <ellipse cx={HX} cy={HY} rx={70} ry={7.6} strokeDasharray="60 8 30" />
-          <ellipse cx={HX} cy={HY} rx={96} ry={10} strokeDasharray="90 12 40" />
-          <ellipse cx={HX} cy={HY} rx={124} ry={13} strokeDasharray="120 16 50" />
-          <ellipse cx={HX} cy={HY} rx={150} ry={16} strokeDasharray="70 20" />
-        </g>
-        {/* 지평선 둘레의 어두운 비네팅 */}
-        <ellipse cx={HX} cy={HY} rx={80} ry={60} fill="url(#g9-dk)" opacity={0.35} />
-        {/* 중력 렌즈: 원반 뒷면이 그림자 위로 휘어 오른 호와, 아래 얇은 호 */}
-        <path d={arch(52, 50, true, 3)} fill="none" stroke="#ff9a3a" strokeWidth={7} opacity={0.22} />
-        <path d={arch(52, 50, true, 3)} fill="none" stroke="#ffd48a" strokeWidth={3} opacity={0.6} />
-        <path d={arch(52, 50, true, 3)} fill="none" stroke="#fff4d8" strokeWidth={1} opacity={0.9} />
-        <path d={arch(48, 38, false, 2)} fill="none" stroke="#ffb860" strokeWidth={2.2} opacity={0.4} />
-        <path d={arch(48, 38, false, 2)} fill="none" stroke="#ffe8c0" strokeWidth={0.7} opacity={0.6} />
-        {/* 사건의 지평선: 완전한 검정 */}
-        <circle cx={HX} cy={HY} r={HR} fill="#000" />
-        {/* 광자 고리 */}
-        <circle cx={HX} cy={HY} r={HR + 1} fill="none" stroke="#ff9a3a" strokeWidth={5} opacity={0.18} />
-        <circle cx={HX} cy={HY} r={HR + 0.5} fill="none" stroke="#ffd070" strokeWidth={2.4} opacity={0.45} />
-        <circle cx={HX} cy={HY} r={HR} fill="none" stroke="#fff" strokeWidth={0.9} opacity={0.9} />
-        {/* 지평선 앞을 가로지르는 원반의 가까운 쪽 띠 */}
-        <ellipse cx={HX} cy={HY + 4} rx={HR + 8} ry={3.6} fill="url(#g9-disc)" />
-      </g>
     </g>
   );
 }
@@ -274,15 +398,15 @@ function BlackHole(): ReactNode {
 function Screen(): ReactNode {
   return (
     <g>
-      <path d={band(LEFT + 6, RIGHT - 6, 0, 1)} fill="#000" />
+      <path d={band(LEFT + 6, RIGHT - 6, 0, 1)} fill="#030917" />
       <g clipPath="url(#g9-glass)">
-        <BlackHole />
+        <Galaxy />
         <path d={band(0, 500, 0, 1)} fill="url(#g9-shade)" />
         <path d={slant(30, 130, 0, 90)} fill="url(#g9-sheen)" opacity={0.07} />
         <path d={slant(150, 176, 100, 130)} fill="url(#g9-sheen)" opacity={0.08} />
         <path d={slant(330, 372, 300, 344)} fill="url(#g9-sheen)" opacity={0.05} />
         <path d={band(0, 500, 0, 0.3)} fill="url(#g9-fade)" opacity={0.35} />
-        <path d={band(0, 500, 0.93, 1)} fill="#ffd9a8" opacity={0.12} />
+        <path d={band(0, 500, 0.93, 1)} fill="#ffd9a8" opacity={0.05} />
         <path d={stripTop(0, 1, 6)} fill="#fff" opacity={0.35} />
         {/* 양 끝은 안쪽으로 휘어 앞으로 다가오므로 그늘이 지고, 왼쪽 끝은 빛을 받는다 */}
         <rect x={LEFT} y={130} width={26} height={170} fill="url(#g9-edge-l)" opacity={0.14} />
