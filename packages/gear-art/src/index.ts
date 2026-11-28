@@ -2,3 +2,5 @@
 export { artFileUrl, GearArt } from "./GearArt";
 export type { GearArtValue } from "./types";
 export { TORQUE_TOP_RADIATOR, TORQUE_TRAY, TorqueBack, TorqueFront } from "./models/torque";
+export type { ArtView, ArtViewSet } from "./views";
+export { artViewSetOf, DEFAULT_PRIMARY_LABEL, splitViewFileName, viewFileName } from "./views";

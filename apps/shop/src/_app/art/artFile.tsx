@@ -1,29 +1,27 @@
 import { getProductBySlug, products } from "@mfg/catalog";
-import { hasRearView, rearModelKey } from "@mfg/gear-art/server";
+import { artViewSetOf, findArtView, splitViewFileName, viewFileName, viewModelKey } from "@mfg/gear-art/server";
 import { artSvg } from "@/shared/lib/art";
 
 /**
- * 상품 그림 파일(/art/<slug>.svg). 그림 코드는 크므로 브라우저 번들에 넣지 않고,
+ * 상품 그림 파일(/art/<slug>.svg, 다른 구도는 /art/<slug>--<구도 id>.svg)을 미리 만드는 라우트.
  * 빌드할 때 상품마다 SVG 파일을 미리 만들어 브라우저는 이미지로 받는다(GearArt).
  */
 export function generateStaticParams() {
   return products.flatMap((product) => [
     { file: `${product.slug}.svg` },
-    // 후면 그림이 있는 상품은 /art/<slug>-rear.svg도 미리 만든다.
-    ...(hasRearView(product.art.model) ? [{ file: `${product.slug}${REAR_SUFFIX}.svg` }] : []),
+    // 구도가 등록된 상품은 구도마다 파일을 미리 만든다.
+    ...(artViewSetOf(product.art.model)?.views ?? []).map((view) => ({ file: `${viewFileName(product.slug, view.id)}.svg` })),
   ]);
 }
 
-const REAR_SUFFIX = "-rear";
-
-/** 상품 그림 파일 내용. 없는 상품이거나, 후면을 요청했는데 후면 그림이 없으면 null */
-export function productArtSvg(slug: string): string | null {
+/** 상품 그림 파일 내용. 없는 상품이거나 등록되지 않은 구도면 null */
+export function productArtSvg(name: string): string | null {
+  const { slug, viewId } = splitViewFileName(name);
   const product = getProductBySlug(slug);
-  if (product) return artSvg(product.art);
-  if (!slug.endsWith(REAR_SUFFIX)) return null;
-  const front = getProductBySlug(slug.slice(0, -REAR_SUFFIX.length));
-  const model = front?.art.model;
-  return front && hasRearView(model) ? artSvg({ ...front.art, model: rearModelKey(model) }) : null;
+  if (!product) return null;
+  if (viewId === null) return artSvg(product.art);
+  const model = product.art.model;
+  return model !== undefined && findArtView(model, viewId) ? artSvg({ ...product.art, model: viewModelKey(model, viewId) }) : null;
 }
 
 export async function GET(_request: Request, { params }: { params: Promise<{ file: string }> }) {

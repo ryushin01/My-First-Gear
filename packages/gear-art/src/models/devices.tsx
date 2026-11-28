@@ -502,7 +502,7 @@ export function monitor({
 
 export const deviceModels: Record<string, () => ReactNode> = {
   "phoenix-keyboard": phoenixTkl,
-  "phoenix-keyboard-rear": phoenixTklRear,
+  "phoenix-keyboard--rear": phoenixTklRear,
   "macbook-air-13-m4": () => laptop({ body: "#a9c4d8", deck: "#bcd3e3", screenTone: ["#1c2c4c", "#5f8fd6"], notch: true }),
   "lg-gram-16": () => laptop({ body: "#d4d6da", deck: "#e1e3e6", screenTone: ["#14243a", "#c94d6a"], wide: true }),
   "astell-kern-ak120": astellKernAk120,

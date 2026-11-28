@@ -4,9 +4,4 @@ export { drawings } from "./drawings";
 export { GearArtSvg } from "./GearArtSvg";
 import { models } from "./models";
 export { models };
-
-/** 후면 그림 모델의 키(앞면 키 + "-rear") */
-export const rearModelKey = (model: string) => `${model}-rear`;
-
-/** 이 앞면 그림 모델에 짝이 되는 후면 그림이 있는지 */
-export const hasRearView = (model: string | undefined): model is string => model !== undefined && Object.hasOwn(models, rearModelKey(model));
+export * from "./views";
