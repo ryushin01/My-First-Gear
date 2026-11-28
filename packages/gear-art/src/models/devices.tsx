@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { samsungOdysseyOledG9 } from "./odyssey-g9";
 import { Shadow, range } from "./parts";
 
 /* ───────────── 키보드: 텐키리스, 비스듬히 위에서 ───────────── */
@@ -510,8 +511,7 @@ export const deviceModels: Record<string, () => ReactNode> = {
   "sony-wh-1000xm6": wh1000xm6,
   "nintendo-switch-2": switch2,
   "playstation-5-pro": ps5Pro,
-  "samsung-odyssey-oled-g9": () =>
-    monitor({ w: 196, h: 56, curve: 9, bezel: "#d9dbdf", stand: "#c3c6cc", screen: ["#0b1020", "#7b3fe4", "#ff9f1c"], base: "v", y: 58 }),
+  "samsung-odyssey-oled-g9": samsungOdysseyOledG9,
   "lg-ultragear-oled-32gs95ue": () =>
     monitor({ w: 156, h: 90, curve: 0, bezel: "#141416", stand: "#2a2b30", screen: ["#08121c", "#d6283c", "#ffe66d"], base: "plate" }),
   "asus-rog-swift-oled-pg27ucdm": () =>
