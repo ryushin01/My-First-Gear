@@ -3,6 +3,8 @@ import { samsungOdysseyOledG9 } from "./odyssey-g9";
 import { astellKernAk120 } from "./astell-kern-ak120";
 import { Shadow, range } from "./parts";
 import { sonyNwWm1zm2 } from "./sony-nw-wm1zm2";
+import { phoenixTkl } from "./phoenix-tkl";
+import { phoenixTklRear } from "./phoenix-tkl-rear";
 
 /* ───────────── 키보드: 텐키리스, 비스듬히 위에서 ───────────── */
 
@@ -499,7 +501,8 @@ export function monitor({
 }
 
 export const deviceModels: Record<string, () => ReactNode> = {
-  "phoenix-keyboard": tklKeyboard,
+  "phoenix-keyboard": phoenixTkl,
+  "phoenix-keyboard-rear": phoenixTklRear,
   "macbook-air-13-m4": () => laptop({ body: "#a9c4d8", deck: "#bcd3e3", screenTone: ["#1c2c4c", "#5f8fd6"], notch: true }),
   "lg-gram-16": () => laptop({ body: "#d4d6da", deck: "#e1e3e6", screenTone: ["#14243a", "#c94d6a"], wide: true }),
   "astell-kern-ak120": astellKernAk120,
