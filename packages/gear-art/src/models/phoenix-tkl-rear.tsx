@@ -50,58 +50,26 @@ function smooth(pts: readonly Sp[]): string {
 
 /** 왼쪽 날개깃 네 장(오른쪽은 가운데 축 x=443을 기준으로 뒤집어 그린다) */
 const LEFT: Sp[][] = [
-  [
-    [262, 268, 1],
-    [236, 312],
-    [228, 330, 1],
-    [250, 342, 1],
-    [222, 372, 1],
-    [250, 412],
-    [300, 455, 1],
-    [297, 405],
-    [284, 330],
-  ],
-  [
-    [178, 357, 1],
-    [166, 400],
-    [190, 430, 1],
-    [164, 440, 1],
-    [182, 480],
-    [226, 512],
-    [290, 520, 1],
-    [297, 482],
-    [232, 420],
-  ],
-  [
-    [145, 512, 1],
-    [165, 556],
-    [220, 588],
-    [305, 607],
-    [345, 590, 1],
-    [300, 552],
-    [235, 527],
-  ],
-  [
-    [268, 640, 1],
-    [300, 622],
-    [350, 608],
-    [402, 625, 1],
-    [395, 648],
-    [340, 666],
-    [298, 660],
-  ],
+  // (a) 위로 솟는 불꽃 깃: 끝이 안쪽으로 휘고 왼쪽 가장자리에 홈이 파였다
+  [[263, 267, 1], [229, 306, 1], [243, 344, 1], [219, 335, 1], [222, 369], [241, 397], [272, 428], [302, 461, 1], [310, 436], [309, 402], [298, 360], [284, 322], [272, 292]],
+  // (b) 중간 깃: 끝이 위로 말리며 갈라진다
+  [[179, 353, 1], [168, 389], [162, 428, 1], [188, 450, 1], [164, 447, 1], [169, 483], [194, 508], [241, 519], [286, 517, 1], [290, 495], [282, 470], [262, 448], [236, 420], [210, 392], [190, 368]],
+  // (c) 가장 아래 길고 넓은 깃: 가로로 쓸리며 끝이 위로 살짝 말린다
+  [[141, 508, 1], [147, 547], [163, 583], [197, 605], [241, 612], [297, 599], [344, 588, 1], [300, 560], [240, 537], [185, 521]],
+  // 몸 쪽 작은 깃
+  [[268, 640, 1], [300, 622], [350, 608], [402, 625, 1], [395, 648], [340, 666], [298, 660]],
 ];
-/** 꼬리깃(왼쪽 절반): 줄기 양옆으로 \/ 모양 곁가지 두 쌍이 갈라지고 끝은 화살촉 */
+/** 꼬리 줄기(왼쪽 절반): 가운데 줄기와 아래로 뾰족한 끝 */
 const TAIL_HALF: Pt[] = [
-  [443, 664],
-  [348, 689],
-  [373, 716],
-  [401, 700],
-  [362, 745],
-  [387, 773],
-  [420, 737],
+  [443, 735],
+  [421, 737],
   [419, 806],
   [443, 830],
+];
+/** 꼬리 쉐브론(\/ 겹) 두 단: 줄기에서 떨어져 양옆으로 쌓인다(왼쪽, 오른쪽은 뒤집어 그림) */
+const CHEVRONS: Pt[][] = [
+  [[349, 689], [374, 716], [402, 700], [404, 681], [376, 697], [356, 674]],
+  [[362, 745], [387, 773], [421, 737], [422, 718], [388, 754], [368, 727]],
 ];
 /** 꼬리깃: 왼쪽 절반과 그 좌우 반사를 이어 한 도형으로 */
 const TAIL: Pt[] = [
@@ -126,35 +94,10 @@ function curve(pts: readonly Pt[]): string {
 
 /** 깃털 안쪽의 가는 홈·결(왼쪽 절반) */
 const GROOVES: Pt[][] = [
-  [
-    [252, 300],
-    [258, 350],
-    [282, 410],
-    [304, 452],
-  ],
-  [
-    [184, 366],
-    [205, 415],
-    [245, 455],
-    [290, 500],
-  ],
-  [
-    [160, 522],
-    [215, 545],
-    [290, 556],
-    [335, 550],
-  ],
-  [
-    [280, 636],
-    [330, 624],
-    [385, 616],
-  ],
-  [
-    [318, 505],
-    [345, 560],
-    [395, 592],
-    [430, 603],
-  ],
+  [[268, 296], [280, 350], [300, 410], [304, 452]],
+  [[186, 376], [208, 418], [240, 452], [268, 480]],
+  [[282, 640], [330, 628], [385, 620]],
+  [[443, 668], [421, 706]],
 ];
 /** 가운데 축 위의 홈: 부리, 목, 꼬리 중심 */
 const SPINE: Pt[][] = [
@@ -211,18 +154,18 @@ export function phoenixTklRear(): ReactNode {
           <stop offset="1" stopColor="#0b0b0d" />
         </linearGradient>
         <linearGradient id="phx-rear-face" x1="1" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#f4646c" />
-          <stop offset="1" stopColor="#b01c27" />
+          <stop offset="0" stopColor="#ea555e" />
+          <stop offset="1" stopColor="#d63a44" />
         </linearGradient>
         <linearGradient id="phx-rear-face-m" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#f4646c" />
-          <stop offset="1" stopColor="#b01c27" />
+          <stop offset="0" stopColor="#ea555e" />
+          <stop offset="1" stopColor="#d63a44" />
         </linearGradient>
         <g id="phx-rear-art">
           {LEFT.map((pts) => (
             <path key={pts[0].join()} d={smooth(pts)} />
           ))}
-          <path d="M308 497Q312 596 421 612L443 586L465 612Q574 596 578 497Q538 546 443 546Q348 546 308 497Z" />
+          <path d="M308 497Q312 596 421 612L443 586L465 612Q574 596 578 497Q530 560 443 560Q356 560 308 497Z" />
           <path
             d={poly([
               [443, 617],
@@ -232,6 +175,9 @@ export function phoenixTklRear(): ReactNode {
             ])}
           />
           <path d={poly(TAIL)} />
+          {CHEVRONS.map((pts) => (
+            <path key={pts[0].join()} d={poly(pts)} />
+          ))}
         </g>
         <g id="phx-rear-lines">
           {GROOVES.map((pts) => (
@@ -262,16 +208,16 @@ export function phoenixTklRear(): ReactNode {
         />
         {/* 가운데 둥글게 파낸 자리와 불사조 새김(사진을 확대해 윤곽을 옮김, 글자는 없음) */}
         <g transform={`translate(${px(550)} ${py(565)}) scale(0.1389) translate(-443 -515)`}>
-          <ellipse cx={443} cy={515} rx={365} ry={330} fill="none" stroke="#6a0b13" strokeWidth={6} />
-          <ellipse cx={450} cy={522} rx={353} ry={318} fill="none" stroke="#ff8d93" strokeWidth={3} opacity={0.4} />
-          <path d="M808 515A365 330 0 0 1 318 825" fill="none" stroke="#ff9aa0" strokeWidth={4} opacity={0.5} transform="translate(5 5)" />
+          <ellipse cx={443} cy={515} rx={365} ry={330} fill="none" stroke="#6a0b13" strokeWidth={4.5} />
+          <ellipse cx={450} cy={522} rx={353} ry={318} fill="none" stroke="#ff8d93" strokeWidth={2} opacity={0.15} />
+          <path d="M808 515A365 330 0 0 1 318 825" fill="none" stroke="#ff9aa0" strokeWidth={3} opacity={0.3} transform="translate(5 5)" />
           {/* 새김 면: 위(오른쪽 위에서 빛) 가장자리는 밝게, 아래·왼쪽에는 그림자가 진다. 면 뒤에 어긋나게 깔아 가장자리로만 보이게 한다 */}
-          <use href="#phx-rear-art" fill="#4a060c" opacity={0.65} transform="translate(-5 5)" />
-          <use href="#phx-rear-art" fill="#4a060c" opacity={0.65} transform="translate(881 5) scale(-1 1)" />
-          <use href="#phx-rear-art" fill="#ffa0a6" opacity={0.6} transform="translate(4 -4)" />
-          <use href="#phx-rear-art" fill="#ffa0a6" opacity={0.6} transform="translate(890 -4) scale(-1 1)" />
-          <use href="#phx-rear-art" fill="url(#phx-rear-face)" stroke="#7a0d16" strokeWidth={2} />
-          <use href="#phx-rear-art" fill="url(#phx-rear-face-m)" stroke="#7a0d16" strokeWidth={2} transform="translate(886 0) scale(-1 1)" />
+          <use href="#phx-rear-art" fill="#4a060c" opacity={0.55} transform="translate(-4 4)" />
+          <use href="#phx-rear-art" fill="#4a060c" opacity={0.55} transform="translate(882 4) scale(-1 1)" />
+          <use href="#phx-rear-art" fill="#ffa0a6" opacity={0.5} transform="translate(3 -3)" />
+          <use href="#phx-rear-art" fill="#ffa0a6" opacity={0.5} transform="translate(889 -3) scale(-1 1)" />
+          <use href="#phx-rear-art" fill="url(#phx-rear-face)" stroke="#6a0b13" strokeWidth={1.6} />
+          <use href="#phx-rear-art" fill="url(#phx-rear-face-m)" stroke="#6a0b13" strokeWidth={1.6} transform="translate(886 0) scale(-1 1)" />
           {/* 깃털 사이 홈과 결: 어두운 선 옆에 밝은 선을 한 겹 더 */}
           <use href="#phx-rear-lines" fill="none" stroke="#ffa0a6" strokeWidth={2} opacity={0.3} transform="translate(2 -2)" />
           <use href="#phx-rear-lines" fill="none" stroke="#ffa0a6" strokeWidth={2} opacity={0.3} transform="translate(888 -2) scale(-1 1)" />
