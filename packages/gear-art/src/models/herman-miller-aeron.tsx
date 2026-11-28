@@ -2,26 +2,26 @@ import type { ReactNode } from "react";
 import { range } from "./parts";
 
 /*
- * 허먼밀러 뉴 에어론(사이즈 B, 그래파이트)을 앞 왼쪽 3/4 위에서 본 모습. 앞(좌판 앞단)이 왼쪽 아래를 향한다.
- * 윤곽은 제품 사진을 좌표 그대로 옮겼다. 사진은 960×1280 픽셀이라 아래 좌표도 그 픽셀이고,
- * 맨 아래 그룹의 변환이 500×500 판(쿠거 CONQUER와 같은 틀)으로 줄여 가운데에 놓는다.
- * - 등받이: 위가 넓고 허리가 잘록한 종 모양. 얇은 알루미늄 틀 안에 펠리클 메시를 세로 올로 짜고,
- *   빛이 비치는 쪽은 올 사이가 밝게 보인다. 가운데 아래에는 더 짙고 촘촘한 PostureFit SL 요추 패드가 가로로 놓인다.
- * - 좌판: 앞단이 아래로 휘는(폭포 모양) 메시 좌판. 같은 메시 올이 앞뒤로 달린다.
- * - 팔걸이: 가죽 느낌의 길쭉한 패드가 알루미늄 기둥 위에 얹히고, 등받이 옆 틸트 링크에 걸린다.
- * - 아래: 틸트 메커니즘 덩어리와 앞으로 튀어나온 장력 손잡이, 광택 가스 리프트, 5발 베이스와 이중 캐스터.
- * 메시는 그라데이션·clipPath id를 쓰지 않고 올을 하나씩 선으로 그린다(같은 그림이 한 화면에 여러 번 나와도 id가 겹치지 않게).
+ * 허먼밀러 뉴 에어론(Aeron Chair Remastered, 사이즈 B, 그래파이트)을 앞 왼쪽 3/4에서 본 모습. 앞(좌판 앞단)이 왼쪽을 향한다.
+ * 윤곽은 제품 사진을 좌표 그대로 옮겼다. 사진은 680×810 픽셀이라 아래 좌표도 그 픽셀이고,
+ * 맨 아래 그룹의 변환이 200 판(다른 상품 그림과 같은 틀)으로 줄여 가운데에 놓는다.
+ * - 등받이: 위가 넓고 허리가 잘록한 종 모양. 얇고 매끈한 검은 틀 안에 8Z Pellicle 메시를 세로 올로 짠다.
+ *   빛이 비치는 올, 위쪽 밝은 구역, 아래쪽 어두운 구역, 틀 안쪽 가장자리의 밝은 비침을 올마다 굵기·투명도를 달리해 그린다.
+ *   허리에는 양 날개 모양의 PostureFit SL 요추 패드가 더 짙게 비친다.
+ * - 좌판: 얇고 휜 폭포형 메시 좌판과 둥근 테두리. 오른쪽에서 테두리가 위로 솟아 틸트 피벗 고리로 이어진다.
+ * - 팔걸이: 길쭉한 패드, 휘어 내려오는 지지대, 등받이 옆 기둥과 높이 조절 레버.
+ * - 아래: 납작한 틸트 덩어리와 왼쪽으로 튀어나온 장력 손잡이, 검은 가스 리프트, 두께가 있는 5발 베이스와 이중 캐스터.
+ * 그라데이션·clipPath id를 쓰지 않고 면과 선을 겹쳐 그린다(같은 그림이 한 화면에 여러 번 나와도 id가 겹치지 않게).
  * 로고와 상표 문양은 그리지 않는다.
  */
 
-const FRAME = "#383a3f";
-const FRAME_LIGHT = "#555961";
-const FRAME_EDGE = "#6b7078";
-const FRAME_DARK = "#17181b";
-const MESH = "#1b1d21";
-const MESH_THREAD = "#7c828c";
-const PAD = "#101113";
-const CHROME = "#b9bec6";
+const FRAME = "#26282c";
+const FRAME_LIGHT = "#5a5e66";
+const FRAME_EDGE = "#7a808a";
+const FRAME_DARK = "#121315";
+const MESH = "#4b4e53";
+const MESH_THREAD = "#9ea3ac";
+const PAD = "#1a1b1e";
 
 type Pt = readonly [number, number];
 
@@ -86,7 +86,7 @@ function Threads({
       {lines
         .filter(({ lit }) => lit)
         .map(({ i, d }) => (
-          <path key={`t${i}`} d={d} stroke={thread} strokeWidth={threadWidth} opacity={threadOpacity} />
+          <path key={`t${i}`} d={d} stroke={thread} strokeWidth={threadWidth} opacity={threadOpacity * [1, 0.6, 0.3][i % 3]} />
         ))}
     </g>
   );
@@ -96,259 +96,331 @@ function Threads({
 function Floor(): ReactNode {
   return (
     <g>
-      <ellipse cx={480} cy={1130} rx={360} ry={58} fill="#000" opacity={0.12} />
-      <ellipse cx={470} cy={1110} rx={250} ry={34} fill="#000" opacity={0.14} />
+      <ellipse cx={340} cy={712} rx={230} ry={22} fill="#000" opacity={0.1} />
+      <ellipse cx={340} cy={706} rx={150} ry={12} fill="#000" opacity={0.1} />
+      {[169, 256, 352, 446, 528].map((x, i) => (
+        <ellipse key={x} cx={x + 4} cy={[716, 692, 734, 692, 716][i] ?? 716} rx={16} ry={4} fill="#000" opacity={0.18} />
+      ))}
     </g>
   );
 }
 
-/** 캐스터: 검은 이중 바퀴 */
+/** 캐스터: 검은 이중 바퀴, 회색 테두리 고리, 위의 검은 포크 */
 function Caster({ x, y }: { x: number; y: number }): ReactNode {
   return (
     <g>
-      <rect x={x - 20} y={y - 44} width={40} height={34} rx={10} fill={FRAME_DARK} />
-      <ellipse cx={x - 12} cy={y} rx={17} ry={28} fill="#0b0c0e" />
-      <ellipse cx={x + 14} cy={y + 2} rx={17} ry={28} fill="#17181b" />
-      <ellipse cx={x + 10} cy={y - 6} rx={6} ry={12} fill="#44474e" opacity={0.6} />
+      <rect x={x - 9} y={y - 24} width={18} height={14} rx={4} fill={FRAME_DARK} />
+      <ellipse cx={x - 6} cy={y} rx={9} ry={14} fill="#0b0c0e" />
+      <ellipse cx={x + 7} cy={y + 1} rx={9} ry={14} fill="#1a1b1e" />
+      <ellipse cx={x + 5} cy={y - 1} rx={4.5} ry={8} fill="#5d6168" opacity={0.75} />
+      <ellipse cx={x + 5} cy={y - 1} rx={2.2} ry={4} fill="#2a2c30" />
+      <path
+        d={`M${x - 12} ${y - 6} C ${x - 13} ${y - 1}, ${x - 12} ${y + 5}, ${x - 9} ${y + 9}`}
+        stroke="#4a4e55"
+        strokeWidth={1.4}
+        fill="none"
+        opacity={0.7}
+      />
     </g>
   );
 }
 
-const HUB: Pt = [468, 940];
+const HUB: Pt = [337, 618];
 
-/** 허브에서 끝으로 가며 가늘어지는 다리(위 가장자리에 빛) */
-function Leg({ end, w0 = 74, w1 = 38 }: { end: Pt; w0?: number; w1?: number }): ReactNode {
+/** 다리 한 개: 허브에서 끝으로 가며 가늘어지는 납작한 날개. 아래에 두께 면, 위에 빛 선을 더한다. */
+function Leg({ end, w0 = 30, w1 = 12, depth = 6 }: { end: Pt; w0?: number; w1?: number; depth?: number }): ReactNode {
   const dx = end[0] - HUB[0];
   const dy = end[1] - HUB[1];
   const len = Math.hypot(dx, dy);
   const nx = -dy / len;
   const ny = dx / len;
-  const p = (c: Pt, w: number, s: number) => `${f1(c[0] + (nx * w * s) / 2)} ${f1(c[1] + (ny * w * s) / 2)}`;
+  const p = (c: Pt, w: number, s: number, down = 0) => `${f1(c[0] + (nx * w * s) / 2)} ${f1(c[1] + (ny * w * s) / 2 + down)}`;
+  const face = (down: number) => `M${p(HUB, w0, 1, down)} L${p(end, w1, 1, down)} L${p(end, w1, -1, down)} L${p(HUB, w0, -1, down)} Z`;
   return (
     <g>
-      <path
-        d={`M${p(HUB, w0, 1)} L${p(end, w1, 1)} L${p(end, w1, -1)} L${p(HUB, w0, -1)} Z`}
-        fill={FRAME}
-        stroke={FRAME}
-        strokeWidth={6}
-        strokeLinejoin="round"
-      />
-      <path d={`M${p(HUB, w0, -0.55)} L${p(end, w1, -0.7)}`} stroke={FRAME_LIGHT} strokeWidth={5} opacity={0.6} strokeLinecap="round" />
-      <path d={`M${p(HUB, w0, 0.7)} L${p(end, w1, 0.8)}`} stroke={FRAME_DARK} strokeWidth={8} opacity={0.5} strokeLinecap="round" />
+      <path d={face(depth)} fill={FRAME_DARK} stroke={FRAME_DARK} strokeWidth={1.5} strokeLinejoin="round" />
+      <path d={face(0)} fill={FRAME} stroke={FRAME} strokeWidth={1.5} strokeLinejoin="round" />
+      <path d={`M${p(HUB, w0, -0.75)} L${p(end, w1, -0.75)}`} stroke={FRAME_LIGHT} strokeWidth={1.8} opacity={0.75} strokeLinecap="round" />
+      <path d={`M${p(HUB, w0, 0.6)} L${p(end, w1, 0.6)}`} stroke="#000" strokeWidth={2} opacity={0.35} strokeLinecap="round" />
     </g>
   );
 }
 
-/** 5발 베이스: 뒤쪽 다리와 캐스터를 먼저, 앞쪽을 나중에 그린다. */
+/** 5발 베이스: 뒤쪽 다리와 캐스터를 먼저, 앞쪽을 나중에 그린다. 재활용 소재의 매끈한 검은 마감. */
 function Base(): ReactNode {
   return (
     <g>
-      <Caster x={225} y={1012} />
-      <Caster x={758} y={1010} />
-      <Leg end={[205, 968]} />
-      <Leg end={[752, 972]} />
-      <path d="M404 936 C 430 900, 506 900, 534 936 L 526 972 L 412 972 Z" fill={FRAME} />
-      <Caster x={272} y={1140} />
-      <Caster x={648} y={1146} />
-      <Leg end={[252, 1100]} />
-      <Leg end={[648, 1108]} />
-      <Leg end={[462, 1046]} w0={64} w1={46} />
-      <rect x={438} y={1020} width={50} height={52} rx={8} fill={FRAME_DARK} />
-      <rect x={444} y={1022} width={7} height={46} fill="#5a5e66" opacity={0.6} />
-      <ellipse cx={HUB[0]} cy={HUB[1] - 14} rx={42} ry={22} fill="#3a3d42" />
-      <ellipse cx={HUB[0]} cy={HUB[1] - 18} rx={30} ry={13} fill={FRAME_LIGHT} opacity={0.7} />
+      <Caster x={256} y={676} />
+      <Caster x={446} y={676} />
+      <Leg end={[258, 660]} w0={20} w1={9} />
+      <Leg end={[446, 660]} w0={20} w1={9} />
+      <Caster x={169} y={697} />
+      <Caster x={528} y={698} />
+      <Leg end={[152, 664]} w0={26} w1={12} depth={7} />
+      <Leg end={[524, 672]} w0={26} w1={12} depth={7} />
+      {/* 다리 끝의 세운 마감 덩어리 */}
+      <path d="M145 660 L160 658 L160 688 L146 690 Z" fill={FRAME} />
+      <path d="M146 660 L150 660 L150 689 L146 690 Z" fill={FRAME_LIGHT} opacity={0.6} />
+      <path d="M516 668 L532 670 L531 692 L517 694 Z" fill={FRAME} />
+      {/* 허브 옆면과 위 */}
+      <path d="M318 606 L356 606 L354 628 C 346 634, 328 634, 320 628 Z" fill={FRAME_DARK} />
+      <Caster x={352} y={718} />
+      <Leg end={[338, 704]} w0={20} w1={16} depth={6} />
+      <ellipse cx={HUB[0]} cy={607} rx={20} ry={8} fill="#33363b" />
+      <ellipse cx={HUB[0]} cy={605} rx={14} ry={5} fill={FRAME_LIGHT} opacity={0.7} />
     </g>
   );
 }
 
-/** 가스 리프트: 광택 기둥 */
+/** 가스 리프트: 검은 기둥과 광택 선 */
 function GasLift(): ReactNode {
   return (
     <g>
-      <rect x={452} y={846} width={26} height={72} fill={CHROME} />
-      <rect x={455} y={846} width={7} height={72} fill="#f1f3f6" opacity={0.85} />
-      <rect x={470} y={846} width={8} height={72} fill="#737880" opacity={0.7} />
-      <ellipse cx={465} cy={920} rx={32} ry={9} fill="#2a2c30" />
+      <rect x={329} y={536} width={16} height={74} fill={FRAME_DARK} />
+      <rect x={331} y={536} width={3} height={74} fill="#6a6e76" opacity={0.8} />
+      <rect x={342} y={536} width={3} height={74} fill="#000" opacity={0.5} />
     </g>
   );
 }
 
-/** 좌판 아래 틸트 메커니즘 덩어리, 받침 팔, 장력 손잡이 */
+/** 좌판 아래 틸트 덩어리, 왼쪽으로 튀어나온 장력 손잡이, 오른쪽 높이 조절 손잡이 */
 function Mechanism(): ReactNode {
   return (
-    <g transform="translate(0 -14)">
-      {/* 큰 덩어리 */}
+    <g>
+      {/* 덩어리: 위 면이 밝고 아래로 어둡다 */}
+      <path d="M236 510 C 236 498, 290 496, 340 497 L 390 506 C 394 520, 388 532, 374 536 L 262 540 C 244 540, 236 528, 236 510 Z" fill="#35373c" />
+      <path d="M240 508 C 262 500, 320 498, 386 507" fill="none" stroke={FRAME_EDGE} strokeWidth={1.6} opacity={0.6} />
+      <path d="M242 520 C 244 530, 252 536, 264 536 L 372 532" fill="none" stroke="#000" strokeWidth={4} opacity={0.4} />
+      <path d="M266 504 L 266 536 M 300 502 L 300 537" stroke="#000" strokeWidth={1} opacity={0.4} />
+      {/* 윗판과 볼트 */}
+      <path d="M262 502 C 300 498, 350 498, 384 506 L 386 512 C 350 506, 300 506, 264 510 Z" fill="#4a4d53" opacity={0.8} />
+      {[282, 318, 354].map((x) => (
+        <circle key={x} cx={x} cy={520} r={2.4} fill="#14151a" stroke="#6a6e76" strokeWidth={0.7} />
+      ))}
+      {/* 장력 손잡이: 막대와 둥근 마개 */}
+      <rect x={202} y={514} width={36} height={6} fill={FRAME_DARK} />
+      <rect x={186} y={506} width={22} height={24} rx={6} fill="#17181b" />
+      <rect x={189} y={508} width={5} height={20} rx={2} fill="#6a6e76" opacity={0.7} />
+      <rect x={208} y={508} width={6} height={22} rx={2} fill="#26282c" />
+      {/* 오른쪽 높이 조절 손잡이와 받침 */}
+      <rect x={340} y={524} width={32} height={6} fill={FRAME_DARK} />
+      <rect x={354} y={522} width={34} height={22} rx={10} fill="#181a1d" />
+      <rect x={358} y={524} width={22} height={4} rx={2} fill="#6a6e76" opacity={0.7} />
+    </g>
+  );
+}
+
+/** 좌판에서 틸트 덩어리로 내려오는 휜 링크와 피벗 고리 */
+function Link(): ReactNode {
+  return (
+    <g>
       <path
-        d="M238 772 C 238 758, 270 758, 300 764 L 440 776 L 500 800 L 496 846 C 480 866, 440 862, 400 858 C 340 852, 300 842, 262 804 C 248 792, 238 782, 238 772 Z"
-        fill={FRAME}
-      />
-      <path d="M246 770 C 270 762, 300 764, 340 770" fill="none" stroke={FRAME_LIGHT} strokeWidth={4} opacity={0.5} />
-      <path d="M262 806 C 310 840, 380 858, 470 856" fill="none" stroke={FRAME_DARK} strokeWidth={10} opacity={0.55} />
-      {/* 피벗 */}
-      <circle cx={474} cy={826} r={30} fill="#26282c" />
-      <circle cx={474} cy={826} r={16} fill={FRAME} stroke={FRAME_LIGHT} strokeWidth={2} opacity={0.9} />
-      {/* 장력 손잡이와 막대 */}
-      <path d="M512 796 L 580 806" stroke={FRAME_DARK} strokeWidth={12} strokeLinecap="round" />
-      <rect x={572} y={790} width={62} height={36} rx={16} transform="rotate(12 603 808)" fill="#0f1012" />
-      <path d="M582 798 L 626 808" stroke="#5a5e66" strokeWidth={3} strokeLinecap="round" opacity={0.8} />
-      {/* 좌판 뒤에서 내려오는 휜 받침 팔 */}
-      <path
-        d="M698 690 C 690 724, 640 742, 590 752 C 548 762, 520 780, 500 806"
+        d="M455 436 C 454 466, 426 488, 392 498 C 380 504, 374 516, 374 530"
         fill="none"
         stroke={FRAME_DARK}
-        strokeWidth={38}
+        strokeWidth={17}
         strokeLinecap="round"
       />
-      <path d="M696 684 C 688 716, 640 734, 592 744 C 552 754, 526 770, 506 794" fill="none" stroke={FRAME} strokeWidth={28} strokeLinecap="round" />
-      <path d="M690 692 C 676 716, 640 728, 594 738" fill="none" stroke={FRAME_LIGHT} strokeWidth={4} opacity={0.65} strokeLinecap="round" />
-      <circle cx={686} cy={652} r={26} fill="#222428" />
-      <circle cx={686} cy={652} r={12} fill={FRAME_LIGHT} opacity={0.8} />
-      {/* 요추 조절 레버 */}
-      <path d="M660 728 L 676 754" stroke={FRAME_DARK} strokeWidth={9} strokeLinecap="round" />
+      <path d="M455 436 C 454 466, 426 488, 392 498" fill="none" stroke={FRAME} strokeWidth={11} strokeLinecap="round" />
+      <path d="M448 440 C 446 464, 424 482, 394 491" fill="none" stroke={FRAME_LIGHT} strokeWidth={2} opacity={0.65} strokeLinecap="round" />
+      <circle cx={456} cy={428} r={17} fill="#14151a" />
+      <circle cx={456} cy={428} r={11} fill={FRAME} stroke={FRAME_EDGE} strokeWidth={1.4} />
+      <circle cx={456} cy={428} r={4.5} fill="#0b0c0e" />
+      <path d="M448 421 A 11 11 0 0 1 459 417" fill="none" stroke="#8a909a" strokeWidth={1.4} opacity={0.8} />
     </g>
   );
 }
 
 const SEAT_OUT =
-  "M114 654 C 116 622, 160 598, 230 576 C 284 560, 342 562, 396 586 L 556 640 C 620 650, 690 640, 724 650 L 726 698 C 690 708, 640 704, 562 722 C 520 730, 490 742, 440 752 C 380 764, 320 764, 262 752 C 200 740, 146 700, 114 654 Z";
+  "M166 446 C 168 432, 190 420, 240 408 C 268 403, 292 410, 312 422 L 352 436 C 400 438, 436 422, 456 424 L 458 442 C 430 454, 400 458, 360 460 C 330 464, 300 468, 270 472 C 230 476, 190 472, 172 460 C 166 456, 165 451, 166 446 Z";
 const SEAT_TOP: readonly Pt[] = [
-  [150, 650],
-  [200, 614],
-  [260, 598],
-  [330, 598],
-  [400, 622],
-  [540, 664],
-  [700, 668],
+  [186, 446],
+  [214, 426],
+  [250, 418],
+  [290, 421],
+  [316, 432],
 ];
 const SEAT_BOTTOM: readonly Pt[] = [
-  [150, 664],
-  [190, 702],
-  [250, 728],
-  [320, 738],
-  [400, 733],
-  [480, 714],
-  [560, 700],
-  [700, 684],
+  [186, 448],
+  [210, 458],
+  [250, 462],
+  [290, 456],
+  [316, 440],
 ];
 
-/** 좌판: 알루미늄 테두리와 메시 */
+/** 좌판 아래 검은 본체: 좌판 뒤쪽과 틸트 덩어리를 잇는 두툼한 틀 */
+function UnderBody(): ReactNode {
+  return (
+    <g>
+      <path d="M300 462 C 360 458, 420 450, 460 438 L 466 460 C 450 480, 420 494, 392 498 L 308 496 Z" fill="#1c1d21" />
+      <path d="M332 466 L 440 450 L 446 460 L 336 478 Z" fill="#35373c" />
+      <path d="M320 474 C 370 470, 420 462, 458 448" fill="none" stroke={FRAME_LIGHT} strokeWidth={1.4} opacity={0.5} />
+    </g>
+  );
+}
+
+/** 좌판: 얇은 메시와 두께 있는 둥근 테두리 */
 function Seat(): ReactNode {
   return (
     <g>
-      {/* 아래로 휜 앞단의 두께 */}
+      {/* 아래 두께 */}
       <path
-        d="M114 654 C 146 706, 200 744, 262 758 C 320 770, 380 770, 440 758 C 490 748, 520 738, 562 728 C 640 710, 690 714, 726 704 L 726 698 C 690 708, 640 704, 562 722 C 520 730, 490 742, 440 752 C 380 764, 320 764, 262 752 C 200 740, 146 700, 114 654 Z"
+        d="M166 446 C 168 464, 190 480, 230 484 C 270 488, 310 476, 360 468 C 400 464, 436 454, 458 442 L 458 436 C 430 452, 400 458, 360 460 C 330 464, 300 468, 270 472 C 230 476, 190 472, 172 460 Z"
         fill={FRAME_DARK}
       />
       <path d={SEAT_OUT} fill={FRAME} />
-      <path d="M118 650 C 130 616, 180 590, 240 574 C 290 562, 340 566, 392 590" fill="none" stroke={FRAME_EDGE} strokeWidth={4} opacity={0.6} />
-      <path d="M130 676 C 160 712, 210 738, 262 744" fill="none" stroke={FRAME_LIGHT} strokeWidth={3} opacity={0.4} />
-      {/* 메시 면 */}
+      <path d="M170 444 C 174 432, 196 420, 244 410 C 270 405, 292 412, 310 423" fill="none" stroke={FRAME_EDGE} strokeWidth={1.8} opacity={0.7} />
+      <path d="M176 460 C 196 470, 240 474, 276 470" fill="none" stroke={FRAME_LIGHT} strokeWidth={1.2} opacity={0.45} />
+      {/* 메시 */}
       <path
-        d="M146 652 C 152 630, 196 608, 250 596 C 300 590, 350 600, 400 620 L 540 662 C 600 672, 660 668, 702 666 L 702 684 C 640 696, 570 704, 500 714 C 440 728, 380 740, 320 741 C 250 738, 196 712, 160 684 Z"
+        d="M184 446 C 190 434, 212 424, 248 418 C 272 414, 292 420, 310 431 C 298 442, 278 454, 250 458 C 218 460, 192 454, 184 446 Z"
         fill={MESH}
       />
       <Threads
         at={(u, v) => {
-          const x = lerp(152, 700, u);
-          return [x + v * 16, lerp(poly(SEAT_TOP, x), poly(SEAT_BOTTOM, x), v)];
+          const x = lerp(188, 314, u);
+          return [x + v * 8, lerp(poly(SEAT_TOP, x), poly(SEAT_BOTTOM, x), v)];
         }}
-        count={100}
-        base="#1c1e21"
+        count={64}
+        base="#3f4247"
         thread={MESH_THREAD}
-        baseWidth={3.4}
-        threadWidth={1}
-        threadOpacity={0.3}
-        litEvery={3}
+        baseWidth={1.7}
+        threadWidth={0.6}
+        threadOpacity={0.55}
+        litEvery={2}
       />
+      {/* 좌판 앞쪽 위 빛과 뒤쪽 그늘 */}
+      <path d="M190 444 C 204 432, 232 424, 262 422 C 286 424, 300 430, 308 434 C 280 436, 236 438, 190 446 Z" fill="#c4c8ce" opacity={0.1} />
+      <path d="M186 446 C 196 432, 222 424, 250 420" fill="none" stroke="#c4c8ce" strokeWidth={1.6} opacity={0.35} />
+      <path d="M300 430 C 290 444, 268 454, 246 458 C 270 452, 290 442, 308 432 Z" fill="#000" opacity={0.25} />
     </g>
   );
 }
 
 /** 등받이 바깥 틀 */
 const BACK_OUT =
-  "M392 300 C 390 240, 395 200, 420 172 C 450 146, 520 128, 600 122 C 680 118, 740 122, 775 135 C 808 150, 820 185, 812 215 C 800 270, 770 340, 745 395 C 735 420, 728 450, 726 500 L 722 650 L 402 640 C 398 540, 394 400, 392 300 Z";
+  "M313 235 C 311 214, 320 199, 345 190 C 380 177, 450 171, 500 176 C 528 179, 537 195, 534 212 C 531 238, 520 268, 498 300 L 492 346 L 480 440 L 340 444 C 334 420, 322 330, 313 235 Z";
 
-/** 등받이: 메시와 PostureFit SL 요추 패드 */
+/** 등받이: 8Z Pellicle 메시와 PostureFit SL 요추 패드 */
 function Back(): ReactNode {
   const leftEdge = [
-    [424, 215],
-    [420, 400],
-    [428, 610],
+    [324, 216],
+    [327, 330],
+    [342, 436],
   ] as const;
   const rightEdge = [
-    [782, 192],
-    [722, 410],
-    [696, 610],
+    [525, 203],
+    [490, 306],
+    [474, 436],
   ] as const;
   const at = (u: number, v: number): Pt => {
     const l = quad(leftEdge[0], leftEdge[1], leftEdge[2], v);
     const r = quad(rightEdge[0], rightEdge[1], rightEdge[2], v);
-    return [lerp(l[0], r[0], u), lerp(l[1], r[1], u) - 44 * 4 * u * (1 - u) * (1 - v) ** 1.5];
+    return [lerp(l[0], r[0], u), lerp(l[1], r[1], u) - 26 * 4 * u * (1 - u) * (1 - v) ** 1.5];
   };
   return (
     <g>
-      <path d={BACK_OUT} fill={FRAME} />
+      <path d={BACK_OUT} fill={FRAME_DARK} />
+      <path d="M315 240 C 313 216, 322 201, 346 192 C 380 180, 450 174, 500 179" fill="none" stroke={FRAME_EDGE} strokeWidth={1.6} opacity={0.6} />
+      {/* 메시 바탕과 올 */}
       <path
-        d="M394 300 C 392 240, 398 204, 424 176 C 454 150, 524 132, 602 126 C 680 122, 738 126, 772 138"
-        fill="none"
-        stroke={FRAME_EDGE}
-        strokeWidth={4}
-        opacity={0.6}
-      />
-      {/* 안쪽 메시 면 */}
-      <path
-        d="M418 236 C 418 192, 450 158, 520 148 C 600 140, 700 140, 760 152 C 792 166, 790 202, 780 232 C 766 292, 738 362, 720 432 L 692 620 L 424 620 Z"
+        d="M321 238 C 320 218, 329 205, 350 197 C 382 185, 450 181, 498 185 C 520 188, 527 198, 525 211 C 522 233, 512 262, 492 298 L 486 350 L 474 436 L 342 438 C 336 404, 328 330, 321 238 Z"
         fill={MESH}
       />
-      <Threads at={at} count={110} base="#212328" thread={MESH_THREAD} baseWidth={3.6} threadWidth={1.3} threadOpacity={0.55} litEvery={2} />
-      {/* 허리 아래 쪽은 빛이 더 비쳐 올 사이가 밝다 */}
-      <Threads at={at} count={110} v0={0.45} base="transparent" thread="#c9ced6" baseWidth={0} threadWidth={1.5} threadOpacity={0.22} litEvery={2} />
-      <Threads at={at} count={110} v0={0.64} base="transparent" thread="#d6dae0" baseWidth={0} threadWidth={1.6} threadOpacity={0.3} litEvery={2} />
-      <Threads at={at} count={110} v0={0.8} base="transparent" thread="#e2e5ea" baseWidth={0} threadWidth={1.7} threadOpacity={0.3} litEvery={2} />
-      {/* 위 왼쪽의 어두운 V자 그늘 */}
-      <path d="M430 250 C 470 300, 520 360, 560 420 C 500 400, 450 380, 428 330 Z" fill="#000" opacity={0.16} />
-      {/* PostureFit SL 요추 패드: 가로로 긴 짙은 덩어리 */}
+      <Threads at={at} count={180} base="#3f4247" thread={MESH_THREAD} baseWidth={1.6} threadWidth={0.65} threadOpacity={0.55} litEvery={2} />
+      {/* 가는 가로 올: 메시가 짜인 느낌 */}
       <path
-        d="M452 474 C 466 440, 530 420, 592 418 C 652 418, 700 432, 724 458 L 724 500 C 700 520, 640 516, 580 522 C 520 528, 468 512, 452 480 Z"
-        fill={PAD}
+        d={range(26)
+          .map((i) => `M${f1(lerp(330, 340, i / 25))} ${200 + i * 9} H${f1(lerp(516, 478, i / 25))}`)
+          .join(" ")}
+        stroke="#000"
+        strokeWidth={0.5}
+        opacity={0.18}
       />
-      <path d="M460 462 C 490 436, 550 424, 600 424" fill="none" stroke={FRAME_LIGHT} strokeWidth={2} opacity={0.45} />
-      {range(26).map((i) => {
-        const x = 466 + i * 9.6;
-        const top = 436 + Math.abs(i - 12) * 1.4;
-        return <path key={`p${i}`} d={`M${f1(x)} ${f1(top + 6)} L${f1(x + 2)} ${f1(510)}`} stroke="#4a4e56" strokeWidth={1} opacity={0.5} />;
+      {/* 위쪽 밝은 구역(빛을 받는 종 모양)과 아래 어두운 구역 */}
+      <path
+        d="M336 206 C 360 196, 430 191, 502 200 C 512 214, 508 232, 496 252 C 470 276, 440 290, 420 292 C 392 286, 354 262, 338 226 Z"
+        fill="#aab0b8"
+        opacity={0.1}
+      />
+      <path d="M338 330 C 350 390, 346 420, 342 436 L 474 436 L 480 380 C 450 400, 392 396, 338 330 Z" fill="#000" opacity={0.22} />
+      {/* 틀 안쪽 가장자리의 밝은 비침 */}
+      <path d="M323 240 C 322 224, 330 210, 352 200" fill="none" stroke="#d3d7dd" strokeWidth={1.4} opacity={0.4} />
+      <path d="M500 188 C 520 190, 526 200, 524 212 C 522 232, 512 262, 492 298" fill="none" stroke="#c4c8ce" strokeWidth={1.2} opacity={0.35} />
+      {/* PostureFit SL: 가운데 홈을 둔 양 날개 모양의 짙은 요추 패드 */}
+      <path
+        d="M350 340 C 351 322, 366 304, 386 301 C 399 299, 410 306, 413 318 C 424 312, 440 314, 447 328 C 456 348, 462 382, 464 412 L 440 428 L 368 424 C 354 396, 349 362, 350 340 Z"
+        fill="#000"
+        opacity={0.34}
+      />
+      <path d="M444 330 C 452 350, 458 380, 460 410" fill="none" stroke="#b0b5bd" strokeWidth={1} opacity={0.22} />
+      <path d="M356 336 C 358 322, 370 308, 386 306 C 397 305, 406 310, 409 320" fill="none" stroke="#b0b5bd" strokeWidth={1} opacity={0.3} />
+      {range(16).map((i) => {
+        const x = 358 + i * 6.6;
+        return (
+          <path
+            key={`p${i}`}
+            d={`M${f1(x)} ${f1(i < 8 ? 330 - i * 3 : 322 + (i - 8) * 6)} L${f1(x + 1)} ${f1(i > 12 ? 410 : 420)}`}
+            stroke="#000"
+            strokeWidth={1.4}
+            opacity={0.25}
+          />
+        );
       })}
     </g>
   );
 }
 
-/** 팔걸이: 알루미늄 기둥과 길쭉한 패드 */
-function Arm({ side }: { side: "left" | "right" }): ReactNode {
-  if (side === "left") {
-    return (
-      <g>
-        <path d="M318 506 C 330 540, 350 566, 396 580" stroke={FRAME_DARK} strokeWidth={34} fill="none" strokeLinecap="round" />
-        <path d="M316 508 C 328 538, 346 560, 388 574" stroke={FRAME} strokeWidth={24} fill="none" strokeLinecap="round" />
-        <rect x={380} y={548} width={30} height={48} rx={6} fill="#26282c" />
-        <path
-          d="M143 480 C 146 464, 190 454, 240 456 C 300 458, 346 468, 354 488 C 352 500, 320 504, 280 502 C 230 502, 160 506, 146 494 Z"
-          fill={PAD}
-        />
-        <path d="M156 474 C 190 462, 260 460, 336 474" fill="none" stroke="#7a8089" strokeWidth={4} strokeLinecap="round" opacity={0.7} />
-      </g>
-    );
-  }
+/** 오른쪽 팔걸이 기둥과 높이 조절 레버(등받이 옆) */
+function ArmColumn(): ReactNode {
   return (
     <g>
-      <path d="M706 514 L 718 600" stroke={FRAME_DARK} strokeWidth={40} fill="none" strokeLinecap="round" />
-      <path d="M714 520 L 770 530 L 768 610 L 740 606 Z" fill="#26282c" />
-      <path d="M730 540 L 760 548" stroke={FRAME_LIGHT} strokeWidth={4} opacity={0.6} />
+      <path d="M466 366 L 496 362 C 499 380, 500 410, 498 434 L 484 450 L 468 444 Z" fill="#202226" />
+      <path d="M468 372 L 468 442" stroke="#6a6e76" strokeWidth={1.6} opacity={0.55} />
+      <path d="M486 372 C 488 392, 489 414, 488 438" stroke="#000" strokeWidth={3} opacity={0.4} fill="none" />
+      <path d="M497 424 C 503 428, 505 436, 503 444" stroke={FRAME_DARK} strokeWidth={8} strokeLinecap="round" fill="none" />
+      <circle cx={504} cy={445} r={4.5} fill="#2c2e33" />
+      <rect x={474} y={376} width={10} height={20} rx={2} fill="#14151a" />
+      <path d="M476 382 L 482 382 M 476 388 L 482 388" stroke="#6a6e76" strokeWidth={1} opacity={0.7} />
+    </g>
+  );
+}
+
+function RightPad(): ReactNode {
+  return (
+    <g>
       <path
-        d="M582 486 C 590 470, 640 462, 700 462 C 750 462, 776 466, 778 486 C 776 504, 740 510, 690 512 C 640 514, 596 506, 582 486 Z"
-        fill={PAD}
+        d="M394 346 C 400 338, 420 335, 450 334 C 480 333, 504 336, 511 345 C 514 356, 500 362, 476 363 C 450 364, 412 362, 400 358 C 394 354, 392 350, 394 346 Z"
+        fill="#17181b"
       />
-      <path d="M600 478 C 640 468, 720 466, 764 474" fill="none" stroke="#7a8089" strokeWidth={4} strokeLinecap="round" opacity={0.7} />
+      <path d="M404 343 C 430 337, 480 336, 506 343" fill="none" stroke="#8a909a" strokeWidth={1.8} strokeLinecap="round" opacity={0.65} />
+      <path d="M402 356 C 430 361, 470 362, 500 358" fill="none" stroke="#000" strokeWidth={2} opacity={0.4} />
+    </g>
+  );
+}
+
+/** 왼쪽 팔걸이: 패드, 패드를 받치는 고리, 휘어 내려오는 지지대, 등받이 쪽 브래킷 */
+function LeftArm(): ReactNode {
+  return (
+    <g>
+      <rect x={303} y={400} width={18} height={34} rx={3} fill="#17181b" />
+      <rect x={306} y={404} width={4} height={26} fill="#5a5e66" opacity={0.55} />
+      <path
+        d="M239 360 C 252 366, 258 384, 264 394 C 276 404, 296 406, 318 406"
+        stroke={FRAME_DARK}
+        strokeWidth={16}
+        fill="none"
+        strokeLinecap="round"
+      />
+      <path d="M244 364 C 254 372, 258 386, 266 396 C 278 404, 296 404, 312 404" stroke={FRAME} strokeWidth={10} fill="none" strokeLinecap="round" />
+      <path d="M240 368 C 250 372, 254 384, 260 392" stroke={FRAME_LIGHT} strokeWidth={1.6} fill="none" opacity={0.6} strokeLinecap="round" />
+      <path d="M210 354 L 258 354 L 262 362 L 216 364 Z" fill="#202226" />
+      <path
+        d="M168 343 C 172 335, 188 331, 214 331 C 244 331, 276 334, 290 342 C 292 350, 280 356, 262 357 C 232 359, 190 358, 174 354 C 168 351, 167 346, 168 343 Z"
+        fill="#17181b"
+      />
+      <path d="M176 340 C 200 334, 252 333, 284 341" fill="none" stroke="#8a909a" strokeWidth={1.8} strokeLinecap="round" opacity={0.65} />
+      <path d="M176 352 C 200 357, 240 358, 270 355" fill="none" stroke="#000" strokeWidth={2} opacity={0.4} />
     </g>
   );
 }
@@ -356,15 +428,18 @@ function Arm({ side }: { side: "left" | "right" }): ReactNode {
 /** 상품 카드용 허먼밀러 뉴 에어론 */
 export function hermanMillerAeron(): ReactNode {
   return (
-    <g transform="translate(21 -11) scale(0.17)">
+    <g transform="translate(-8 -41) scale(0.31)">
       <Floor />
       <Base />
       <GasLift />
       <Mechanism />
       <Back />
-      <Arm side="right" />
+      <ArmColumn />
+      <UnderBody />
       <Seat />
-      <Arm side="left" />
+      <Link />
+      <RightPad />
+      <LeftArm />
     </g>
   );
 }
