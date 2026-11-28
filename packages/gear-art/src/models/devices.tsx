@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { Shadow, range } from "./parts";
 import { phoenixTkl } from "./phoenix-tkl";
+import { phoenixTklRear } from "./phoenix-tkl-rear";
 
 /* ───────────── 키보드: 텐키리스, 비스듬히 위에서 ───────────── */
 
@@ -498,6 +499,7 @@ export function monitor({
 
 export const deviceModels: Record<string, () => ReactNode> = {
   "phoenix-keyboard": phoenixTkl,
+  "phoenix-keyboard-rear": phoenixTklRear,
   "macbook-air-13-m4": () => laptop({ body: "#a9c4d8", deck: "#bcd3e3", screenTone: ["#1c2c4c", "#5f8fd6"], notch: true }),
   "lg-gram-16": () => laptop({ body: "#d4d6da", deck: "#e1e3e6", screenTone: ["#14243a", "#c94d6a"], wide: true }),
   "astell-kern-sp3000": () => astell({ body: "#c3c6cc", edge: "#9da1a8", screen: ["#111318", "#c78f3a"] }),
