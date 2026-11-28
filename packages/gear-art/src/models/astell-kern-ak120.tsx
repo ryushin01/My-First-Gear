@@ -69,7 +69,11 @@ function pt(x: number, y: number, z: number): P2 {
   return [FIT.ox + FIT.s * a, FIT.oy + FIT.s * b];
 }
 
-const d = (pts: P2[]): string => `${pts.map(([x, y], i) => `${i ? "L" : "M"}${x.toFixed(1)} ${y.toFixed(1)}`).join("")}Z`;
+/** 소수 첫째 자리까지, 끝의 .0은 뗀다(그림 크기를 줄이려고). */
+const n = (v: number): string => String(Math.round(v * 10) / 10);
+
+/** 경로 문자열. 칠하기만 하는 면은 끝을 닫지 않아도 닫히므로 Z를 생략한다(선을 긋는 경우만 close). */
+const d = (pts: P2[], close = false): string => `${pts.map(([x, y], i) => `${i ? "L" : "M"}${n(x)} ${n(y)}`).join("")}${close ? "Z" : ""}`;
 /** 앞면 좌표(a: 왼쪽에서, b: 위에서) → 그림 */
 const F = (a: number, b: number): P2 => pt(a - W / 2, H - b, -D / 2);
 /** 윗면 좌표(a: 왼쪽에서, b: 앞에서) */
@@ -151,7 +155,7 @@ function Ground(): ReactNode {
       <path d={gr(W / 2 + 10, D / 2 + 10, 2)} fill="#ffffff" opacity={0.025} />
       <path d={gr(W / 2 + 9, D / 2 + 8, 2)} fill="#000000" opacity={0.3} />
       <path d={gr(W / 2 + 3, D / 2 + 3, 1)} fill="#000000" opacity={0.45} />
-      {[10, 6, 3].map((h) => (
+      {[9, 4].map((h) => (
         <path key={h} d={mirror(h)} fill="#ffffff" opacity={0.03} />
       ))}
     </g>
@@ -169,13 +173,13 @@ function Side(): ReactNode {
       <path d={quad(-ZM + 1.6, -ZM + 3.2, C, H - C)} fill="#ffffff" opacity={0.05} />
       <path d={quad(ZM - 3, ZM, C, H - C)} fill="#000000" opacity={0.5} />
       <path
-        d={range(26)
+        d={range(18)
           .map(
             (i) =>
-              `M${R(-ZM + 3 + i * 0.4, H * 0.6)
-                .map((v) => v.toFixed(1))
-                .join(" ")}L${R(-ZM + 3 + i * 0.4, C + 1)
-                .map((v) => v.toFixed(1))
+              `M${R(-ZM + 3 + i * 0.58, H * 0.6)
+                .map(n)
+                .join(" ")}L${R(-ZM + 3 + i * 0.58, C + 1)
+                .map(n)
                 .join(" ")}`,
           )
           .join("")}
@@ -196,7 +200,6 @@ function Top(): ReactNode {
     <g key={a}>
       <path d={d(ell(a, b1 / 2, 1.9, 1.9, 14).map(([x, y]) => T(x + C, y + C)))} fill="#040405" />
       <path d={d(ell(a, b1 / 2, 1.1, 1.1, 12).map(([x, y]) => T(x + C, y + C)))} fill="#2a2c31" />
-      <path d={d(ell(a, b1 / 2, 0.55, 0.55, 10).map(([x, y]) => T(x + C, y + C)))} fill="#030304" />
     </g>
   );
   return (
@@ -230,10 +233,8 @@ function Chamfers(): ReactNode {
       <path d={d(bottomFront)} fill="#3d4047" opacity={0.8} />
       {/* 가장 밝은 모서리 선 */}
       <path
-        d={`M${F(C, C)
-          .map((v) => v.toFixed(1))
-          .join(" ")}L${F(W - C, C)
-          .map((v) => v.toFixed(1))
+        d={`M${F(C, C).map(n).join(" ")}L${F(W - C, C)
+          .map(n)
           .join(" ")}`}
         stroke="#ffffff"
         strokeWidth={0.3}
@@ -241,11 +242,11 @@ function Chamfers(): ReactNode {
       />
       <path
         d={`M${pt(W / 2 - C, H, z1)
-          .map((v) => v.toFixed(1))
+          .map(n)
           .join(" ")}L${pt(W / 2 - C, H, z0)
-          .map((v) => v.toFixed(1))
+          .map(n)
           .join(" ")}L${F(W - C, C)
-          .map((v) => v.toFixed(1))
+          .map(n)
           .join(" ")}`}
         stroke="#ffffff"
         strokeWidth={0.25}
@@ -258,20 +259,20 @@ function Chamfers(): ReactNode {
 
 /** 몸체에서 휠로 이어지는 어깨(부푼 곡면)와 아래로 좁아지는 곡선 홈 */
 function Shoulder(): ReactNode {
-  const ys = range(24).map((i) => WHEEL_Y + 7 - (i * 35) / 23);
+  const ys = [7, 5.4, 3.9, 2.5, 1.2, 0, -3, -6.5, -10.5, -14.5, -18.5, -22.5, -26, -28].map((o) => WHEEL_Y + o);
   const ts = range(13).map((i) => -90 + i * 15);
   const shade = (c: number): string => {
     const tm = ((ts[c] + 7.5) * Math.PI) / 180;
-    const v = Math.round(12 + 50 * Math.max(0, -Math.sin(tm)) ** 1.3 + 8 * Math.cos(tm));
+    const v = Math.round(14 + 52 * Math.max(0, -Math.sin(tm)) ** 1.3 + 8 * Math.cos(tm));
     return `rgb(${v},${v},${v + 3})`;
   };
   const surf = (y: number, t: number): P2 => pt(W / 2 + bulge(y) * Math.cos((t * Math.PI) / 180), y, ZM * Math.sin((t * Math.PI) / 180));
-  const bands = range(12).map((c) => {
-    const quads = ys.slice(0, -1).map((y, j) => d([surf(y, ts[c]), surf(y, ts[c + 1]), surf(ys[j + 1], ts[c + 1]), surf(ys[j + 1], ts[c])]));
-    return <path key={c} d={quads.join("")} fill={shade(c)} />;
-  });
+  /* 열마다 윗줄에서 아랫줄까지 한 줄 띠(둘레만)로 그린다. */
+  const bands = range(12).map((c) => (
+    <path key={c} d={d([...ys.map((y) => surf(y, ts[c])), ...ys.map((y) => surf(y, ts[c + 1])).reverse()])} fill={shade(c)} />
+  ));
   const grooves = [-4.2, -1.4, 1.4, 4.2].map((zk) => {
-    const steps = range(14).map((i) => i / 13);
+    const steps = range(10).map((i) => i / 9);
     const yAt = (s: number) => WHEEL_Y - WHEEL_R + 0.6 - s * 22;
     const zc = (s: number) => zk * (1 - 0.45 * s);
     const hw = (s: number) => 1.15 * (1 - 0.6 * s) + 0.15;
@@ -280,13 +281,7 @@ function Shoulder(): ReactNode {
     return (
       <g key={zk}>
         <path d={d([...left, ...right])} fill="#050506" />
-        <path
-          d={`M${right.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join("L")}`}
-          stroke="#6b6f78"
-          strokeWidth={0.25}
-          opacity={0.7}
-          fill="none"
-        />
+        <path d={`M${right.map(([x, y]) => `${n(x)} ${n(y)}`).join("L")}`} stroke="#6b6f78" strokeWidth={0.25} opacity={0.7} fill="none" />
       </g>
     );
   });
@@ -298,11 +293,7 @@ function Shoulder(): ReactNode {
       <path
         d={`M${ys
           .slice(0, 7)
-          .map((y) =>
-            surf(y, -60)
-              .map((v) => v.toFixed(1))
-              .join(" "),
-          )
+          .map((y) => surf(y, -60).map(n).join(" "))
           .join("L")}`}
         stroke="#c7cbd2"
         strokeWidth={0.3}
@@ -332,26 +323,39 @@ function Wheel(): ReactNode {
     .filter((f) => f.z < 0.8)
     .sort((a, b) => b.z - a.z);
   const seg = (f: (typeof faces)[number], xa: number, xb: number) => d([ring(xa, f.a0), ring(xb, f.a0), ring(xb, f.a1), ring(xa, f.a1)]);
+  /* 같은 색(단계로 묶음)의 면은 하나의 경로로 합친다. 먼 면부터 처음 나온 순서를 지킨다. */
+  const groups = new Map<string, string>();
+  for (const f of faces) {
+    const v = Math.round((10 + 62 * f.light + (f.i % 2 ? 0 : 16)) / 9) * 9;
+    const red = Math.round((110 + 110 * f.light) / 28) * 28;
+    const body = `rgb(${v},${v},${v + 3})`;
+    const band = `rgb(${red},${Math.round(red / 5.5)},${Math.round(red / 5.5)})`;
+    groups.set(body, (groups.get(body) ?? "") + seg(f, x0, xr0) + seg(f, xr1, x1));
+    groups.set(band, (groups.get(band) ?? "") + seg(f, xr0, xr1));
+  }
   return (
     <g>
-      {faces.map((f) => {
-        const v = Math.round(10 + 62 * f.light + (f.i % 2 ? 0 : 16));
-        return (
-          <g key={f.i}>
-            <path d={seg(f, x0, xr0)} fill={`rgb(${v},${v},${v + 3})`} />
-            <path
-              d={seg(f, xr0, xr1)}
-              fill={`rgb(${Math.round(110 + 110 * f.light)},${Math.round(22 + 30 * f.light)},${Math.round(20 + 24 * f.light)})`}
-            />
-            <path d={seg(f, xr1, x1)} fill={`rgb(${v},${v},${v + 3})`} />
-          </g>
-        );
-      })}
+      {[...groups].map(([color, path]) => (
+        <path key={color} d={path} fill={color} />
+      ))}
       {/* 끝 면: 어두운 테두리, 갈린 알루미늄 가운데, 붉은 점 */}
-      <path d={d(range(N).map((i) => ring(x1, (i / N) * 2 * Math.PI)))} fill="#1d1e22" stroke="#8a8f99" strokeWidth={0.3} />
+      <path
+        d={d(
+          range(N).map((i) => ring(x1, (i / N) * 2 * Math.PI)),
+          true,
+        )}
+        fill="#1d1e22"
+        stroke="#8a8f99"
+        strokeWidth={0.3}
+      />
       <path d={d(range(N).map((i) => ring(x1 + 0.05, (i / N) * 2 * Math.PI, WHEEL_R * 0.74)))} fill="#4f5259" />
       <path d={d(range(N).map((i) => ring(x1 + 0.1, (i / N) * 2 * Math.PI, WHEEL_R * 0.5)))} fill="#7f838b" opacity={0.7} />
-      <circle cx={ring(x1 + 0.1, Math.PI * 0.62, WHEEL_R * 0.82)[0]} cy={ring(x1 + 0.1, Math.PI * 0.62, WHEEL_R * 0.82)[1]} r={0.5} fill="#c8261d" />
+      <circle
+        cx={n(ring(x1 + 0.1, Math.PI * 0.62, WHEEL_R * 0.82)[0])}
+        cy={n(ring(x1 + 0.1, Math.PI * 0.62, WHEEL_R * 0.82)[1])}
+        r={0.5}
+        fill="#c8261d"
+      />
     </g>
   );
 }
@@ -368,8 +372,8 @@ function Front(): ReactNode {
   const cx = W / 2;
   const cy = dy + dh / 2;
   const hairTop = gx + gh + 1.6;
-  const hairs = range(48).map((i) => {
-    const y = hairTop + (i * (H - C - 0.8 - hairTop)) / 48;
+  const hairs = range(42).map((i) => {
+    const y = hairTop + (i * (H - C - 0.8 - hairTop)) / 42;
     return { i, y, x1: C + 0.6 + rnd(i) * 9, x2: W - C - 0.6 - rnd(i + 31) * 9, dy: (rnd(i + 5) - 0.5) * 0.3 };
   });
   const lines = (m: number): string =>
@@ -377,21 +381,12 @@ function Front(): ReactNode {
       .filter((h) => h.i % 3 === m)
       .map(
         (h) =>
-          `M${F(h.x1, h.y)
-            .map((v) => v.toFixed(1))
-            .join(" ")}L${F(h.x2, h.y + h.dy)
-            .map((v) => v.toFixed(1))
+          `M${F(h.x1, h.y).map(n).join(" ")}L${F(h.x2, h.y + h.dy)
+            .map(n)
             .join(" ")}`,
       )
       .join("");
-  const edge = (pts: P2[]): string =>
-    `M${pts
-      .map(([a, b]) =>
-        F(a, b)
-          .map((v) => v.toFixed(1))
-          .join(" "),
-      )
-      .join("L")}`;
+  const edge = (pts: P2[]): string => `M${pts.map(([a, b]) => F(a, b).map(n).join(" ")).join("L")}`;
   const stars = range(34).map((i) => ({
     a: dx + 1.2 + rnd(i * 3) * (dw - 2.4),
     b: dy + 1.2 + rnd(i * 5 + 1) * (dh - 2.4),
@@ -410,7 +405,7 @@ function Front(): ReactNode {
   ];
   return (
     <g>
-      <path d={front(rrp(C, C, W - 2 * C, H - 2 * C, 3.2))} fill="#16171a" />
+      <path d={front(rrp(C, C, W - 2 * C, H - 2 * C, 3.2))} fill="#1d1e22" />
       {/* 아래쪽 브러시드 면: 위는 밝고 아래는 어두운 겹면, 넓은 띠, 가는 결 */}
       <path
         d={front([
@@ -495,7 +490,14 @@ function Front(): ReactNode {
         <path key={i} d={front(ell(cx, cy, dw * (0.4 - i * 0.07), dh * (0.3 - i * 0.05)))} fill="#d9a441" opacity={0.03 + i * 0.01} />
       ))}
       {stars.map((s, i) => (
-        <circle key={i} cx={F(s.a, s.b)[0]} cy={F(s.a, s.b)[1]} r={s.r * FIT.s} fill={i % 4 ? "#f6e3b4" : "#ffffff"} opacity={s.o} />
+        <circle
+          key={i}
+          cx={n(F(s.a, s.b)[0])}
+          cy={n(F(s.a, s.b)[1])}
+          r={Math.round(s.r * FIT.s * 100) / 100}
+          fill={i % 4 ? "#f6e3b4" : "#fff"}
+          opacity={Math.round(s.o * 100) / 100}
+        />
       ))}
       {[
         [dx + 10, dy + 7, 1.7],
@@ -571,8 +573,8 @@ export function astellKernAk120(): ReactNode {
     <g>
       <Ground />
       {/* 바깥 윤곽: 은은한 림 라이트(어두운 배경에서도 읽히게) */}
-      <path d={d(outline)} fill="#0a0a0c" stroke="#9aa0ae" strokeWidth={1.3} strokeLinejoin="round" opacity={0.25} />
-      <path d={d(outline)} fill="#0a0a0c" stroke="#aab0be" strokeWidth={0.4} strokeLinejoin="round" opacity={0.55} />
+      <path d={d(outline, true)} fill="#0a0a0c" stroke="#9aa0ae" strokeWidth={1.3} strokeLinejoin="round" opacity={0.25} />
+      <path d={d(outline, true)} fill="#0a0a0c" stroke="#aab0be" strokeWidth={0.4} strokeLinejoin="round" opacity={0.55} />
       <Side />
       <Top />
       <Shoulder />
