@@ -29,17 +29,27 @@ const DY = -18;
 const SH = 54;
 const IN = 2;
 
+/** 소수 첫째 자리까지 줄여 SVG 크기를 아낀다 */
+const q = (v: number): number => Math.round(v * 10) / 10;
+
+/** 경로 문자열의 긴 소수를 줄인다 */
+const trim = (d: string): string => d.replace(/\d+\.\d+/g, (m) => String(q(Number(m))));
+
 /** 앞면 기준 좌표(x,y)에서 깊이 t(0~1)만큼 들어간 점 */
-const at = (x: number, y: number, t: number): string => `${(x + DX * t).toFixed(1)} ${(y + DY * t).toFixed(1)}`;
+const at = (x: number, y: number, t: number): string => `${q(x + DX * t)} ${q(y + DY * t)}`;
 const poly = (...pts: [number, number, number][]): string => `M${pts.map(([x, y, t]) => at(x, y, t)).join(" L")} Z`;
 
 /** 어깨가 있는 본체 윤곽 */
 const body = (x: number, y: number, w: number, h: number, r: number): string =>
-  `M${x + r} ${y} H${x + w - r} Q${x + w} ${y} ${x + w} ${y + r} V${y + SH} C${x + w} ${y + SH + 8} ${x + w - IN} ${y + SH + 6} ${x + w - IN} ${y + SH + 14} V${y + h - r} Q${x + w - IN} ${y + h} ${x + w - IN - r} ${y + h} H${x + IN + r} Q${x + IN} ${y + h} ${x + IN} ${y + h - r} V${y + SH + 14} C${x + IN} ${y + SH + 6} ${x} ${y + SH + 8} ${x} ${y + SH} V${y + r} Q${x} ${y} ${x + r} ${y} Z`;
+  trim(
+    `M${x + r} ${y} H${x + w - r} Q${x + w} ${y} ${x + w} ${y + r} V${y + SH} C${x + w} ${y + SH + 8} ${x + w - IN} ${y + SH + 6} ${x + w - IN} ${y + SH + 14} V${y + h - r} Q${x + w - IN} ${y + h} ${x + w - IN - r} ${y + h} H${x + IN + r} Q${x + IN} ${y + h} ${x + IN} ${y + h - r} V${y + SH + 14} C${x + IN} ${y + SH + 6} ${x} ${y + SH + 8} ${x} ${y + SH} V${y + r} Q${x} ${y} ${x + r} ${y} Z`,
+  );
 
 /** 둥근 사각형 길 */
 const rr = (x: number, y: number, w: number, h: number, r: number): string =>
-  `M${x + r} ${y} H${x + w - r} Q${x + w} ${y} ${x + w} ${y + r} V${y + h - r} Q${x + w} ${y + h} ${x + w - r} ${y + h} H${x + r} Q${x} ${y + h} ${x} ${y + h - r} V${y + r} Q${x} ${y} ${x + r} ${y} Z`;
+  trim(
+    `M${x + r} ${y} H${x + w - r} Q${x + w} ${y} ${x + w} ${y + r} V${y + h - r} Q${x + w} ${y + h} ${x + w - r} ${y + h} H${x + r} Q${x} ${y + h} ${x} ${y + h - r} V${y + r} Q${x} ${y} ${x + r} ${y} Z`,
+  );
 
 type Stop = [number, string, number?];
 
@@ -244,8 +254,8 @@ function Sides(): ReactNode {
   );
   return (
     <g>
-      {range(37).map((i) => {
-        const t = 1 - i / 36;
+      {range(13).map((i) => {
+        const t = 1 - i / 12;
         return <path key={i} d={body(X0 + DX * t, Y0 + DY * t, W, H, R)} fill="#dcb64f" />;
       })}
       <path d={side} fill={url("side")} />
@@ -273,20 +283,26 @@ function Sides(): ReactNode {
       />
       <path d={`M${at(X0 + R, Y0, 0.035)} H${X0 + W - R + DX * 0.035}`} fill="none" stroke={GOLD_HI} strokeWidth={1.1} opacity={0.75} />
       {/* 절삭 흔적: 옆면은 두께 방향으로, 윗면은 길이 방향으로 가는 결 */}
-      {range(28).map((i) => {
-        const y = Y0 + 20 + i * 11.4;
-        const x = y < Y0 + SH ? X0 + W : sx;
-        return <path key={i} d={`M${at(x, y, 0.04)} L${at(x, y, 0.96)}`} stroke="#fff3c4" strokeWidth={0.3} opacity={0.18} />;
-      })}
-      {range(5).map((i) => (
-        <path
-          key={i}
-          d={`M${at(X0 + 22, Y0, 0.14 + i * 0.17)} H${X0 + W - 22 + DX * (0.14 + i * 0.17)}`}
-          stroke="#7a5614"
-          strokeWidth={0.3}
-          opacity={0.1}
-        />
-      ))}
+      <path
+        d={range(28)
+          .map((i) => {
+            const y = Y0 + 20 + i * 11.4;
+            const x = y < Y0 + SH ? X0 + W : sx;
+            return `M${at(x, y, 0.04)} L${at(x, y, 0.96)}`;
+          })
+          .join(" ")}
+        stroke="#fff3c4"
+        strokeWidth={0.3}
+        opacity={0.18}
+      />
+      <path
+        d={range(5)
+          .map((i) => `M${at(X0 + 22, Y0, 0.14 + i * 0.17)} H${q(X0 + W - 22 + DX * (0.14 + i * 0.17))}`)
+          .join(" ")}
+        stroke="#7a5614"
+        strokeWidth={0.3}
+        opacity={0.1}
+      />
     </g>
   );
 }
@@ -299,9 +315,9 @@ function Front(): ReactNode {
   const gw = W - 19;
   const gh = H - 19;
   // 원본 사진 픽셀(유리: x 447~761, y 84~711)을 앞면 좌표로 옮긴다
-  const sx = (px: number): number => gx + ((px - 447) * gw) / 314;
-  const sy = (py: number): number => gy + ((py - 84) * gh) / 627;
-  const s = gw / 314;
+  const sx = (px: number): number => q(gx + ((px - 447) * gw) / 314);
+  const sy = (py: number): number => q(gy + ((py - 84) * gh) / 627);
+  const s = Math.round((gw / 314) * 1000) / 1000;
   const iconXs = [500, 550, 602.5, 652.5, 704];
   return (
     <g>
@@ -311,12 +327,22 @@ function Front(): ReactNode {
       <path d={body(X0 + 0.9, Y0 + 0.9, W - 1.8, H - 1.8, R - 1)} fill="none" stroke={url("edge")} strokeWidth={1.7} />
       <path d={body(X0 + 3, Y0 + 3, W - 6, H - 6, R - 3)} fill="none" stroke="#8c6418" strokeWidth={0.6} opacity={0.4} />
       {/* 아래 두꺼운 테두리의 가공 결 */}
-      {range(6).map((i) => (
-        <g key={i}>
-          <path d={`M${X0 + 28} ${Y0 + H - 2 - i * 1.4} H${X0 + W - 28}`} stroke="#6c4c12" strokeWidth={0.3} opacity={0.25} />
-          <path d={`M${X0 + 28} ${Y0 + H - 2.7 - i * 1.4} H${X0 + W - 28}`} stroke="#fff3c4" strokeWidth={0.3} opacity={0.22} />
-        </g>
-      ))}
+      <path
+        d={range(6)
+          .map((i) => `M${X0 + 28} ${q(Y0 + H - 2 - i * 1.4)} H${X0 + W - 28}`)
+          .join(" ")}
+        stroke="#6c4c12"
+        strokeWidth={0.3}
+        opacity={0.25}
+      />
+      <path
+        d={range(6)
+          .map((i) => `M${X0 + 28} ${q(Y0 + H - 2.7 - i * 1.4)} H${X0 + W - 28}`)
+          .join(" ")}
+        stroke="#fff3c4"
+        strokeWidth={0.3}
+        opacity={0.22}
+      />
       {/* 유리 둘레의 그림자 홈 */}
       <path d={rr(gx - 1.6, gy - 1.6, gw + 3.2, gh + 3.2, 9)} fill={GOLD_DEEP} opacity={0.6} />
       {/* 검은 유리와 안쪽 검은 베젤 */}
