@@ -217,7 +217,7 @@ function Ground(): ReactNode {
  * 상판은 6.5도 기울어 있으므로 뒤쪽일수록 하판이 높다.
  */
 function RedBase(): ReactNode {
-  const STEPS = 5;
+  const STEPS = 4;
   const inset = (k: number) => 0.18 * Math.pow(1 - k / STEPS, 2.4) + 0.02 * Math.sin((k / STEPS) * Math.PI);
   const blend =
     (t: number): Map2 =>
@@ -308,9 +308,9 @@ const FAR = Math.max(...DEPTHS);
 /** 뒤쪽 줄부터 멀리 있는 키캡부터 그려 앞 키캡이 뒤를 가린다 */
 const ordered = [...keys].sort((a, b) => depth(b) - depth(a));
 
-type Cap = { side: P2[]; top: P2[]; dish: P2[]; ink: string; rim: string; shadow: P2[]; fill: string; sideFill: string };
+type Cap = { side: P2[]; top: P2[]; ink: string; fill: string; sideFill: string };
 
-/** 키캡 한 개의 기하: 옆면 여섯모, 윗면, 오목한 안쪽, 각인 자국, 뒤쪽 모서리 하이라이트, 바닥 접촉 그림자 */
+/** 키캡 한 개의 기하: 옆면 여섯모, 윗면, 각인 자국(파일 크기를 줄이려고 오목·접촉 그림자·모서리 선은 뺐다) */
 function cap(k: Key): Cap {
   const height = ROW_HEIGHT[ROW_OF[k.v]];
   const x0 = k.x + 0.06 - HALF;
@@ -319,17 +319,6 @@ function cap(k: Key): Cap {
   const yb = yf + 0.88;
   const t = { x0: x0 + 0.16, x1: x1 - 0.16, yf: yf + 0.1, yb: yb - 0.2, zf: PLATE + height - 0.07, zb: PLATE + height + 0.03 };
   const top: P2[] = [project([t.x0, t.yf, t.zf]), project([t.x1, t.yf, t.zf]), project([t.x1, t.yb, t.zb]), project([t.x0, t.yb, t.zb])];
-  const mx = (t.x0 + t.x1) / 2;
-  const my = (t.yf + t.yb) / 2;
-  const mz = (t.zf + t.zb) / 2 - 0.035;
-  const hx = (t.x1 - t.x0) * 0.39;
-  const hy = (t.yb - t.yf) * 0.39;
-  const dish: P2[] = [
-    project([mx - hx, my - hy, mz]),
-    project([mx + hx, my - hy, mz]),
-    project([mx + hx, my + hy, mz]),
-    project([mx - hx, my + hy, mz]),
-  ];
   // 옆면: 왼쪽 뒤 아래 → 왼쪽 앞 아래 → 오른쪽 앞 아래 → 윗면 오른쪽 앞 → 왼쪽 앞 → 왼쪽 뒤
   const side: P2[] = [project([x0, yb, PLATE]), project([x0, yf, PLATE]), project([x1, yf, PLATE]), top[1], top[0], top[3]];
   // 각인 자국: 글자가 아닌 짧은 획(키마다 모양이 달라 보이게 세 가지)
@@ -349,14 +338,9 @@ function cap(k: Key): Cap {
           ? stroke(0, 0.16, 0.14, 0.16) + stroke(0.07, 0.16, 0.07, 0)
           : stroke(0, 0.08, 0.14, 0.08)
       : stroke(0, 0.08, 0.1, 0.08);
-  const rim = seg(top[3], top[2]);
-  const sx0 = k.x - 0.02 - HALF;
-  const sx1 = k.x + k.w + 0.12 - HALF;
-  const sy0 = KEY_Y0 + (D - 1 - k.v) - 0.04;
-  const shadow: P2[] = [project([sx0, sy0, PLATE]), project([sx1, sy0, PLATE]), project([sx1, sy0 + 1.1, PLATE]), project([sx0, sy0 + 1.1, PLATE])];
   // 멀리 있는 키캡은 빛이 덜 닿아 살짝 회색으로 가라앉는다.
   const c = mix(BASE[k.tone], "#8d929a", ((depth(k) - NEAR) / (FAR - NEAR)) * 0.18);
-  return { side, top, dish, ink, rim, shadow, fill: mix(c, "#ffffff", 0.12), sideFill: mix(c, "#7d838c", 0.4) };
+  return { side, top, ink, fill: mix(c, "#ffffff", 0.12), sideFill: mix(c, "#7d838c", 0.4) };
 }
 
 const caps = ordered.map(cap);
@@ -369,16 +353,12 @@ export function phoenixTkl(): ReactNode {
       <Ground />
       <RedBase />
       <BlackTop />
-      <path d={caps.map((c) => path(c.shadow)).join("")} fill="#000" opacity={0.45} />
       {caps.map((c, i) => (
         <Fragment key={i}>
           <path d={path(c.side)} fill={c.sideFill} />
           <path d={path(c.top)} fill={c.fill} />
         </Fragment>
       ))}
-      {/* 윗면 오목: 모든 키캡을 한 경로로 묶어 옅게 덮는다 */}
-      <path d={caps.map((c) => path(c.dish)).join("")} fill="#000" opacity={0.08} />
-      <path d={caps.map((c) => c.rim).join("")} stroke="#fff" strokeWidth={2} opacity={0.4} />
       <path d={caps.map((c) => c.ink).join("")} stroke="#26272b" strokeWidth={1.6} opacity={0.6} />
     </g>
   );
