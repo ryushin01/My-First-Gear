@@ -44,3 +44,20 @@ test("본 적 없는 화면을 인터넷 없이 열면 오프라인 안내 화�
   await expect(page.getByRole("heading", { level: 1 }).first()).toBeVisible();
   await expect(page).toHaveURL(/\/$/);
 });
+
+test("한 번 본 피닉스 키보드 상세는 인터넷이 끊겨도 앞면·후면 그림이 뜬다", async ({ page, context }) => {
+  await page.goto("/");
+  await waitForServiceWorker(page);
+  await page.goto("/product/phoenix-keyboard");
+  const group = page.getByRole("group", { name: "그림 구도" });
+  await group.getByRole("button", { name: "피닉스 키보드 후면 보기" }).click();
+  await expect(page.getByRole("img", { name: "피닉스 키보드 후면" })).toHaveJSProperty("complete", true);
+
+  await context.setOffline(true);
+  await page.reload();
+  await expect(group.getByRole("button", { name: "피닉스 키보드 후면 보기" })).toBeVisible();
+  await group.getByRole("button", { name: "피닉스 키보드 후면 보기" }).click();
+  const rear = page.getByRole("img", { name: "피닉스 키보드 후면" });
+  await expect(rear).toHaveAttribute("src", "/art/phoenix-keyboard--rear.svg");
+  await expect.poll(() => rear.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true);
+});
