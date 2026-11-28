@@ -72,22 +72,24 @@ function Threads({
   threadOpacity?: number;
   litEvery?: number;
 }): ReactNode {
-  const lines = range(count).map((i) => {
+  // 올 전체를 경로 하나로 묶는다(상대 좌표, 정수). 밝은 올은 투명도 3단계 경로 세 개로 묶는다.
+  const tiers = [1, 0.6, 0.3];
+  const base_: string[] = [];
+  const lit: string[][] = [[], [], []];
+  range(count).forEach((i) => {
     const u = (i + 0.5) / count;
     const a = at(u, v0);
     const b = at(u, v1);
-    return { i, d: `M${f1(a[0])} ${f1(a[1])} L${f1(b[0])} ${f1(b[1])}`, lit: (i * 3) % litEvery === 0 };
+    const d = `M${Math.round(a[0])} ${Math.round(a[1])}l${Math.round(b[0]) - Math.round(a[0])} ${Math.round(b[1]) - Math.round(a[1])}`;
+    base_.push(d);
+    if ((i * 3) % litEvery === 0) lit[i % 3]?.push(d);
   });
   return (
-    <g fill="none" strokeLinecap="butt">
-      {lines.map(({ i, d }) => (
-        <path key={`b${i}`} d={d} stroke={base} strokeWidth={baseWidth} />
+    <g fill="none">
+      <path d={base_.join("")} stroke={base} strokeWidth={baseWidth} />
+      {lit.map((ds, k) => (
+        <path key={k} d={ds.join("")} stroke={thread} strokeWidth={threadWidth} opacity={+(threadOpacity * (tiers[k] ?? 1)).toFixed(2)} />
       ))}
-      {lines
-        .filter(({ lit }) => lit)
-        .map(({ i, d }) => (
-          <path key={`t${i}`} d={d} stroke={thread} strokeWidth={threadWidth} opacity={threadOpacity * [1, 0.6, 0.3][i % 3]} />
-        ))}
     </g>
   );
 }
