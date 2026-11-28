@@ -216,22 +216,30 @@ test("브라우저에 저장된 값이 깨져 있어도 화면이 열린다", as
   await expect(page.getByText("장바구니가 비어 있습니다.")).toBeVisible();
 });
 
-test("피닉스 키보드 상세에서 앞면과 후면 구도를 바꿔 볼 수 있다", async ({ page }) => {
+test("피닉스 키보드 상세 갤러리에서 썸네일로 앞면과 후면 그림을 바꿔 볼 수 있다", async ({ page }) => {
   await page.goto("/product/phoenix-keyboard");
   const group = page.getByRole("group", { name: "그림 구도" });
   await expect(page.getByRole("img", { name: "피닉스 키보드 앞면" })).toHaveAttribute("src", "/art/phoenix-keyboard.svg");
-  await expect(group.getByRole("button", { name: "앞면" })).toHaveAttribute("aria-pressed", "true");
-  // 키보드로 후면 버튼에 가서 누른다
-  await group.getByRole("button", { name: "앞면" }).focus();
-  await page.keyboard.press("Tab");
+  const front = group.getByRole("button", { name: "피닉스 키보드 앞면 보기" });
+  const rear = group.getByRole("button", { name: "피닉스 키보드 후면 보기" });
+  await expect(front).toHaveAttribute("aria-pressed", "true");
+  // 썸네일은 실제로 그려진다(깨진 이미지가 아님)
+  await expect(rear.locator("img")).toHaveJSProperty("complete", true);
+  // 키보드로: 앞면 썸네일에서 오른쪽 화살표로 후면 썸네일에 가서 Enter
+  await front.focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(rear).toBeFocused();
   await page.keyboard.press("Enter");
-  await expect(group.getByRole("button", { name: "후면" })).toHaveAttribute("aria-pressed", "true");
+  await expect(rear).toHaveAttribute("aria-pressed", "true");
   await expect(page.getByRole("img", { name: "피닉스 키보드 후면" })).toHaveAttribute("src", "/art/phoenix-keyboard--rear.svg");
-  await expect(page.getByText("후면 구도를 보여 줍니다.")).toBeAttached();
+  await expect(page.getByText("후면 그림을 보여 줍니다.")).toBeAttached();
+  // 마우스로 다시 앞면
+  await front.click();
+  await expect(page.getByRole("img", { name: "피닉스 키보드 앞면" })).toBeVisible();
   // 그림 파일이 실제로 SVG로 내려온다
   const res = await page.request.get("/art/phoenix-keyboard--rear.svg");
   expect(res.status()).toBe(200);
-  // 구도가 없는 상품에는 선택 버튼이 없다
+  // 구도가 하나뿐인 상품에는 썸네일 줄이 없다
   await page.goto("/product/samsung-990-pro-2tb");
   await expect(page.getByRole("group", { name: "그림 구도" })).toHaveCount(0);
 });
