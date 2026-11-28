@@ -211,7 +211,7 @@ const HR = 36;
 const arch = (w: number, h: number, up: boolean, dy = 0) => `M${HX - w} ${HY + dy}A${w} ${h} 0 0 ${up ? 1 : 0} ${HX + w} ${HY + dy}`;
 
 /** 별: 가로·세로·반지름·밝기. 블랙홀 가까이에는 두지 않는다. */
-const STARS: [number, number, number, number][] = Array.from({ length: 34 }, (_, i) => [
+const STARS: [number, number, number, number][] = Array.from({ length: 34 }, (_, i): [number, number, number, number] => [
   16 + pick(i, 468, 131),
   152 + pick(i, 130, 47),
   0.45 + pick(i, 6, 5) / 10,
