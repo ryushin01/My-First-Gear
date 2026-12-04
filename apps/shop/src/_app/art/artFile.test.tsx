@@ -46,7 +46,9 @@ describe("상품 그림 파일", () => {
     expect(new Set(files).size).toBe(files.length);
   });
 
-  it("그림 파일은 선 색을 직접 칠한 올바른 SVG 문서다", () => {
+  // 모든 상품 그림(실사풍 포함 수십 KB짜리)을 jsdom으로 파싱한다. 로컬은 0.5초 안팎이지만 커버리지를 켠 CI 러너에서는
+  // 기본 제한 5초를 넘긴 적이 있어(main CI, v1.10.1 병합) 이 테스트만 제한을 넉넉히 준다.
+  it("그림 파일은 선 색을 직접 칠한 올바른 SVG 문서다", { timeout: 30_000 }, () => {
     const parser = new DOMParser();
     for (const product of products) {
       const svg = productArtSvg(product.slug) ?? "";
