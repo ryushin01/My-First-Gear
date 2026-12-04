@@ -2,4 +2,6 @@
 // 브라우저 컴포넌트는 "@mfg/gear-art"의 GearArt로 미리 만든 그림 파일을 받는다.
 export { drawings } from "./drawings";
 export { GearArtSvg } from "./GearArtSvg";
-export { models } from "./models";
+import { models } from "./models";
+export { models };
+export * from "./views";

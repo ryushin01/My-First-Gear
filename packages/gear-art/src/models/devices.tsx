@@ -1,5 +1,10 @@
 import type { ReactNode } from "react";
+import { samsungOdysseyOledG9 } from "./odyssey-g9";
+import { astellKernAk120 } from "./astell-kern-ak120";
 import { Shadow, range } from "./parts";
+import { sonyNwWm1zm2 } from "./sony-nw-wm1zm2";
+import { phoenixTkl } from "./phoenix-tkl";
+import { phoenixTklRear } from "./phoenix-tkl-rear";
 
 /* ───────────── 키보드: 텐키리스, 비스듬히 위에서 ───────────── */
 
@@ -496,12 +501,14 @@ export function monitor({
 }
 
 export const deviceModels: Record<string, () => ReactNode> = {
-  "phoenix-keyboard": tklKeyboard,
+  "phoenix-keyboard": phoenixTkl,
+  "phoenix-keyboard--rear": phoenixTklRear,
   "macbook-air-13-m4": () => laptop({ body: "#a9c4d8", deck: "#bcd3e3", screenTone: ["#1c2c4c", "#5f8fd6"], notch: true }),
   "lg-gram-16": () => laptop({ body: "#d4d6da", deck: "#e1e3e6", screenTone: ["#14243a", "#c94d6a"], wide: true }),
+  "astell-kern-ak120": astellKernAk120,
   "astell-kern-sp3000": () => astell({ body: "#c3c6cc", edge: "#9da1a8", screen: ["#111318", "#c78f3a"] }),
   "astell-kern-a-norma-sr35": () => astell({ body: "#3b3e45", edge: "#5b5f68", screen: ["#111318", "#3d78c9"] }),
-  "sony-nw-wm1zm2": () => walkman({ body: "#c59a52", bodyLight: "#e8c98c", screen: ["#101216", "#7a5a2e"], flagship: true }),
+  "sony-nw-wm1zm2": sonyNwWm1zm2,
   "sony-nw-a306": () => walkman({ body: "#2f5d8c", bodyLight: "#5d8fc4", screen: ["#101216", "#2d6fb3"] }),
   "sony-wf-1000xm5": wf1000xm5,
   "moondrop-blessing-3": blessing3,
@@ -510,8 +517,7 @@ export const deviceModels: Record<string, () => ReactNode> = {
   "sony-wh-1000xm6": wh1000xm6,
   "nintendo-switch-2": switch2,
   "playstation-5-pro": ps5Pro,
-  "samsung-odyssey-oled-g9": () =>
-    monitor({ w: 196, h: 56, curve: 9, bezel: "#d9dbdf", stand: "#c3c6cc", screen: ["#0b1020", "#7b3fe4", "#ff9f1c"], base: "v", y: 58 }),
+  "samsung-odyssey-oled-g9": samsungOdysseyOledG9,
   "lg-ultragear-oled-32gs95ue": () =>
     monitor({ w: 156, h: 90, curve: 0, bezel: "#141416", stand: "#2a2b30", screen: ["#08121c", "#d6283c", "#ffe66d"], base: "plate" }),
   "asus-rog-swift-oled-pg27ucdm": () =>

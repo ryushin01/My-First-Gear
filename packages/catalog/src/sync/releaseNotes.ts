@@ -3,6 +3,12 @@ import type { ReleaseNote } from "./rss";
 
 export const releaseNotes: ReleaseNote[] = [
   {
+    version: "1.10.0",
+    date: "2026-11-28",
+    summary:
+      "상품 그림 5종을 실제 제품 사진을 보고 실사에 가깝게 새로 그리고, 상품 그림을 여러 구도로 볼 수 있는 기능을 더했습니다(첫 적용: 피닉스 키보드 후면). 다른 상품의 그림은 그대로입니다(모델 키 137개의 렌더 SVG 해시를 이전 main과 비교해 확인). 추가: 그림 5종을 새로 그림 — 삼성 오디세이 OLED G9(19 KB), 허먼밀러 뉴 에어론(31 KB), 소니 NW-WM1ZM2(19 KB), Astell&Kern AK120(22 KB), 피닉스 키보드 텐키리스(앞면 17.5 KB…",
+  },
+  {
     version: "1.9.2",
     date: "2026-11-27",
     summary:
@@ -55,11 +61,5 @@ export const releaseNotes: ReleaseNote[] = [
     date: "2026-11-22",
     summary:
       "쿠거 CONQUER(2017년 첫 모델) 케이스를 쇼핑몰이 직접 올린 상품으로 더함(p-case-005, cougar-conquer, 38만 9천 원). 리뷰에 실린 공식 사양(255 × 580 × 685mm, ATX·M-ATX·ITX, 그래픽카드 350mm, 쿨러 190mm, 파워 220mm, 위 360mm·앞 240mm 라디에이터, 확장 슬롯 7개, 양쪽 5mm 강화유리)과 PC 견적 호환성 값, 영어 이름 COUGAR CONQUER를 넣음 상품 그림: 안텍 토크처럼 왼쪽 강화유리 쪽 옆모습…",
-  },
-  {
-    version: "1.6.0",
-    date: "2026-11-21",
-    summary:
-      ".env와 인터넷 없이 내려받은 그대로 쇼핑몰과 어드민을 띄울 수 있게 했습니다. 루트 pnpm dev·pnpm start: DB 연결 문자열이 없으면 로컬 Postgres(PGlite) 하나를 띄워 시드 상품·데모 회원으로 쇼핑몰(3000)과 어드민(3001)을 함께 띄움(packages/db/scripts/local-stack.mjs). 두 앱이 같은 DB와 캐시 갱신 값을 써서 어드민에서 바꾼 가격·노출이 쇼핑몰에 바로 보임. 연결 문자열이 있으면 그 DB를 씀. 예전 turbo run d…",
   },
 ];
