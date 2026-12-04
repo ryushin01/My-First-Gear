@@ -3,6 +3,12 @@ import type { ReleaseNote } from "./rss";
 
 export const releaseNotes: ReleaseNote[] = [
   {
+    version: "1.10.1",
+    date: "2026-12-04",
+    summary:
+      "쓰이지 않는 코드를 지웠습니다. 화면과 기능은 그대로입니다(렌더 결과 변화 없음). 제거: packages/gear-art/src/models/devices.tsx의 tklKeyboard 함수(72줄). 피닉스 키보드가 phoenix-tkl 모델로 교체된 뒤 어디서도 부르지 않았습니다",
+  },
+  {
     version: "1.10.0",
     date: "2026-11-28",
     summary:
@@ -55,11 +61,5 @@ export const releaseNotes: ReleaseNote[] = [
     date: "2026-11-22",
     summary:
       "쿠거 CONQUER 상품 그림을 제품 사진의 좌표 그대로 다시 그림(사진과 같은 500×500 좌표계). 왼쪽 끝이 하늘로 솟은 검은 알루미늄 날개(회색 윗면, 가운데 삼각 구멍 두 개, 날개 아래 틈으로 보이는 위 팬의 빨간 빛), 왼쪽 끝이 뾰족하고 왼쪽·아래쪽이 뿌연 투명 강화유리와 귀퉁이 나사, 유리 안 검은 메인보드 트레이(비스듬한 큰 CPU 구멍·삼각 구멍·대각선 긴 구멍·물결 받침의 확장 슬롯), 왼쪽 아래가 계단처럼 잘린 큰 주황 판과 각진 구멍 세 개, 은색 모서리와 삼각 격자가…",
-  },
-  {
-    version: "1.6.1",
-    date: "2026-11-22",
-    summary:
-      "쿠거 CONQUER(2017년 첫 모델) 케이스를 쇼핑몰이 직접 올린 상품으로 더함(p-case-005, cougar-conquer, 38만 9천 원). 리뷰에 실린 공식 사양(255 × 580 × 685mm, ATX·M-ATX·ITX, 그래픽카드 350mm, 쿨러 190mm, 파워 220mm, 위 360mm·앞 240mm 라디에이터, 확장 슬롯 7개, 양쪽 5mm 강화유리)과 PC 견적 호환성 값, 영어 이름 COUGAR CONQUER를 넣음 상품 그림: 안텍 토크처럼 왼쪽 강화유리 쪽 옆모습…",
   },
 ];
