@@ -1,5 +1,11 @@
 # 버전 기록
 
+## 1.10.2 - 2026-12-05
+
+개발·빌드 도구가 끌어오던 하위 의존성의 보안 취약점을 고쳤습니다. 화면과 기능은 그대로입니다.
+
+- 수정: `pnpm-workspace.yaml`에 `overrides`를 더해 하위 의존성을 고쳐진 버전으로 올렸습니다 — cross-spawn 7.0.6 → 7.1.2(GHSA-ghv9-86vm-4v8m·GHSA-m6qr-m48x-3xhh), minimatch 10.2.6 → 11.0.8(GHSA-g3hv-75wg-m249·GHSA-c859-jr93-m5j4), glob 14.0.4 → 14.0.7(GHSA-qxr8-q827-836c), basic-ftp 5.3.1 → 6.2.6(GHSA-5pm8-86m8-9m6r·GHSA-c475-qrg2-pj4r·GHSA-r4jh-29pc-gfqr), esbuild 0.18.20 → 0.25.12(GHSA-67mh-4wv8-2f99), ws 8.22.2 → 8.23.1(GHSA-37g9-w4hg-h9qr). `pnpm audit` 결과 알려진 취약점 0건입니다
+
 ## 1.10.1 - 2026-12-04
 
 쓰이지 않는 코드를 지웠습니다. 화면과 기능은 그대로입니다(렌더 결과 변화 없음).
