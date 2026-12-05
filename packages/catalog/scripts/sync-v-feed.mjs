@@ -9,7 +9,7 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 
-const FEED_URL = process.env.V_FEED_URL ?? "https://v-setup-planner-ryushin01.vercel.app/feed/gear.json";
+const FEED_URL = process.env.V_FEED_URL ?? "https://v-ryushin01.pages.dev/feed/gear.json";
 const OUT = fileURLToPath(new URL("../src/sync/vFeed.ts", import.meta.url));
 
 const ID = /^[a-z0-9][a-z0-9-]{0,99}$/;

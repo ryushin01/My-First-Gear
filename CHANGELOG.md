@@ -1,5 +1,11 @@
 # 버전 기록
 
+## 1.11.1 - 2026-12-06
+
+V 배치도가 Cloudflare Pages로 옮겨 가 주소가 바뀌었습니다.
+
+- 수정: 매일 동기화(`gear-sync.yml` → `packages/catalog/scripts/sync-v-feed.mjs`)가 받는 V 제품 피드와 상품 화면의 "V에서 배치해 보기" 링크(`V_PLANNER_URL`)를 새 주소 `https://v-ryushin01.pages.dev`로 바꿈(옛 `v-setup-planner-ryushin01.vercel.app`은 402). 문서(INTEGRATION·deploy)도 맞춤
+
 ## 1.11.0 - 2026-12-06
 
 공개 데모를 Vercel에서 Cloudflare Workers(정적 자산)의 **브라우저 데모**로 옮깁니다. 2026-12-06 Vercel 팀(Hobby)이 무료 사용량(Fluid Active CPU) 초과로 2027-01-05까지 일시 중지되어 모든 주소가 402를 내기 때문입니다. Cloudflare Workers 무료 요금제(요청당 CPU 10ms, 비밀값 없이)로는 서버 DB를 쓸 수 없어(서버 안 데모 DB PGlite는 시작과 질의 한 번에 CPU 약 2.6초, Neon은 비밀값 필요), 서버 없이 브라우저 안의 DB로 모든 화면이 도는 정적 데모로 다시 짰습니다. Cloudflare Pages는 계정의 프로젝트 수 한도(20개)에 닿아, 정적 자산만 둔 Worker(`apps/*/wrangler.jsonc`, Worker 코드 없음)로 올립니다. 서버 배포(Next 서버 + Postgres)의 코드와 동작은 그대로 남겼습니다.
