@@ -3,6 +3,12 @@ import type { ReleaseNote } from "./rss";
 
 export const releaseNotes: ReleaseNote[] = [
   {
+    version: "1.11.1",
+    date: "2026-12-06",
+    summary:
+      'V 배치도가 Cloudflare Pages로 옮겨 가 주소가 바뀌었습니다. 수정: 매일 동기화(gear-sync.yml → packages/catalog/scripts/sync-v-feed.mjs)가 받는 V 제품 피드와 상품 화면의 "V에서 배치해 보기" 링크(V_PLANNER_URL)를 새 주소 https://v-ryushin01.pages.dev로 바꿈(옛 v-setup-planner-ryushin01.vercel.app은 402). 문서(INTEGRATION·deploy)도 맞춤',
+  },
+  {
     version: "1.11.0",
     date: "2026-12-06",
     summary:
@@ -55,11 +61,5 @@ export const releaseNotes: ReleaseNote[] = [
     date: "2026-11-27",
     summary:
       "포트폴리오가 API·DB·외부 서비스 없이도, .env 없이도, 인터넷이 끊겨도 비거나 깨지지 않게 했습니다. 수정: 쇼핑몰·어드민 빌드가 Google Fonts(next/font/google)에서 글꼴을 받아 인터넷이 없으면 실패하던 문제. 같은 글꼴 파일을 Fontsource 패키지(@fontsource/ 5.3)로 설치해 라틴 글꼴은 next/font/local, 한글 글꼴은 글자 묶음 조각 CSS로 넣고 대체 글꼴 지표는 이전 값 그대로 둡니다. 글꼴과 굵기, 화면 모양은 같습니다 수정:…",
-  },
-  {
-    version: "1.9.0",
-    date: "2026-11-27",
-    summary:
-      "쇼핑몰 회원 로그인을 직접 만든 세션에서 Auth.js v5(next-auth 5.0.0-beta.32)의 Credentials 공급자와 Drizzle 어댑터(@auth/drizzle-adapter 1.11.3)로 옮겼습니다. 기존 회원은 다시 가입하지 않고 같은 비밀번호로 로그인합니다. 변경: 로그인·가입·로그아웃이 Auth.js signIn·signOut(서버 액션)을 거칩니다. 비밀번호(scrypt 해시) 확인과 로그인 시도 제한(같은 이메일+IP 10분 5번, 한 IP 10분 30번)은 …",
   },
 ];

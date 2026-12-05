@@ -4,7 +4,7 @@
  * 모양을 바꾸면 version을 올리고 V 쪽(src/entities/plan/model/sync)도 함께 바꾼다.
  */
 
-export const V_PLANNER_URL = "https://v-setup-planner-ryushin01.vercel.app";
+export const V_PLANNER_URL = "https://v-ryushin01.pages.dev";
 
 /** V가 내보내는 실제 모델 한 개. 크기는 cm, 전력은 W. */
 export type PlannerFeedItem = {
