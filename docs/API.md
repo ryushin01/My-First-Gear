@@ -17,6 +17,8 @@ Next.js Route Handler와 서버 액션입니다. REST API를 따로 두지 않�
 
 어드민은 `/api/demo-status`만 갖습니다.
 
+정적 데모 빌드(Cloudflare Workers(정적 자산))에는 요청이 필요한 라우트(`route.dynamic.ts`: `/api/revalidate`, `/api/cron/reset-demo`, `/api/demo-status`, `/api/og/*`, `/share/*`)가 없습니다. `/share/*`는 `_redirects`로 견적·셋업 화면에 보내고, 서버 액션은 같은 함수가 브라우저에서 브라우저 DB로 돕니다([배포](deploy.md#정적-데모-cloudflare-workers-정적-자산)).
+
 ## 서버 액션
 
 모든 입력은 서버에서 zod로 다시 검사합니다. 직접 부르는 액션은 `callAction`(`@mfg/hooks`)으로 감싸 `{ ok, message }`로 받고, 폼 액션은 `guardAction`으로 예상 밖 DB 오류를 안내로 바꿉니다.

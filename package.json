@@ -1,11 +1,13 @@
 {
   "name": "my-first-gear",
-  "version": "1.10.5",
+  "version": "1.11.0",
   "private": true,
   "scripts": {
     "dev": "node packages/db/scripts/local-stack.mjs dev",
     "dev:turbo": "turbo run dev",
     "build": "turbo run build",
+    "build:demo": "node scripts/static-demo/build.mjs shop && node scripts/static-demo/build.mjs admin",
+    "deploy:demo": "pnpm --filter shop exec npx --yes wrangler@4.161.0 deploy && pnpm --filter admin exec npx --yes wrangler@4.161.0 deploy",
     "start": "node packages/db/scripts/local-stack.mjs start",
     "lint": "turbo run lint && steiger apps/shop/src && steiger apps/admin/src",
     "lint:css": "stylelint \"apps/*/src/**/*.css\"",
@@ -28,7 +30,8 @@
     "steiger": "0.10.0",
     "stylelint": "^18.2.0",
     "stylelint-config-standard": "^41.1.0",
-    "turbo": "2.11.11"
+    "turbo": "2.11.11",
+    "@noble/hashes": "1.8.0"
   },
   "packageManager": "pnpm@12.16.1",
   "engines": {

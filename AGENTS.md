@@ -6,7 +6,7 @@
 
 - 컴퓨터 부품·데스크 셋업부터 오디오·악기·자전거·캠핑까지 첫 장비를 고르는 기어 숍 포트폴리오입니다. PC 견적과 호환성 검사, 모의 결제를 하고, [V](https://github.com/ryushin01/V)와 제품 목록을 매일 주고받습니다. 가격·재고·주문은 모두 가상 데이터입니다.
 - 화면 축: 쇼핑몰(`apps/shop`) · 어드민(`apps/admin`).
-- 쇼핑몰: https://my-first-gear-ryushin01.vercel.app/ · 어드민: https://my-first-gear-admin-ryushin01.vercel.app/ (데모 비밀번호·회원은 README 참고)
+- 쇼핑몰: https://my-first-gear-ryushin01.ryushin01.workers.dev/ · 어드민: https://my-first-gear-admin-ryushin01.ryushin01.workers.dev/ (Cloudflare Workers(정적 자산) 정적 데모, 브라우저 DB. 데모 비밀번호·회원은 README 참고)
 
 ## 2. 기술 스택과 구조
 
@@ -43,16 +43,17 @@ pnpm --filter admin dev:db    # 같은 DB 폴더로 어드민만
 
 ## 4. 검사·테스트 명령
 
-`pnpm check`(`scripts/check.mjs`) 하나가 CI와 같은 검사를 돌립니다. CI(`.github/workflows/ci.yml`)도 단계별로 같은 명령을 부릅니다. PR 전에 로컬에서 돌립니다.
+`pnpm check`(`scripts/check.mjs`) 하나가 CI와 같은 검사를 돌립니다(아래 다섯 단계). CI(`.github/workflows/ci.yml`)도 단계별로 같은 명령을 부릅니다. PR 전에 로컬에서 돌립니다.
 
 ```bash
 pnpm install --frozen-lockfile
 pnpm --filter shop exec playwright install --with-deps chromium   # 처음 한 번
-pnpm check                # 아래 네 단계를 차례로
+pnpm check                # 아래 다섯 단계를 차례로
 pnpm check static         # 형식, ESLint(turbo)+Steiger, Stylelint(lint:css), 타입, 단위 테스트(Vitest 커버리지 기준 포함)
 pnpm check build          # 두 앱 프로덕션 빌드
 pnpm check e2e [shop|admin] [--shard=1/2]   # 쇼핑몰·어드민 E2E(외부 요청 차단·.env 없음·재방문 오프라인·시각 회귀 포함)
 pnpm check budget         # 번들 크기(두 앱 .size-limit.json), Lighthouse CI(빈 포트, 결과는 .lighthouseci/ 파일)
+pnpm check demo           # 정적 데모 빌드(pnpm build:demo)와 데모 E2E(apps/*/e2e-demo, 로컬 정적 서버)
 ```
 
 - 커밋 전: husky가 `lint-staged`(`lint-staged.config.mjs`)로 바뀐 파일에 ESLint(앱별)·Stylelint·Prettier를 돌립니다(`prepare`가 설치, `--no-verify` 금지).
@@ -94,10 +95,10 @@ pnpm check budget         # 번들 크기(두 앱 .size-limit.json), Lighthouse 
 
 ## 7. 배포·릴리스
 
-- Vercel 프로젝트 두 개(쇼핑몰 `apps/shop`, 어드민 `apps/admin`, 함수 지역 `sin1`)와 Neon DB 하나. 각 `vercel.json`의 `git.deploymentEnabled`로 `main`만 배포하고 PR 미리보기는 끕니다.
-- 쇼핑몰 빌드는 `pnpm --filter @mfg/db db:migrate`로 운영 DB에 마이그레이션을 적용한 뒤 빌드합니다. 문서만 바뀐 커밋도 두 프로젝트가 배포되므로, 사용자가 일괄 배포일을 정하면 그때까지 병합하지 않고 PR만 올려 둡니다(Vercel Hobby 하루 100회는 계정 전체 한도).
-- 데모: Vercel Cron이 매일 04:00(KST)에 `/api/cron/reset-demo`로 데모 데이터를 처음 상태로 되돌립니다(`MFG_DEMO_RESET=off`면 끔). 어드민은 `MFG_ADMIN_PASSWORD`가 없으면 공개 데모 비밀번호를 씁니다.
-- 운영 배포가 끝나면 `smoke.yml`이 읽기 전용 스모크 테스트를 돌립니다. 배포 뒤 두 주소가 200인지도 확인합니다.
+- 1.11.0부터 운영은 **Cloudflare Workers(정적 자산) 정적 데모** 두 프로젝트(`my-first-gear-ryushin01`, `my-first-gear-admin-ryushin01`)입니다(Vercel 팀 일시 중지). `MFG_STATIC_DEMO=1` 빌드(`pnpm build:demo`, `scripts/static-demo/`)가 서버 코드를 지우지 않고 브라우저용으로 바꿔 끼웁니다: 라우트 `*.dynamic.ts(x)`는 서버 빌드에만, 소스 옆 `*.demo.ts(x)`는 데모 빌드에서 원래 파일 대신(FSD 공개 API 뒤에서 갈라짐), DB는 브라우저 PGlite. 자세한 것과 되돌리는 방법은 [배포](docs/deploy.md).
+- 배포는 이 컴퓨터에서 `pnpm build:demo && pnpm deploy:demo`(wrangler OAuth). 저장소에 Cloudflare 시크릿이 없어 자동 배포 워크플로는 없습니다. V 피드 `/feed/gear.json`은 정적 파일로 같은 경로에 나옵니다.
+- 서버 배포(Vercel 두 프로젝트, 지역 `sin1`, Neon, 매일 04:00 데모 초기화 크론)는 마지막 Vercel 판 `v1.10.5`의 `vercel.json`을 되살려 다시 씁니다. 어드민은 `MFG_ADMIN_PASSWORD`가 없으면 공개 데모 비밀번호를 씁니다.
+- 배포 뒤 두 주소가 200이고 보안 헤더(`_headers`)가 붙는지 확인하고, `smoke.yml`(Actions에서 직접 실행, 기본 대상은 Workers 주소)로 읽기 전용 스모크 테스트를 돌립니다.
 - 릴리스: 병합 뒤 `vX.Y.Z` 태그와 같은 이름의 GitHub 릴리스(대상은 병합 커밋 전체 SHA, 본문은 `CHANGELOG.md`의 해당 절)를 만듭니다.
 - 릴리스 뒤 `bash ~/Documents/Archive/Backup/backup.sh`를 돌려 DONE을 확인합니다.
 - 보관함 계획 문서 `~/Documents/Obsidian Vault/My-First-Gear v1.0.0 고도화 계획.md`에 날짜와 진행 기록을 남깁니다.
@@ -105,13 +106,13 @@ pnpm check budget         # 번들 크기(두 앱 .size-limit.json), Lighthouse 
 
 ## 8. 보안·주의사항
 
-- **상태는 명령 결과로만 말합니다.** CI·배포·릴리스가 "통과했다", "끝났다"는 실제 명령 결과(`gh pr checks`, Vercel 배포 상태, 주소 응답 코드)로 확인한 뒤에 말합니다.
-- **먼저 묻기:** 새 런타임 의존성 추가, 빌드 설정(`next.config.ts`, `vercel.json`, `turbo.json`) 변경, 운영 DB에 닿는 마이그레이션.
+- **상태는 명령 결과로만 말합니다.** CI·배포·릴리스가 "통과했다", "끝났다"는 실제 명령 결과(`gh pr checks`, `wrangler deployments list`, 주소 응답 코드)로 확인한 뒤에 말합니다.
+- **먼저 묻기:** 새 런타임 의존성 추가, 빌드 설정(`next.config.ts`, `scripts/static-demo/`, `turbo.json`) 변경, 운영 DB에 닿는 마이그레이션.
 - **절대 금지:** 비밀값을 `NEXT_PUBLIC_*`에 넣기, `.env*` 커밋, `eslint-disable`·`--no-verify`로 검사 우회, `main`에 직접 푸시(동기화 워크플로 예외).
-- 비밀값과 `.env.local`, `.local-db`를 커밋하지 않습니다. 비밀은 Vercel에 Sensitive로 넣습니다. `MFG_REVALIDATE_SECRET`은 두 앱이 같아야 합니다.
+- 비밀값과 `.env.local`, `.local-db`를 커밋하지 않습니다. 정적 데모에는 비밀값이 없고, 서버 배포의 비밀은 Vercel에 Sensitive로 넣습니다. `MFG_REVALIDATE_SECRET`은 두 앱이 같아야 합니다.
 - **마이그레이션 규칙**: 이미 적용된 마이그레이션은 고치거나 지우지 않고 새 파일로 더합니다. 운영 DB에 `drizzle-kit push`를 쓰지 않습니다.
 - DB 연결은 운영 환경에만 있습니다. 미리보기에서 DB가 필요하면 Neon 프리뷰 브랜치와 `MFG_MIGRATE_ON_PREVIEW=1`을 씁니다.
-- 보안 헤더(CSP `frame-ancestors` 등, `X-Frame-Options`, `nosniff`, `Referrer-Policy`, `Permissions-Policy`)는 두 앱의 `next.config.ts`에서 유지합니다. 어드민은 `noindex`입니다.
+- 보안 헤더(CSP `frame-ancestors` 등, `X-Frame-Options`, `nosniff`, `Referrer-Policy`, `Permissions-Policy`)는 두 앱의 `next.config.ts`에서 유지합니다(정적 데모 빌드가 같은 값을 `_headers`로 옮김). 어드민은 `noindex`입니다.
 - Sentry에는 사용자 정보·쿠키·헤더·쿼리 문자열을 보내지 않습니다. 문자·메일 발송처럼 비용이 드는 기능은 넣지 않습니다.
 - 상품 그림은 실제 제품을 보고 직접 그린 SVG이며 로고·상표 문양을 넣지 않습니다. 참고 사이트의 자료는 가져오지 않습니다.
 - V 피드(`packages/catalog/src/sync/vFeed.ts`)는 매일 동기화 워크플로가 고쳐 `main`에 올리는 파일입니다(Prettier에서도 뺌). 같은 파일을 고치는 PR은 동기화 커밋과 겹칠 수 있습니다.
