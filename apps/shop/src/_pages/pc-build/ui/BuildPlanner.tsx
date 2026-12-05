@@ -21,6 +21,7 @@ import {
   usePreviousBuild,
 } from "@/entities/build";
 import { useMemberName } from "@/entities/member";
+import { STATIC_DEMO } from "@/shared/config";
 import { callAction, copyLink, useSubmitLock } from "@/shared/lib";
 import { PlannerSlot, SharedNotice } from "@/widgets/gear-planner";
 import { saveBuildAction } from "../api/actions";
@@ -63,7 +64,7 @@ export function BuildPlanner() {
 
   async function share() {
     // 공유 주소는 메신저 미리보기에 이 견적의 그림을 보여 주고 열면 견적 화면으로 넘어간다(/share/build).
-    setNotice(await copyLink(`${window.location.origin}/share/build?b=${encodeURIComponent(encodeBuild(state))}`, "견적"));
+    setNotice(await copyLink(`${window.location.origin}${STATIC_DEMO ? "" : "/share"}/build?b=${encodeURIComponent(encodeBuild(state))}`, "견적"));
   }
 
   async function save(name: string) {
@@ -230,7 +231,7 @@ export function BuildPlanner() {
               처음부터
             </button>
           </div>
-          {filled > 0 && (
+          {filled > 0 && !STATIC_DEMO && (
             <a
               href={`/api/og/build?b=${encodeURIComponent(encodeBuild(state))}`}
               target="_blank"

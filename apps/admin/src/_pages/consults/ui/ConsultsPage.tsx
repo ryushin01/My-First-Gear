@@ -1,12 +1,9 @@
 import { connection } from "next/server";
-import type { Metadata } from "next";
 import { getProductBySlug } from "@mfg/catalog";
 import { getDb, listConsults } from "@mfg/db";
 import { ConsultStatusForm } from "./ConsultStatusForm";
 import { formatDateTime } from "@/shared/lib";
 import { AdminShell } from "@/widgets/admin-shell";
-
-export const consultsMetadata: Metadata = { title: "구매 상담" };
 
 export async function ConsultsPage() {
   await connection(); // 요청마다 DB를 읽는다

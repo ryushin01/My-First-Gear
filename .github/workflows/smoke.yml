@@ -1,7 +1,7 @@
 name: Production smoke
 
-# Vercel이 배포를 마치면 저장소로 repository_dispatch(vercel.deployment.success)를 보낸다.
-# 운영 배포일 때 실제 주소를 읽기 전용으로 검사한다.
+# 운영 주소를 읽기 전용으로 검사한다. 지금 운영(Cloudflare Workers(정적 자산) 정적 데모)은 배포 뒤 Actions에서 직접 실행한다.
+# 서버 배포(Vercel)로 되돌리면 Vercel이 배포를 마치고 보내는 repository_dispatch(vercel.deployment.success)로도 돈다.
 on:
   repository_dispatch:
     types: [vercel.deployment.success]

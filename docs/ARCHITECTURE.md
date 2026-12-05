@@ -6,7 +6,7 @@
 
 | 위치                | 역할                                                                                  |
 | ------------------- | ------------------------------------------------------------------------------------- |
-| `apps/shop`         | 쇼핑몰(Next.js 16 Cache Components, UnoCSS `presetWind4`). Vercel, 지역 `sin1`         |
+| `apps/shop`         | 쇼핑몰(Next.js 16 Cache Components, UnoCSS `presetWind4`). 운영은 Cloudflare Workers(정적 자산) 정적 데모 |
 | `apps/admin`        | 어드민(Next.js 16, Bulma 1 + 자체 테마 `admin.css`), 요청마다 DB를 읽는 동적 화면      |
 | `packages/catalog`  | 상품·카테고리 콘텐츠, 정렬·필터 쿼리, PC 호환성 검사, 조립 서비스 요금, V 피드·RSS     |
 | `packages/db`       | Drizzle 스키마·마이그레이션·쿼리, 로컬 DB(PGlite) 실행 스크립트, 데모 DB               |
@@ -32,9 +32,12 @@
 
 ## 운영 구성
 
-- Vercel 프로젝트 둘(쇼핑몰·어드민), Neon DB 하나, `main`만 배포(`vercel.json`의 `git.deploymentEnabled`)
-- Vercel Cron이 매일 04:00(KST) `/api/cron/reset-demo`로 만료 기록 정리와 데모 초기화
-- GitHub Actions: `ci.yml`(검사), `gear-sync.yml`(매일 V 카탈로그 동기화), `smoke.yml`(운영 배포 뒤 읽기 전용 스모크)
+- 1.11.0부터 운영은 Cloudflare Workers(정적 자산) 정적 데모 두 프로젝트입니다. `MFG_STATIC_DEMO=1` 빌드(`scripts/static-demo/`)가 `output: "export"`로 정적 파일을 만들고, 서버 액션·서버 컴포넌트 본문을 브라우저에서 돌립니다(DB는 브라우저 PGlite). 서버 코드는 그대로이고 `*.demo.ts(x)`가 FSD 공개 API 뒤에서 바꿔 끼워집니다
+  ```
+  브라우저 ──▶ Workers 정적 자산(HTML·JS, _headers) ──▶ 같은 서버 액션·질의 함수(브라우저에서) ──▶ 브라우저 PGlite(IndexedDB, 앱마다 따로)
+  ```
+- 서버 배포(되돌릴 때): Vercel 프로젝트 둘(쇼핑몰·어드민), Neon DB 하나, `main`만 배포(`v1.10.5`의 `vercel.json`), Vercel Cron이 매일 04:00(KST) `/api/cron/reset-demo`로 만료 기록 정리와 데모 초기화
+- GitHub Actions: `ci.yml`(검사, 정적 데모 빌드·E2E 포함), `gear-sync.yml`(매일 V 카탈로그 동기화), `smoke.yml`(운영 읽기 전용 스모크, 직접 실행)
 
 ## 외부 연동
 

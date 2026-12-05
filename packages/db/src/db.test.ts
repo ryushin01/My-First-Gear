@@ -3,15 +3,16 @@ import { startLocalDb } from "../scripts/local-db.mjs";
 import { inArray, sql } from "drizzle-orm";
 import { getProductById, products } from "@mfg/catalog";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
-import { createDb, type Db } from "./client";
+import { createDb } from "./client";
 import { productMerch } from "./schema";
 import { applyMerch, listMerch, updateMerch } from "./merch";
 import { dashboardStats, findOrderForBuyer, listOrders, OrderError, placeOrder, updateOrderStatus } from "./orders";
 import { createConsult, listConsults } from "./consults";
 import { resetDemoData } from "./reset";
+import { seedDemoOrders } from "./demoOrders";
 
 let server: { url: string; stop: () => Promise<void> };
-let db: Db;
+let db: ReturnType<typeof createDb>["db"];
 let close: () => Promise<void>;
 
 beforeAll(async () => {
@@ -382,5 +383,15 @@ describe("기록 정리", () => {
     // 지운 것은 이틀 전 기록이고, 방금 남긴 기록은 남는다
     const left = await db.execute(sql`select created_at > now() - interval '1 hour' as recent from login_attempts where key = ${key}`);
     expect(left.rows).toEqual([{ recent: true }]);
+  });
+});
+
+describe("브라우저 데모 시작 데이터", () => {
+  it("어드민에서 처리해 볼 주문 세 건(상태 여러 가지)과 상담 한 건을 넣는다", async () => {
+    await seedDemoOrders(db);
+    const all = await listOrders(db, {});
+    expect(all.map((order) => order.status).sort()).toEqual(["paid", "preparing", "shipped"]);
+    expect(all.filter((order) => order.userId === DEMO_MEMBER.id)).toHaveLength(2);
+    expect(await listConsults(db)).toHaveLength(1);
   });
 });

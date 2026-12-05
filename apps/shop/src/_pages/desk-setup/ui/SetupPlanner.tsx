@@ -6,6 +6,7 @@ import { useEffect, useId, useState } from "react";
 import { checkSetup, decodeSetup, encodeSetup, formatPrice, setupSlots, setupTotal, toSetup, type SetupSlotId } from "@mfg/catalog";
 import { addToCart } from "@/entities/cart";
 import { useCatalog } from "@/entities/product";
+import { STATIC_DEMO } from "@/shared/config";
 import { copyLink } from "@/shared/lib";
 import { PlannerSlot, SharedNotice } from "@/widgets/gear-planner";
 import {
@@ -51,7 +52,7 @@ export function SetupPlanner() {
 
   async function share() {
     // 공유 주소는 메신저 미리보기에 이 셋업의 그림을 보여 주고 열면 셋업 화면으로 넘어간다(/share/setup).
-    setNotice(await copyLink(`${window.location.origin}/share/setup?s=${encodeURIComponent(encodeSetup(state))}`, "셋업"));
+    setNotice(await copyLink(`${window.location.origin}${STATIC_DEMO ? "" : "/share"}/setup?s=${encodeURIComponent(encodeSetup(state))}`, "셋업"));
   }
 
   function addAllToCart() {

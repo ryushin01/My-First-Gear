@@ -1,12 +1,14 @@
 # My First Gear
 
 [![CI](https://github.com/ryushin01/My-First-Gear/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ryushin01/My-First-Gear/actions/workflows/ci.yml)
-![version](https://img.shields.io/badge/version-1.10.5-ff3131)
+![version](https://img.shields.io/badge/version-1.11.0-ff3131)
 ![coverage](https://img.shields.io/badge/%EB%A1%9C%EC%A7%81%20%EC%BB%A4%EB%B2%84%EB%A6%AC%EC%A7%80-80%25%2B-2e7d32)
 
 컴퓨터 부품과 데스크 셋업(의자·책상·모니터암·조명)부터 오디오, 악기, 전자제품, 게임기, 자전거, 자동차, 시계, 캠핑까지 **첫 장비를 고르는 기어 숍**입니다. 부품을 골라 PC 견적을 내면 호환성을 바로 확인하고, 조립까지 맡길 수 있습니다. 데스크·게이밍 셋업 배치도 [V](https://github.com/ryushin01/V)와 제품 목록을 매일 주고받아, 서로에게 없는 제품을 자동으로 채웁니다.
 
-**[쇼핑몰 바로 보기](https://my-first-gear-ryushin01.vercel.app/)** · **[어드민](https://my-first-gear-admin-ryushin01.vercel.app/)** (비밀번호 `demo-admin`) · 데모 회원 `demo@myfirstgear.dev` / `demo1234`(로그인 화면의 "데모 회원으로 둘러보기" 버튼으로도 들어감)
+**[쇼핑몰 바로 보기](https://my-first-gear-ryushin01.ryushin01.workers.dev/)** · **[어드민](https://my-first-gear-admin-ryushin01.ryushin01.workers.dev/)** (비밀번호 `demo-admin`, "데모로 둘러보기" 버튼으로도 들어감) · 데모 회원 `demo@myfirstgear.dev` / `demo1234`(로그인 화면의 "데모 회원으로 둘러보기" 버튼으로도 들어감)
+
+> **공개 데모는 브라우저 데모입니다(1.11.0부터).** Cloudflare Workers(정적 자산)에 정적 파일로 올라가 서버 없이, 방문한 브라우저 안의 데모 DB(PGlite, IndexedDB)에서 회원 가입·로그인, 주문·조회·취소, 후기·질문, 찜, 어드민 주문 처리·판매 정보 변경이 모두 동작합니다. 바꾼 내용은 그 브라우저에만 남고, 화면 위 **데모 데이터 처음 상태로** 버튼으로 되돌립니다. 쇼핑몰과 어드민은 데이터를 나누지 않으며(어드민에는 처리해 볼 시작 주문이 있음), 견적·셋업 공유 미리보기 이미지는 서버가 필요해 빠집니다. 서버 배포(Next 서버 + Postgres)는 그대로 남아 있습니다([배포](docs/deploy.md)).
 
 > **프로젝트 상태:** 실제로 판매하지 않는 **포트폴리오 프로젝트**입니다. 상품명은 실제 모델명이지만 가격, 재고, 평점, 주문은 모두 가상 데이터이고, 결제는 모의 결제입니다. 상품 이미지는 사진 대신 실제 제품을 보고 로고 없이 직접 그린 SVG입니다.
 
@@ -63,11 +65,11 @@
 | 상품 판매 정보 | 가격·정가·재고·추천·노출 수정 → 쇼핑몰 캐시 즉시 갱신, 재입고 알림 신청 수 |
 | 주문·상담·문의 | 주문 상태 변경과 이력, 상담 처리, 1:1 문의와 상품 Q&A 답변(쇼핑몰에 바로 반영), 회원 목록 |
 
-쇼핑몰에서 들어온 주문·상담·문의는 어드민에, 어드민에서 바꾼 가격·재고와 답변은 쇼핑몰에 바로 반영됩니다. 데모 데이터는 매일 새벽 처음 상태로 돌아갑니다. KWCAG 2.2 33개 항목은 [접근성 점검표](docs/accessibility.md)에 정리했습니다.
+서버 배포에서는 쇼핑몰에서 들어온 주문·상담·문의가 어드민에, 어드민에서 바꾼 가격·재고와 답변이 쇼핑몰에 바로 반영되고, 데모 데이터는 매일 새벽 처음 상태로 돌아갑니다(공개 브라우저 데모는 앱마다 따로). KWCAG 2.2 33개 항목은 [접근성 점검표](docs/accessibility.md)에 정리했습니다.
 
 ## 기술 스택
 
-![Next.js, React, TypeScript, PostgreSQL, pnpm, Vitest, Vercel](https://skillicons.dev/icons?i=nextjs,react,ts,postgres,pnpm,vitest,vercel)
+![Next.js, React, TypeScript, PostgreSQL, pnpm, Vitest, Cloudflare](https://skillicons.dev/icons?i=nextjs,react,ts,postgres,pnpm,vitest,cloudflare)
 
 | 구분 | 사용 기술 |
 |---|---|
@@ -78,7 +80,7 @@
 | 인증 | Auth.js v5 (`next-auth`, Credentials 공급자 + `@auth/drizzle-adapter`, JWT 세션을 DB 세션 행으로 즉시 무효화), zod 입력 검증 |
 | 품질 | ESLint, Steiger, Vitest + Testing Library(컴포넌트·접근성(axe)·호환성·로컬 Postgres 통합 테스트), Playwright E2E(데스크톱·모바일, axe, 조작 크기·중복 id·더블 클릭 검사), eslint-plugin-jsx-a11y, size-limit, Lighthouse CI, Vitest 커버리지(v8), Playwright 시각 회귀 |
 | 모니터링 | Sentry(쇼핑몰, DSN이 있을 때만), web-vitals |
-| 배포 | Vercel (쇼핑몰·어드민 두 프로젝트, 싱가포르 함수, Cron), GitHub Actions (CI, 배포 직후 운영 스모크 테스트) |
+| 배포 | Cloudflare Workers(정적 자산) (쇼핑몰·어드민 정적 데모, 브라우저 PGlite), 서버 배포는 Vercel(두 프로젝트, 싱가포르 함수, Cron)로 되돌릴 수 있음, GitHub Actions (CI, 운영 스모크 테스트) |
 
 ## 시작하기
 
@@ -125,6 +127,8 @@ API·DB·외부 서비스가 끊겨도 화면이 비지 않게 만들었습니�
 | `pnpm --filter admin size` | 어드민 번들 크기 |
 | `pnpm --filter shop analyze` / `admin analyze` | 앱별 번들 분석 화면(Turbopack `next analyze`, 빌드 결과물은 만들지 않음) |
 | `pnpm --filter shop test:smoke` | 운영 주소 스모크 테스트 (읽기 전용) |
+| `pnpm build:demo` / `pnpm deploy:demo` | 정적 데모(Cloudflare Workers(정적 자산)) 빌드 / 배포(`wrangler login` 필요) |
+| `pnpm --filter shop test:e2e:demo` / `admin test:e2e:demo` | 정적 데모 E2E (먼저 `build:demo`) |
 | `pnpm --filter admin screenshots` | README 화면 다시 찍기 (먼저 `build`, 임시 DB에 가상 주문·견적·문의를 만들어 찍음) |
 
 ## 프로젝트 구조
@@ -134,8 +138,9 @@ apps/
 ├─ shop/            쇼핑몰 (UnoCSS)
 │  ├─ app/          Next 라우트 (src/_pages를 다시 내보내기만)
 │  ├─ src/          FSD: _app, _pages, widgets, features, entities, shared (컴포넌트 옆에 *.test.tsx)
-│  └─ vercel.json   빌드(마이그레이션 적용), 데모 초기화 크론
-└─ admin/           어드민 (Bulma), proxy.ts 로그인 보호
+│  └─ e2e-demo/     정적 데모(브라우저 DB) E2E
+└─ admin/           어드민 (Bulma), proxy.dynamic.ts 로그인 보호(서버 배포)
+scripts/static-demo/  정적 데모 빌드(Cloudflare Workers(정적 자산)): 서버 코드를 브라우저용으로 바꿔 끼우는 설정·대역 모듈, 로컬 정적 서버
 packages/
 ├─ catalog/         상품·카테고리·호환성 검사·데스크 셋업 조합·검색·예산 추천, V 피드 동기화(src/sync) (순수 TS)
 ├─ gear-art/        실제 제품을 보고 그린 상품 SVG와 종류별 선 그림 35종
@@ -149,7 +154,7 @@ packages/
 |---|---|
 | [개발 가이드](docs/development.md) | 구조, 데이터 흐름, 디자인 기준, 접근성, 테스트 |
 | [접근성 점검표](docs/accessibility.md) | KWCAG 2.2 33개 항목 대조 결과, Cache Components 주의점 |
-| [배포](docs/deploy.md) | Vercel 두 프로젝트와 Neon 설정, 환경 변수, 마이그레이션, CI |
+| [배포](docs/deploy.md) | Cloudflare Workers(정적 자산) 정적 데모 빌드·배포, 서버 배포(Vercel·Neon)로 되돌리는 방법, 환경 변수, 마이그레이션, CI |
 | [시퀀스 다이어그램](docs/sequence-diagrams.md) | PC 견적과 호환성 검사, 모의 결제 주문, 어드민 판매 정보 변경과 쇼핑몰 반영 |
 | [버전 기록](CHANGELOG.md) | 버전별 변경 내용 |
 

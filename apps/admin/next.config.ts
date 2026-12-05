@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { withStaticDemo } from "../../scripts/static-demo/withStaticDemo.mjs";
 
 /** 모든 응답에 붙이는 보안 헤더 (쇼핑몰과 같다). 어드민은 검색 엔진에도 노출하지 않는다. */
 const securityHeaders = [
@@ -25,4 +26,5 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default nextConfig;
+// MFG_STATIC_DEMO=1이면 서버 없이 Cloudflare Workers(정적 자산)에 올리는 브라우저 데모로 빌드한다(docs/deploy.md).
+export default withStaticDemo(nextConfig);

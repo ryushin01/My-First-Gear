@@ -1,11 +1,8 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { getDb, listOrders, orderStatuses, type OrderStatus } from "@mfg/db";
 import { orderStatusLabel, OrderStatusForm } from "@/features/order-status";
 import { formatDateTime, formatWon } from "@/shared/lib";
 import { AdminShell } from "@/widgets/admin-shell";
-
-export const ordersMetadata: Metadata = { title: "주문" };
 
 type OrdersPageProps = { searchParams: Promise<{ status?: string }> };
 

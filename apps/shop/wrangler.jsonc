@@ -1,0 +1,10 @@
+// 정적 데모(pnpm build:demo → out/)를 올리는 Worker. Worker 코드 없이 정적 자산만 둔다(docs/deploy.md).
+{
+  "name": "my-first-gear-ryushin01",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./out",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page",
+  },
+}

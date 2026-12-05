@@ -1,11 +1,13 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { drizzle, type NodePgDatabase } from "drizzle-orm/node-postgres";
+import type { PgDatabase, PgQueryResultHKT } from "drizzle-orm/pg-core";
 import pg from "pg";
 import type { LocalDb } from "./localServer";
 import * as schema from "./schema";
 
-export type Db = NodePgDatabase<typeof schema>;
+/** 질의 함수가 받는 DB. 서버는 node-postgres, 정적 데모 빌드는 브라우저 PGlite(client.demo.ts)라 드라이버를 가리지 않는 타입을 쓴다. */
+export type Db = PgDatabase<PgQueryResultHKT, typeof schema>;
 
 /** primary: 설정한 DB(Neon, 로컬 PGlite 서버) · demo: 서버 안 임시 데모 DB · none: DB 없음 */
 export type DatabaseMode = "primary" | "demo" | "none";
@@ -162,7 +164,7 @@ export function getDb(): Db {
 }
 
 /** 테스트에서 연결을 바꿀 때 쓴다. */
-export function createDb(connectionString: string): { db: Db; close: () => Promise<void> } {
+export function createDb(connectionString: string): { db: NodePgDatabase<typeof schema>; close: () => Promise<void> } {
   const pool = new pg.Pool({ connectionString, max: 2 });
   return { db: drizzle(pool, { schema }), close: () => pool.end() };
 }

@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { withStaticDemo } from "../../scripts/static-demo/withStaticDemo.mjs";
 
 /**
  * 모든 응답에 붙이는 보안 헤더. 다른 사이트가 화면을 iframe으로 겹쳐 누르게 하는 클릭재킹, MIME 추측, 주소 유출을 막는다.
@@ -34,4 +35,5 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default nextConfig;
+// MFG_STATIC_DEMO=1이면 서버 없이 Cloudflare Workers(정적 자산)에 올리는 브라우저 데모로 빌드한다(docs/deploy.md).
+export default withStaticDemo(nextConfig);

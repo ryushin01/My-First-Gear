@@ -1,5 +1,18 @@
 # 버전 기록
 
+## 1.11.0 - 2026-12-06
+
+공개 데모를 Vercel에서 Cloudflare Workers(정적 자산)의 **브라우저 데모**로 옮깁니다. 2026-12-06 Vercel 팀(Hobby)이 무료 사용량(Fluid Active CPU) 초과로 2027-01-05까지 일시 중지되어 모든 주소가 402를 내기 때문입니다. Cloudflare Workers 무료 요금제(요청당 CPU 10ms, 비밀값 없이)로는 서버 DB를 쓸 수 없어(서버 안 데모 DB PGlite는 시작과 질의 한 번에 CPU 약 2.6초, Neon은 비밀값 필요), 서버 없이 브라우저 안의 DB로 모든 화면이 도는 정적 데모로 다시 짰습니다. Cloudflare Pages는 계정의 프로젝트 수 한도(20개)에 닿아, 정적 자산만 둔 Worker(`apps/*/wrangler.jsonc`, Worker 코드 없음)로 올립니다. 서버 배포(Next 서버 + Postgres)의 코드와 동작은 그대로 남겼습니다.
+
+- 변경: 운영 주소 — 쇼핑몰 https://my-first-gear-ryushin01.ryushin01.workers.dev/ · 어드민 https://my-first-gear-admin-ryushin01.ryushin01.workers.dev/ (V가 받는 상품 피드는 같은 경로 https://my-first-gear-ryushin01.ryushin01.workers.dev/feed/gear.json). README·AGENTS.md·문서·스모크 테스트의 주소를 바꿨습니다
+- 추가: 정적 데모 빌드 `pnpm build:demo`(`MFG_STATIC_DEMO=1`, `scripts/static-demo/`)와 배포 `pnpm deploy:demo`(wrangler, 이 컴퓨터에서). Next `output: "export"`로 정적 파일을 만들고, 서버 코드는 지우지 않은 채 빌드할 때만 바꿔 끼웁니다: 요청이 필요한 라우트는 `*.dynamic.ts(x)`로 서버 빌드에만 넣고, 소스 옆 `*.demo.ts(x)`가 FSD 공개 API 뒤에서 원래 파일을 대신하며, 서버 액션은 `"use server"`를 지워 같은 함수가 브라우저에서 돕니다(`next/headers`·`next/cache`·`node:crypto` 등은 브라우저용 대역)
+- 추가: 브라우저 데모 DB(`packages/db/src/client.demo.ts`) — 브라우저 PGlite(IndexedDB)에 운영과 같은 마이그레이션·시드를 적용하고, 처음 열면 어드민에서 처리해 볼 주문 세 건·상담 한 건을 넣습니다(`seedDemoOrders`). 회원 세션은 Auth.js 대신 브라우저 DB의 세션 토큰을 씁니다. 화면 위 "브라우저 데모" 안내에 **데모 데이터 처음 상태로** 버튼을 두었습니다(매일 새벽 크론 대신)
+- 추가: 요청 때 DB를 읽던 서버 컴포넌트(마이페이지, 상품 후기·질문, 어드민 모든 화면)를 정적 데모에서 브라우저가 그리는 `useClientRender`(`@mfg/hooks`)와 어드민 `clientPage`. 어드민 로그인 확인은 proxy 대신 이 안에서 합니다
+- 추가: 정적 데모 E2E(`apps/*/e2e-demo`, `pnpm check demo`, CI `정적 데모` 작업)와 로컬 정적 서버(`scripts/static-demo/serve.mjs`, `_headers`·`_redirects`를 Pages처럼 따름)
+- 변경: 응답 보안 헤더는 서버 빌드의 `next.config.ts` 값을 그대로 Pages `_headers`로 옮깁니다(어드민 `X-Robots-Tag: noindex` 포함). 공유 주소 `/share/*`는 견적·셋업 화면으로 보내고, 서버가 필요한 공유 이미지 링크("견적 이미지 보기")는 정적 데모에서 숨깁니다
+- 변경: 같은 동작을 두 빌드에서 쓰도록 작게 나눴습니다 — 마이페이지 내용(`MyContent`), 상품 후기·질문 목록(`CommunityLists`), 쇼핑몰 데모 안내(`DemoNotice`), 어드민 로그아웃 폼(`LogoutForm`, 클라이언트 컴포넌트), 어드민 화면 메타데이터(`ui/metadata.ts`). 질의 함수의 `Db` 타입은 드라이버를 가리지 않는 `PgDatabase`로 넓혔습니다
+- 제거: `apps/shop/vercel.json`, `apps/admin/vercel.json`. 서버 배포로 되돌리는 방법(마지막 Vercel 판 `v1.10.5`)은 [배포](docs/deploy.md#되돌리는-방법-서버-배포로)에 적었습니다
+
 ## 1.10.5 - 2026-12-05
 
 개발 도구만 바뀝니다. 화면과 기능은 그대로입니다.

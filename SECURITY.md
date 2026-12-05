@@ -10,7 +10,8 @@
 
 ## 비밀값
 
-- 비밀값은 Vercel 환경 변수(Sensitive)에만 둡니다: `DATABASE_URL`, `DATABASE_URL_UNPOOLED`, `MFG_SESSION_SECRET`, `MFG_ADMIN_SECRET`, `MFG_ADMIN_PASSWORD`, `MFG_REVALIDATE_SECRET`(두 앱이 같은 값), `CRON_SECRET`. 이름과 설명은 `apps/*/.env.example`과 `docs/deploy.md`에 있습니다
+- 운영 정적 데모(Cloudflare Workers(정적 자산), 1.11.0부터)에는 비밀값이 없습니다. 회원·세션·주문은 방문한 브라우저 안의 데모 DB에만 있고 서버로 보내지 않으므로 보안 경계가 아닙니다(공개 데모 데이터).
+- 서버 배포의 비밀값은 Vercel 환경 변수(Sensitive)에만 둡니다: `DATABASE_URL`, `DATABASE_URL_UNPOOLED`, `MFG_SESSION_SECRET`, `MFG_ADMIN_SECRET`, `MFG_ADMIN_PASSWORD`, `MFG_REVALIDATE_SECRET`(두 앱이 같은 값), `CRON_SECRET`. 이름과 설명은 `apps/*/.env.example`과 `docs/deploy.md`에 있습니다
 - `NEXT_PUBLIC_*`에는 비밀값을 넣지 않습니다(`NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_SENTRY_DSN`만 씀). `.env*`와 `.local-db`를 커밋하지 않습니다
 - 공개 데모 비밀번호(어드민 `demo-admin`, 데모 회원)는 가상 계정용 공개 값입니다
 

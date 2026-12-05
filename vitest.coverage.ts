@@ -20,7 +20,8 @@ export function coverage({ baseline, logic = [] }: { baseline: Thresholds; logic
   return {
     provider: "v8",
     include: ["src/**/*.{ts,tsx}"],
-    exclude: ["src/**/*.test.{ts,tsx}", "src/**/*.d.ts"],
+    // *.demo.ts(x)는 정적 데모 빌드에서만 원래 파일 대신 들어가 브라우저에서 돈다(데모 E2E가 검사).
+    exclude: ["src/**/*.test.{ts,tsx}", "src/**/*.d.ts", "src/**/*.demo.{ts,tsx}"],
     reporter: ["text-summary", "json-summary"],
     thresholds: { ...baseline, ...Object.fromEntries(logic.map((glob) => [glob, LOGIC])) },
   };

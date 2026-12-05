@@ -1,10 +1,7 @@
-import type { Metadata } from "next";
 import { connection } from "next/server";
 import { getDb, listMembers } from "@mfg/db";
 import { formatDateTime } from "@/shared/lib";
 import { AdminShell } from "@/widgets/admin-shell";
-
-export const membersMetadata: Metadata = { title: "회원" };
 
 export async function MembersPage() {
   await connection();

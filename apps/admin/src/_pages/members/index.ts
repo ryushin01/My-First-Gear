@@ -1,1 +1,2 @@
-export { MembersPage, membersMetadata } from "./ui/MembersPage";
+export { MembersPage } from "./ui/MembersPage";
+export { membersMetadata } from "./ui/metadata";
