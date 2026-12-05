@@ -1,11 +1,8 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { categories, getCategory, isCategoryId, products } from "@mfg/catalog";
 import { getDb, listMerch, restockCounts } from "@mfg/db";
 import { MerchRow } from "./MerchRow";
 import { AdminShell } from "@/widgets/admin-shell";
-
-export const productsMetadata: Metadata = { title: "상품 판매 정보" };
 
 type ProductsPageProps = { searchParams: Promise<{ category?: string }> };
 

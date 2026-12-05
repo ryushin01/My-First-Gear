@@ -4,3 +4,4 @@ export type { ActionFailure } from "./actions";
 export { useActionFormLock, useSubmitLock } from "./useSubmitLock";
 export { useOnline } from "./useOnline";
 export { useServiceWorker } from "./useServiceWorker";
+export { DEMO_CHANGE_EVENT, useClientRender } from "./useClientRender";

@@ -180,6 +180,9 @@ importers:
       '@lhci/cli':
         specifier: ^0.16.1
         version: 0.16.1(@types/node@24.19.2)(supports-color@7.2.0)
+      '@noble/hashes':
+        specifier: 1.8.0
+        version: 1.8.0
       '@size-limit/file':
         specifier: ^14.3.0
         version: 14.3.0(size-limit@14.3.0)

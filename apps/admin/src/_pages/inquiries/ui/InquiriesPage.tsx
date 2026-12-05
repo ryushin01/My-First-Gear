@@ -1,12 +1,9 @@
-import type { Metadata } from "next";
 import { connection } from "next/server";
 import { getProductById } from "@mfg/catalog";
 import { getDb, listInquiriesForAdmin, listQuestionsForAdmin } from "@mfg/db";
 import { AnswerForm } from "./AnswerForm";
 import { formatDateTime } from "@/shared/lib";
 import { AdminShell } from "@/widgets/admin-shell";
-
-export const inquiriesMetadata: Metadata = { title: "문의" };
 
 const categoryLabel: Record<string, string> = { order: "주문·결제", delivery: "배송", assembly: "조립 서비스", as: "A/S", etc: "기타" };
 

@@ -1,8 +1,5 @@
-import type { Metadata } from "next";
 import { BrandLogo, StepLine } from "@/shared/ui";
 import { DEMO_PASSWORD_HINT, LoginForm, usesDemoPassword } from "@/features/auth";
-
-export const loginMetadata: Metadata = { title: "로그인" };
 
 type LoginPageProps = { searchParams: Promise<{ next?: string }> };
 

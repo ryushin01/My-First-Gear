@@ -10,6 +10,7 @@
     "typecheck": "tsc --noEmit",
     "dev:db": "node ../../packages/db/scripts/with-db.mjs --persist ../shop/.local-db -- next dev --port 3001",
     "test:e2e": "playwright test",
+    "test:e2e:demo": "playwright test -c playwright.demo.config.ts",
     "screenshots": "SCREENSHOTS=1 playwright test --project=screenshots",
     "test": "vitest run --coverage",
     "size": "size-limit",

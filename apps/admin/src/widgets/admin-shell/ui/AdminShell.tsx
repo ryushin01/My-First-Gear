@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { logoutAction } from "@/features/auth";
+import { LogoutForm } from "@/features/auth";
 import { ArrowIcon, BrandLogo, SketchOutline, StepLine } from "@/shared/ui";
 import { MenuDialog } from "./MenuDialog";
 import { NextSectionBall } from "./NextSectionBall";
@@ -41,13 +41,13 @@ export function AdminShell({ title, label, children }: AdminShellProps) {
         </div>
       </header>
       <div className="sk-body">
-        <form action={logoutAction} className="sk-logout">
+        <LogoutForm>
           <button type="submit" className="sk-btn">
             <span className="sk-btn__text">로그아웃</span>
             <ArrowIcon />
             <SketchOutline />
           </button>
-        </form>
+        </LogoutForm>
         <main id="main" tabIndex={-1} className="sk-main">
           <div className="sk-head">
             <p className="sk-label sk-label--braced sk-fade" lang="en">

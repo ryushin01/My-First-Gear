@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getDb, getOrder } from "@mfg/db";
@@ -6,13 +5,9 @@ import { orderStatusLabel, OrderStatusForm } from "@/features/order-status";
 import { formatDateTime, formatWon } from "@/shared/lib";
 import { AdminShell } from "@/widgets/admin-shell";
 
-type OrderDetailProps = { params: Promise<{ id: string }> };
+export type OrderDetailProps = { params: Promise<{ id: string }> };
 
 const paymentLabel: Record<string, string> = { card: "신용카드 (모의)", transfer: "계좌이체 (모의)", easy: "간편결제 (모의)" };
-
-export async function generateOrderMetadata({ params }: OrderDetailProps): Promise<Metadata> {
-  return { title: `주문 ${(await params).id}` };
-}
 
 export async function OrderDetailPage({ params }: OrderDetailProps) {
   const { id } = await params;
