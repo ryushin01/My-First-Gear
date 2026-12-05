@@ -832,7 +832,7 @@ li {
 
   .sk-side {
     position: sticky;
-    inset: auto;
+    inset: 0 auto auto;
     display: flex;
     align-items: center;
     justify-content: space-between;
