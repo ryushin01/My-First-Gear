@@ -214,6 +214,17 @@ test("세로 메뉴는 지금 화면을 알리고, 좁은 화면의 메뉴 서�
   await expect(page.locator(".sk-content")).toBeFocused();
 });
 
+test("좁은 화면에서는 아래로 스크롤해도 머리글이 화면 위에 붙어 있다", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await login(page);
+  const header = page.locator("header.sk-side");
+  await expect(header).toBeVisible();
+  await page.evaluate(() => window.scrollTo(0, 800));
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(300);
+  const box = await header.boundingBox();
+  expect(box?.y).toBe(0);
+});
+
 test("두 앱 모두 보안 헤더를 붙이고 프레임워크를 드러내지 않는다", async ({ request }) => {
   for (const url of [`${SHOP}/`, `${SHOP}/checkout`, "/login"]) {
     const headers = (await request.get(url, { maxRedirects: 0 })).headers();

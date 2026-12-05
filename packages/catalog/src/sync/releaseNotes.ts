@@ -3,6 +3,12 @@ import type { ReleaseNote } from "./rss";
 
 export const releaseNotes: ReleaseNote[] = [
   {
+    version: "1.10.4",
+    date: "2026-12-05",
+    summary:
+      "모바일 어드민 머리글 한 가지를 고칩니다. 데스크톱 화면과 다른 기능은 그대로입니다. 수정: 좁은 화면(767.9px 이하)에서 어드민 머리글이 position: sticky인데 top: 0 바로 뒤의 inset: auto가 이를 덮어써 위 간격이 auto가 되었고, 그래서 스크롤하면 머리글이 화면 위에 붙지 않고 함께 올라가 사라졌습니다. 위 간격만 0으로 두는 inset: 0 auto auto로 고쳐 머리글(Menu 버튼 포함)이 스크롤해도 화면 위에 붙습니다. 고치기 전에 실패하던 E2E(…",
+  },
+  {
     version: "1.10.3",
     date: "2026-12-05",
     summary:
@@ -55,11 +61,5 @@ export const releaseNotes: ReleaseNote[] = [
     date: "2026-11-23",
     summary:
       "추가: 쇼핑몰 RSS 피드 /feed.xml(RSS 2.0, application/rss+xml). 출시일이 있는 상품을 최신 출시순 20건과 CHANGELOG.md의 최신 업데이트 10건을 합쳐 30건까지 싣고, 항목마다 제목·절대 주소·guid·발행일(RFC 822)·설명을 담습니다. V에서 가져와 출시일을 모르는 상품은 뺍니다. 요청 값을 읽지 않아 빌드할 때 정적으로 만들며, 파일 시스템을 읽지 않도록 업데이트 소식은 CHANGELOG.md에서 미리 만든 packages/catalog/s…",
-  },
-  {
-    version: "1.7.1",
-    date: "2026-11-23",
-    summary:
-      "수정: 어드민 로고(머리글, 로그인 화면)가 운영에서 /_next/image로 요청되어 Vercel 무료 이미지 최적화 한도(402)에 걸려 깨져 보이던 문제. 로고만 최적화를 건너뛰고(unoptimized) 작은 원본 파일(/brand/logo.png)을 그대로 보냅니다. 공용 BrandLogo로 모았고 src가 /_next/image가 아님을 단위 테스트로 검사합니다.",
   },
 ];
