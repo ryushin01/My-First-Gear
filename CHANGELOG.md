@@ -1,5 +1,11 @@
 # 버전 기록
 
+## 1.10.5 - 2026-12-05
+
+개발 도구만 바뀝니다. 화면과 기능은 그대로입니다.
+
+- 추가: 앱별 번들 분석 명령 `pnpm --filter shop analyze`·`pnpm --filter admin analyze`. Turbopack 빌드에는 `@next/bundle-analyzer`(webpack 전용)가 맞지 않아 Next.js 내장 `next analyze`를 씁니다. 빌드 결과와 번들은 바뀌지 않습니다
+
 ## 1.10.4 - 2026-12-05
 
 모바일 어드민 머리글 한 가지를 고칩니다. 데스크톱 화면과 다른 기능은 그대로입니다.

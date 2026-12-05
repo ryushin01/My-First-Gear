@@ -12,7 +12,8 @@
     "test:e2e": "playwright test",
     "screenshots": "SCREENSHOTS=1 playwright test --project=screenshots",
     "test": "vitest run --coverage",
-    "size": "size-limit"
+    "size": "size-limit",
+    "analyze": "next analyze"
   },
   "dependencies": {
     "@fontsource-variable/lexend": "5.3.0",
