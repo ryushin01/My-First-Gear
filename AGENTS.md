@@ -1,6 +1,6 @@
 # My First Gear — 에이전트 작업 안내
 
-이 저장소에서 일하는 에이전트(Codex, Claude Code 등)를 위한 규칙입니다. 자세한 설명은 [개발 가이드](docs/development.md), [배포](docs/deploy.md), [접근성 점검표](docs/accessibility.md), [시퀀스 다이어그램](docs/sequence-diagrams.md)에 있습니다. `next dev`가 넣던 영어 안내 블록은 각 앱의 `next.config.ts`의 `agentRules: false`로 꺼 두었으므로 이 파일은 손으로 관리합니다. 그 블록의 내용은 이렇습니다: 이 저장소의 Next.js 16은 학습 데이터와 API·규칙·파일 구조가 다를 수 있으니, 코드를 쓰기 전에 앱 폴더의 `node_modules/next/dist/docs/`에서 해당 안내를 읽고 지원 중단(deprecation) 안내를 따릅니다.
+이 저장소에서 일하는 에이전트(Codex, Claude Code 등)를 위한 규칙입니다. 자세한 설명은 [개발 가이드](docs/development.md), [배포](docs/deploy.md), [접근성 점검표](docs/accessibility.md), [시퀀스 다이어그램](docs/sequence-diagrams.md), [아키텍처](docs/ARCHITECTURE.md), [API](docs/API.md), [외부 연동](docs/INTEGRATION.md), [런북](docs/RUNBOOK.md), [ADR](docs/adr/001-fsd-cache-components-monorepo.md), [로드맵](ROADMAP.md), [보안](SECURITY.md)에 있습니다. `next dev`가 넣던 영어 안내 블록은 각 앱의 `next.config.ts`의 `agentRules: false`로 꺼 두었으므로 이 파일은 손으로 관리합니다. 그 블록의 내용은 이렇습니다: 이 저장소의 Next.js 16은 학습 데이터와 API·규칙·파일 구조가 다를 수 있으니, 코드를 쓰기 전에 앱 폴더의 `node_modules/next/dist/docs/`에서 해당 안내를 읽고 지원 중단(deprecation) 안내를 따릅니다.
 
 ## 1. 프로젝트 개요
 
@@ -49,12 +49,13 @@ pnpm --filter admin dev:db    # 같은 DB 폴더로 어드민만
 pnpm install --frozen-lockfile
 pnpm --filter shop exec playwright install --with-deps chromium   # 처음 한 번
 pnpm check                # 아래 네 단계를 차례로
-pnpm check static         # 형식, ESLint(turbo)+Steiger, 타입, 단위 테스트(Vitest 커버리지 기준 포함)
+pnpm check static         # 형식, ESLint(turbo)+Steiger, Stylelint(lint:css), 타입, 단위 테스트(Vitest 커버리지 기준 포함)
 pnpm check build          # 두 앱 프로덕션 빌드
 pnpm check e2e [shop|admin] [--shard=1/2]   # 쇼핑몰·어드민 E2E(외부 요청 차단·.env 없음·재방문 오프라인·시각 회귀 포함)
 pnpm check budget         # 번들 크기(두 앱 .size-limit.json), Lighthouse CI(빈 포트, 결과는 .lighthouseci/ 파일)
 ```
 
+- 커밋 전: husky가 `lint-staged`(`lint-staged.config.mjs`)로 바뀐 파일에 ESLint(앱별)·Stylelint·Prettier를 돌립니다(`prepare`가 설치, `--no-verify` 금지).
 - 커버리지(v8, `vitest.coverage.ts`): 로직 계층(`packages/catalog`·`db`·`hooks` 전체, 두 앱의 `model`·`shared/lib`, 어드민 `shared/api`)은 줄·문장·함수·분기 80% 이상, 앱 전체는 1.9.2에 잰 기준선 이상. CI는 표를 실행 요약에 씁니다(`scripts/coverage-summary.mjs`). 기준을 낮추지 말고 테스트를 더합니다.
 - 시각 회귀(`apps/*/e2e/visual.spec.ts`)는 리눅스에서만 돌고 기준 이미지(`*-snapshots/*-linux.png`)는 CI가 만듭니다. 화면을 의도해서 바꿨으면 CI 실패 결과물(`e2e-*`)의 새 이미지로 기준 이미지를 바꿔 커밋합니다. 레퍼런스·다른 서비스 화면은 찍지 않습니다.
 - 이미 있는 예산(쇼핑몰 `.size-limit.json`)과 Lighthouse 기준(`lighthouserc.json`)의 숫자는 바꾸지 않습니다. 넘으면 고치거나 보고합니다.
@@ -69,7 +70,7 @@ pnpm check budget         # 번들 크기(두 앱 .size-limit.json), Lighthouse 
 ## 5. 코드 스타일
 
 - **TypeScript strict**(앱·패키지 `tsconfig.json`마다 `strict: true`)를 유지합니다. `any`·`as` 단언·`@ts-ignore`는 피합니다. TypeScript는 typescript-eslint 지원 때문에 5에 머뭅니다(Dependabot 설정).
-- 코드 모양은 **Prettier**(`.prettierrc.json`의 `printWidth: 150`)를 따릅니다. 마크다운·`pnpm-lock.yaml`·마이그레이션 스냅숏·`vFeed.ts`는 Prettier에서 뺍니다. ESLint에는 서식 규칙이 없습니다. Biome은 쓰지 않습니다.
+- 코드 모양은 **Prettier**(`.prettierrc.json`의 `printWidth: 150`)를 따릅니다. 마크다운·`pnpm-lock.yaml`·마이그레이션 스냅숏·`vFeed.ts`는 Prettier에서 뺍니다. ESLint에는 서식 규칙이 없습니다. CSS는 Stylelint(`stylelint.config.mjs`, `stylelint-config-standard`, 클래스는 BEM 소문자)를 지킵니다. Biome은 쓰지 않습니다.
 - 고정 id를 쓰지 않습니다(Cache Components가 이전 화면을 숨긴 채 남겨 id가 겹침). 클라이언트는 `useId`, 서버 컴포넌트는 화면마다 다른 접두사를 씁니다.
 - 중복 제출은 `useSubmitLock`/`useActionFormLock`(`packages/hooks`)의 `useRef` 잠금으로 막습니다.
 - 디자인(1.2.0부터 HUD 화면, 글꼴 조합)은 [개발 가이드](docs/development.md#디자인-기준-쇼핑몰)를 따릅니다. 로고는 바꾸지 않습니다.
