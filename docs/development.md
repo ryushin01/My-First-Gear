@@ -153,6 +153,8 @@ PGlite를 PostgreSQL 주 버전이 다른 판으로 올리면(0.3 → 0.5는 Pos
 - Prettier 3(`printWidth` 150)로 맞춥니다. `pnpm format`이 고치고, CI는 `pnpm format:check`로 검사합니다. 줄 너비는 기존 코드가 바뀌는 양이 가장 적은 값으로 골랐습니다.
 - 마크다운은 Prettier가 표 칸을 맞추느라 원문 한 줄이 지나치게 넓어져 `.prettierignore`로 뺍니다. `pnpm-lock.yaml`과 drizzle 마이그레이션 스냅숏도 생성 파일이라 뺍니다.
 - ESLint 설정에는 서식 규칙이 없어 Prettier와 겹치지 않습니다.
+- CSS는 Stylelint(`stylelint-config-standard`, `pnpm lint:css`)로 검사합니다. 클래스 이름은 BEM 소문자 관례를 따릅니다. `:not(a):not(b)`를 `:not(a, b)`로 바꾸면 선택자 특이도가 낮아져 Bulma 덮어쓰기가 질 수 있어 `selector-not-notation`을 끄고, 어드민 CSS는 순서가 아니라 특이도로 우선순위를 정하므로 `no-descending-specificity`를 끕니다.
+- 커밋 전: `pnpm install`이 `prepare`로 husky를 설치하고 `.husky/pre-commit`이 `lint-staged`(`lint-staged.config.mjs`)를 돌려 바뀐 파일에만 ESLint(앱별, `--fix`)·Stylelint(`--fix`)·Prettier를 적용합니다. CI와 `.git`이 없는 곳에서는 설치가 실패하지 않고 `--no-verify`로 우회하지 않습니다.
 
 ## 품질 예산
 

@@ -2,7 +2,7 @@
 // CI와 같은 검사를 한 명령으로 돌린다. CI(.github/workflows/ci.yml)도 단계별로 이 스크립트를 부른다.
 //
 //   pnpm check                     정적 검사 → 빌드 → E2E(쇼핑몰, 어드민) → 예산(번들 크기, Lighthouse)
-//   pnpm check static              형식·린트(ESLint+Steiger)·타입·단위 테스트(커버리지 기준 포함)
+//   pnpm check static              형식·린트(ESLint+Steiger)·스타일 린트(Stylelint)·타입·단위 테스트(커버리지 기준 포함)
 //   pnpm check build               두 앱 프로덕션 빌드
 //   pnpm check e2e [shop|admin] [--shard=1/2]   E2E(먼저 build). 앱을 빼면 둘 다
 //   pnpm check budget              번들 크기(size-limit)와 Lighthouse CI(먼저 build)
@@ -30,6 +30,7 @@ const stages = {
   static() {
     run("형식", "pnpm", ["format:check"]);
     run("린트", "pnpm", ["lint"]);
+    run("스타일 린트", "pnpm", ["lint:css"]);
     run("타입", "pnpm", ["typecheck"]);
     run("단위 테스트·커버리지", "pnpm", ["test"]);
     run("커버리지 표", "node", ["scripts/coverage-summary.mjs"]);

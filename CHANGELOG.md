@@ -1,5 +1,14 @@
 # 버전 기록
 
+## 1.10.3 - 2026-12-05
+
+개발 도구와 문서만 바뀝니다. 화면과 기능은 그대로입니다(어드민 CSS의 형식 정리는 아래 참고).
+
+- 추가: 커밋 전 검사 — husky + lint-staged(`lint-staged.config.mjs`). 바뀐 파일에 Prettier, TS·JS 파일에는 소속 앱의 ESLint(`--fix`, 경고 0), CSS에는 Stylelint(`--fix`)를 돌립니다. `prepare`로 설치하며 CI·`.git`이 없는 곳에서도 실패하지 않습니다
+- 추가: Stylelint(`stylelint-config-standard`, `stylelint.config.mjs`)와 `pnpm lint:css`(`pnpm check static`에 포함). CSS 4개 파일의 기존 위반을 자동 수정하고(빈 줄·알파 표기 `0.28` → `28%`·`currentColor` → `currentcolor`·`max-width` → `width <=` 범위 표기 등), 클래스 이름 규칙은 기존 관례(BEM)에 맞췄습니다. `:not(a):not(b)`를 `:not(a, b)`로 바꾸면 선택자 특이도가 낮아져 Bulma 덮어쓰기가 질 수 있어 `selector-not-notation`을 끄고, Bulma 덮어쓰기 파일(어드민 CSS)에서는 순서를 옮겨야 하는 `no-descending-specificity`를 끕니다
+- 변경: 어드민 CSS에서 같은 선택자(`.select:not(.is-multiple):not(.is-loading)::after`)로 둘로 나뉘어 있던 규칙을 하나로 합쳤고, 쇼핑몰 CSS의 `.crt-screen` 규칙 순서를 하나 옮겼습니다(서로 다른 속성이라 동작은 같음). 모바일 어드민 머리글의 `top: 0`은 바로 뒤 `inset: auto`가 덮어써 아무 효과가 없던 줄이라 지웠습니다(동작은 그대로)
+- 문서: `SECURITY.md`, `ROADMAP.md`, `docs/ARCHITECTURE.md`, `docs/API.md`, `docs/INTEGRATION.md`, `docs/RUNBOOK.md`, `docs/adr/001-fsd-cache-components-monorepo.md`, `.github/PULL_REQUEST_TEMPLATE.md`. 접근성 린트(jsx-a11y recommended)는 이미 있어 그대로입니다
+
 ## 1.10.2 - 2026-12-05
 
 개발·빌드 도구가 끌어오던 하위 의존성의 보안 취약점을 고쳤습니다. 화면과 기능은 그대로입니다.

@@ -3,6 +3,12 @@ import type { ReleaseNote } from "./rss";
 
 export const releaseNotes: ReleaseNote[] = [
   {
+    version: "1.10.3",
+    date: "2026-12-05",
+    summary:
+      "개발 도구와 문서만 바뀝니다. 화면과 기능은 그대로입니다(어드민 CSS의 형식 정리는 아래 참고). 추가: 커밋 전 검사 — husky + lint-staged(lint-staged.config.mjs). 바뀐 파일에 Prettier, TS·JS 파일에는 소속 앱의 ESLint(--fix, 경고 0), CSS에는 Stylelint(--fix)를 돌립니다. prepare로 설치하며 CI·.git이 없는 곳에서도 실패하지 않습니다 추가: Stylelint(stylelint-config-standar…",
+  },
+  {
     version: "1.10.2",
     date: "2026-12-05",
     summary:
@@ -55,11 +61,5 @@ export const releaseNotes: ReleaseNote[] = [
     date: "2026-11-23",
     summary:
       "수정: 어드민 로고(머리글, 로그인 화면)가 운영에서 /_next/image로 요청되어 Vercel 무료 이미지 최적화 한도(402)에 걸려 깨져 보이던 문제. 로고만 최적화를 건너뛰고(unoptimized) 작은 원본 파일(/brand/logo.png)을 그대로 보냅니다. 공용 BrandLogo로 모았고 src가 /_next/image가 아님을 단위 테스트로 검사합니다.",
-  },
-  {
-    version: "1.7.0",
-    date: "2026-11-23",
-    summary:
-      "어드민 화면을 사용자가 고른 레퍼런스 사이트의 구도·색·글꼴·모션으로 다시 꾸몄습니다. 기능과 데이터는 그대로입니다. 레퍼런스의 로고·사진·문구·그림 파일은 가져오지 않고 우리 로고와 직접 그린 SVG를 썼습니다. 바탕: 흰색 위에 화면에 고정된 점 격자(2px 점, 18px 간격, rgb(0 90 142 / 20%)), 글자·선·면은 파랑 한 가지(#005a8e), 글꼴은 Lexend(영문)와 Noto Sans KR(한글) 왼쪽 고정 세로 메뉴: 로고와 계단 밑줄, 지금 화면 앞에 점을 찍고 …",
   },
 ];
