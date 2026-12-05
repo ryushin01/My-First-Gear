@@ -3,6 +3,12 @@ import type { ReleaseNote } from "./rss";
 
 export const releaseNotes: ReleaseNote[] = [
   {
+    version: "1.10.5",
+    date: "2026-12-05",
+    summary:
+      "개발 도구만 바뀝니다. 화면과 기능은 그대로입니다. 추가: 앱별 번들 분석 명령 pnpm --filter shop analyze·pnpm --filter admin analyze. Turbopack 빌드에는 @next/bundle-analyzer(webpack 전용)가 맞지 않아 Next.js 내장 next analyze를 씁니다. 빌드 결과와 번들은 바뀌지 않습니다",
+  },
+  {
     version: "1.10.4",
     date: "2026-12-05",
     summary:
@@ -55,11 +61,5 @@ export const releaseNotes: ReleaseNote[] = [
     date: "2026-11-27",
     summary:
       "변경: 어드민 서버가 쇼핑몰 /api/revalidate로 캐시 갱신을 요청할 때 Fetch API 대신 SuperAgent(superagent 10.4.2)를 씁니다(apps/admin/src/shared/api/shop.ts). 서버 액션에서만 부르는 코드라 Node 런타임에서만 돕니다. 보내는 내용(POST, x-revalidate-secret·content-type 헤더, JSON 본문)과 실패 처리(설정이 없으면 건너뛰고, 4xx·5xx 응답은 그대로 넘어가며, 연결 실패만 오류로 남기…",
-  },
-  {
-    version: "1.8.0",
-    date: "2026-11-23",
-    summary:
-      "추가: 쇼핑몰 RSS 피드 /feed.xml(RSS 2.0, application/rss+xml). 출시일이 있는 상품을 최신 출시순 20건과 CHANGELOG.md의 최신 업데이트 10건을 합쳐 30건까지 싣고, 항목마다 제목·절대 주소·guid·발행일(RFC 822)·설명을 담습니다. V에서 가져와 출시일을 모르는 상품은 뺍니다. 요청 값을 읽지 않아 빌드할 때 정적으로 만들며, 파일 시스템을 읽지 않도록 업데이트 소식은 CHANGELOG.md에서 미리 만든 packages/catalog/s…",
   },
 ];
