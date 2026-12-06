@@ -1,5 +1,13 @@
 # 버전 기록
 
+## 1.11.2 - 2026-12-06
+
+배포를 자동으로 바꿨습니다.
+
+- `main`에 병합되면 `.github/workflows/deploy.yml`이 `pnpm build:demo && pnpm deploy:demo`로 두 정적 데모 Worker에 올립니다. 저장소 시크릿 `CLOUDFLARE_API_TOKEN`(Workers 편집 권한)·`CLOUDFLARE_ACCOUNT_ID`를 쓰고, 없으면 건너뜁니다
+- 매일 V 카탈로그 동기화(`gear-sync.yml`)가 바뀐 것을 main에 올리면 배포 워크플로를 바로 부릅니다(그동안은 동기화돼도 운영에 다시 올려야 했음)
+- 배포 문서(AGENTS·README·deploy·INTEGRATION)를 자동 배포 기준으로 고침
+
 ## 1.11.1 - 2026-12-06
 
 V 배치도가 Cloudflare Pages로 옮겨 가 주소가 바뀌었습니다.

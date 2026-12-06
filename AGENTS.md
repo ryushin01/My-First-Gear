@@ -96,7 +96,7 @@ pnpm check demo           # 정적 데모 빌드(pnpm build:demo)와 데모 E2E(
 ## 7. 배포·릴리스
 
 - 1.11.0부터 운영은 **Cloudflare Workers(정적 자산) 정적 데모** 두 프로젝트(`my-first-gear-ryushin01`, `my-first-gear-admin-ryushin01`)입니다(Vercel 팀 일시 중지). `MFG_STATIC_DEMO=1` 빌드(`pnpm build:demo`, `scripts/static-demo/`)가 서버 코드를 지우지 않고 브라우저용으로 바꿔 끼웁니다: 라우트 `*.dynamic.ts(x)`는 서버 빌드에만, 소스 옆 `*.demo.ts(x)`는 데모 빌드에서 원래 파일 대신(FSD 공개 API 뒤에서 갈라짐), DB는 브라우저 PGlite. 자세한 것과 되돌리는 방법은 [배포](docs/deploy.md).
-- 배포는 이 컴퓨터에서 `pnpm build:demo && pnpm deploy:demo`(wrangler OAuth). 저장소에 Cloudflare 시크릿이 없어 자동 배포 워크플로는 없습니다. V 피드 `/feed/gear.json`은 정적 파일로 같은 경로에 나옵니다.
+- 배포는 `main`에 병합되면 `.github/workflows/deploy.yml`이 `pnpm build:demo && pnpm deploy:demo`로 합니다(저장소 시크릿 `CLOUDFLARE_API_TOKEN`·`CLOUDFLARE_ACCOUNT_ID`, 없으면 건너뜀). 매일 V 카탈로그 동기화(`gear-sync.yml`)도 바뀌면 이 워크플로를 부릅니다. 이 컴퓨터에서도 같은 명령으로 올릴 수 있습니다(wrangler OAuth). V 피드 `/feed/gear.json`은 정적 파일로 같은 경로에 나옵니다.
 - 서버 배포(Vercel 두 프로젝트, 지역 `sin1`, Neon, 매일 04:00 데모 초기화 크론)는 마지막 Vercel 판 `v1.10.5`의 `vercel.json`을 되살려 다시 씁니다. 어드민은 `MFG_ADMIN_PASSWORD`가 없으면 공개 데모 비밀번호를 씁니다.
 - 배포 뒤 두 주소가 200이고 보안 헤더(`_headers`)가 붙는지 확인하고, `smoke.yml`(Actions에서 직접 실행, 기본 대상은 Workers 주소)로 읽기 전용 스모크 테스트를 돌립니다.
 - 릴리스: 병합 뒤 `vX.Y.Z` 태그와 같은 이름의 GitHub 릴리스(대상은 병합 커밋 전체 SHA, 본문은 `CHANGELOG.md`의 해당 절)를 만듭니다.

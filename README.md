@@ -1,7 +1,7 @@
 # My First Gear
 
 [![CI](https://github.com/ryushin01/My-First-Gear/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ryushin01/My-First-Gear/actions/workflows/ci.yml)
-![version](https://img.shields.io/badge/version-1.11.1-ff3131)
+![version](https://img.shields.io/badge/version-1.11.2-ff3131)
 ![coverage](https://img.shields.io/badge/%EB%A1%9C%EC%A7%81%20%EC%BB%A4%EB%B2%84%EB%A6%AC%EC%A7%80-80%25%2B-2e7d32)
 
 컴퓨터 부품과 데스크 셋업(의자·책상·모니터암·조명)부터 오디오, 악기, 전자제품, 게임기, 자전거, 자동차, 시계, 캠핑까지 **첫 장비를 고르는 기어 숍**입니다. 부품을 골라 PC 견적을 내면 호환성을 바로 확인하고, 조립까지 맡길 수 있습니다. 데스크·게이밍 셋업 배치도 [V](https://github.com/ryushin01/V)와 제품 목록을 매일 주고받아, 서로에게 없는 제품을 자동으로 채웁니다.
@@ -127,7 +127,7 @@ API·DB·외부 서비스가 끊겨도 화면이 비지 않게 만들었습니�
 | `pnpm --filter admin size` | 어드민 번들 크기 |
 | `pnpm --filter shop analyze` / `admin analyze` | 앱별 번들 분석 화면(Turbopack `next analyze`, 빌드 결과물은 만들지 않음) |
 | `pnpm --filter shop test:smoke` | 운영 주소 스모크 테스트 (읽기 전용) |
-| `pnpm build:demo` / `pnpm deploy:demo` | 정적 데모(Cloudflare Workers(정적 자산)) 빌드 / 배포(`wrangler login` 필요) |
+| `pnpm build:demo` / `pnpm deploy:demo` | 정적 데모(Cloudflare Workers(정적 자산)) 빌드 / 배포(`main` 병합 때 자동, 손으로 할 때는 `wrangler login` 필요) |
 | `pnpm --filter shop test:e2e:demo` / `admin test:e2e:demo` | 정적 데모 E2E (먼저 `build:demo`) |
 | `pnpm --filter admin screenshots` | README 화면 다시 찍기 (먼저 `build`, 임시 DB에 가상 주문·견적·문의를 만들어 찍음) |
 

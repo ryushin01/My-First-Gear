@@ -3,6 +3,12 @@ import type { ReleaseNote } from "./rss";
 
 export const releaseNotes: ReleaseNote[] = [
   {
+    version: "1.11.2",
+    date: "2026-12-06",
+    summary:
+      "배포를 자동으로 바꿨습니다. main에 병합되면 .github/workflows/deploy.yml이 pnpm build:demo && pnpm deploy:demo로 두 정적 데모 Worker에 올립니다. 저장소 시크릿 CLOUDFLARE_API_TOKEN(Workers 편집 권한)·CLOUDFLARE_ACCOUNT_ID를 쓰고, 없으면 건너뜁니다 매일 V 카탈로그 동기화(gear-sync.yml)가 바뀐 것을 main에 올리면 배포 워크플로를 바로 부릅니다(그동안은 동기화돼도 운영에 다시 올…",
+  },
+  {
     version: "1.11.1",
     date: "2026-12-06",
     summary:
@@ -55,11 +61,5 @@ export const releaseNotes: ReleaseNote[] = [
     date: "2026-11-27",
     summary:
       "검사를 한 명령으로 모으고, 커버리지·시각 회귀·예산 검사를 더하고, CI를 나눠 시간을 줄였습니다. 화면과 기능은 그대로입니다. 유료 도구는 쓰지 않습니다. 추가: pnpm check(scripts/check.mjs) — 형식·린트·타입·단위 테스트(static) → 빌드(build) → E2E(e2e [shop|admin] [--shard=1/2]) → 번들 크기·Lighthouse(budget). CI도 단계마다 같은 명령을 부릅니다 추가: Vitest 커버리지(v8, @vitest/cov…",
-  },
-  {
-    version: "1.9.1",
-    date: "2026-11-27",
-    summary:
-      "포트폴리오가 API·DB·외부 서비스 없이도, .env 없이도, 인터넷이 끊겨도 비거나 깨지지 않게 했습니다. 수정: 쇼핑몰·어드민 빌드가 Google Fonts(next/font/google)에서 글꼴을 받아 인터넷이 없으면 실패하던 문제. 같은 글꼴 파일을 Fontsource 패키지(@fontsource/ 5.3)로 설치해 라틴 글꼴은 next/font/local, 한글 글꼴은 글자 묶음 조각 CSS로 넣고 대체 글꼴 지표는 이전 값 그대로 둡니다. 글꼴과 굵기, 화면 모양은 같습니다 수정:…",
   },
 ];
