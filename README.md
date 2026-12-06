@@ -1,7 +1,7 @@
 # My First Gear
 
 [![CI](https://github.com/ryushin01/My-First-Gear/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ryushin01/My-First-Gear/actions/workflows/ci.yml)
-![version](https://img.shields.io/badge/version-1.11.3-ff3131)
+![version](https://img.shields.io/badge/version-1.11.4-ff3131)
 ![coverage](https://img.shields.io/badge/%EB%A1%9C%EC%A7%81%20%EC%BB%A4%EB%B2%84%EB%A6%AC%EC%A7%80-80%25%2B-2e7d32)
 
 컴퓨터 부품과 데스크 셋업(의자·책상·모니터암·조명)부터 오디오, 악기, 전자제품, 게임기, 자전거, 자동차, 시계, 캠핑까지 **첫 장비를 고르는 기어 숍**입니다. 부품을 골라 PC 견적을 내면 호환성을 바로 확인하고, 조립까지 맡길 수 있습니다. 데스크·게이밍 셋업 배치도 [V](https://github.com/ryushin01/V)와 제품 목록을 매일 주고받아, 서로에게 없는 제품을 자동으로 채웁니다.
@@ -173,22 +173,20 @@ packages/
 
 | 글꼴 | 쓰는 곳 | 굵기 |
 |---|---|---|
-| Bodoni Moda | 영문 큰 제목 | 가변(광학 크기 축) |
-| Noto Serif KR | 한글 큰 제목 | 500 |
-| IBM Plex Sans KR | 본문(한글·영문) | 400·500 |
+| Teko | 영문·숫자 제목·본문(쇼핑몰) | 400·500·700 |
+| 넥슨 풋볼고딕 | 한글 제목·본문(쇼핑몰) | 300·700 |
 | IBM Plex Mono | 영문 라벨·숫자·금액 | 400·500 |
 | 나눔고딕코딩 | 한글 라벨 | 400 |
 
-저작자·라이선스·원본은 아래 출처 표에 있습니다. 모두 Fontsource 패키지(`@fontsource/*`, Google Fonts와 같은 파일과 글자 묶음 조각)를 설치해 빌드에 넣고 같은 사이트에서 제공합니다(외부 글꼴 CDN 없음, 빌드에도 인터넷이 필요 없음). 어드민은 Lexend와 Noto Sans KR을 같은 방식으로 씁니다.
+저작자·라이선스·원본은 아래 출처 표에 있습니다. 넥슨 풋볼고딕은 수정할 수 없는 글꼴이라 받은 파일 그대로(`apps/shop/src/_app/fonts/football-gothic`) 한글에만 쓰고, 나머지는 Fontsource 패키지(`@fontsource/*`, Google Fonts와 같은 파일과 글자 묶음 조각)를 설치해 빌드에 넣고 같은 사이트에서 제공합니다(외부 글꼴 CDN 없음, 빌드에도 인터넷이 필요 없음). 어드민은 Lexend와 Noto Sans KR을 같은 방식으로 씁니다.
 
 ## 출처
 
 | 자료 | 저작자 | 사용 허락 | 원본 |
 |---|---|---|---|
 | 트로피 아이콘 (두 앱의 파비콘·홈 화면 아이콘·머리글 로고) | Slidicon | Flaticon 무료 라이선스(저작자 표기 조건) | [Flaticon "Trophy"](https://www.flaticon.com/free-icon/trophy_3865212) — [Trophy icons created by Slidicon - Flaticon](https://www.flaticon.com/free-icons/trophy) |
-| Bodoni Moda (영문 큰 제목) | Owen Earl (indestructible type*) | SIL OFL 1.1 | [Google Fonts](https://fonts.google.com/specimen/Bodoni+Moda) |
-| Noto Serif KR (한글 큰 제목) | Google, Adobe (본명조) | SIL OFL 1.1 | [Google Fonts](https://fonts.google.com/noto/specimen/Noto+Serif+KR) |
-| IBM Plex Sans KR (본문) | Mike Abbink, Bold Monday (IBM) | SIL OFL 1.1 | [Google Fonts](https://fonts.google.com/specimen/IBM+Plex+Sans+KR) |
+| Teko (영문·숫자 제목·본문) | Indian Type Foundry | SIL OFL 1.1 | [Google Fonts](https://fonts.google.com/specimen/Teko) |
+| 넥슨 풋볼고딕 (한글 제목·본문) | 넥슨코리아 | 무료(웹 임베딩·상업 사용 가능, 수정·판매 금지) | [눈누](https://noonnu.cc/font_page/436) |
 | IBM Plex Mono (영문 라벨·금액) | Mike Abbink, Bold Monday (IBM) | SIL OFL 1.1 | [Google Fonts](https://fonts.google.com/specimen/IBM+Plex+Mono) |
 | Nanum Gothic Coding (한글 라벨) | Sandoll Communication (네이버 나눔글꼴) | SIL OFL 1.1 | [Google Fonts](https://fonts.google.com/specimen/Nanum+Gothic+Coding) |
 | Pretendard Bold (공유 이미지) | 길형진 (orioncactus) | SIL OFL 1.1 | [GitHub](https://github.com/orioncactus/pretendard) |

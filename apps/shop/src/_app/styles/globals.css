@@ -37,7 +37,7 @@ body {
   min-height: 100dvh;
   background: var(--ink-deep);
   color: var(--cream);
-  font-family: var(--ff-sans), "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans CJK KR", system-ui, sans-serif;
+  font-family: var(--ff-sans-latin), var(--ff-sans-ko), "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans CJK KR", system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   word-break: keep-all;
   overflow-wrap: anywhere;
@@ -48,10 +48,10 @@ body {
   outline-offset: 3px;
 }
 
-/* 큰 제목: 디도네의 가는 획이 살게 조금 좁히고 중간 굵기로 */
+/* 큰 제목: 풋볼고딕·Teko의 굵은 글자(700)로 */
 .font-display {
-  font-weight: 500;
-  letter-spacing: -0.01em;
+  font-weight: 700;
+  letter-spacing: 0;
 }
 
 /* 화면 틀: 둥근 브라운관 대신 네 모서리에 조준선을 단 HUD 화면 */

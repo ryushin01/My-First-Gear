@@ -1,29 +1,9 @@
 /*
- * 한글 글꼴의 CSS 변수와 대체 글꼴.
+ * 한글 고정폭 라벨(나눔고딕코딩)의 CSS 변수와 대체 글꼴.
  * 대체 글꼴 지표(ascent·descent·size-adjust)는 이전 next/font/google이 만든 값과 같아, 글꼴이 늦게 와도 줄 높이가 덜 흔들린다.
  */
 :root {
-  --ff-display-ko: "Noto Serif KR", "Noto Serif KR Fallback";
-  --ff-sans: "IBM Plex Sans KR", "IBM Plex Sans KR Fallback";
   --ff-mono: "Nanum Gothic Coding", "Nanum Gothic Coding Fallback";
-}
-
-@font-face {
-  font-family: "Noto Serif KR Fallback";
-  src: local("Times New Roman");
-  ascent-override: 95.04%;
-  descent-override: 23.62%;
-  line-gap-override: 0%;
-  size-adjust: 121.11%;
-}
-
-@font-face {
-  font-family: "IBM Plex Sans KR Fallback";
-  src: local("Arial");
-  ascent-override: 107.25%;
-  descent-override: 41.02%;
-  line-gap-override: 0%;
-  size-adjust: 101.17%;
 }
 
 @font-face {

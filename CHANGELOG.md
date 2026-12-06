@@ -1,5 +1,11 @@
 # 버전 기록
 
+## 1.11.4 - 2026-12-06
+
+- 변경: 쇼핑몰의 영문·숫자 제목·본문 글꼴을 Bodoni Moda·IBM Plex Sans KR에서 Teko(`@fontsource/teko`, 400·500·700)로, 한글 제목·본문 글꼴을 Noto Serif KR·IBM Plex Sans KR에서 넥슨 풋볼고딕(300·700, 눈누 배포 파일 그대로, 저장소 안 파일)으로 바꿈. 영문 라벨·숫자(IBM Plex Mono)와 한글 라벨(나눔고딕코딩), 어드민 글꼴은 그대로
+- 변경: 풋볼고딕은 수정(줄이기)이 금지라 한글 글꼴 파일 2개(약 690KB)를 그대로 받으므로 E2E의 홈 글꼴 전송량 기준을 700KB에서 900KB로 올림
+- 제거: 쓰지 않는 `@fontsource-variable/bodoni-moda`·`@fontsource/ibm-plex-sans-kr`·`@fontsource/noto-serif-kr` 의존성
+
 ## 1.11.3 - 2026-12-06
 
 - 보안: 오버라이드로 minimatch 11.0.10(공유 패턴 캐시의 프로토타입 키 우회, 2026-12-05 경고)으로 올림(개발 도구 경로)
