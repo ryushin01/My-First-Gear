@@ -3,6 +3,12 @@ import type { ReleaseNote } from "./rss";
 
 export const releaseNotes: ReleaseNote[] = [
   {
+    version: "1.11.5",
+    date: "2026-12-07",
+    summary:
+      "수정: 쇼핑몰 제품 상세의 제품명 줄 간격을 leading-[0.95]에서 leading-[1.2]로 늘려 두 줄로 접힐 때 글자가 겹치지 않게 함 변경: 어드민 대시보드에서 누적 매출(02) 칸을 넓힘(넓은 화면에서 4칸 너비, 좁은 화면에서 한 줄 전체). 나머지 지표(01·03·04·05)는 그 아래 줄로 내려감",
+  },
+  {
     version: "1.11.4",
     date: "2026-12-06",
     summary:
@@ -54,11 +60,5 @@ export const releaseNotes: ReleaseNote[] = [
     date: "2026-12-05",
     summary:
       "개발·빌드 도구가 끌어오던 하위 의존성의 보안 취약점을 고쳤습니다. 화면과 기능은 그대로입니다. 수정: pnpm-workspace.yaml에 overrides를 더해 하위 의존성을 고쳐진 버전으로 올렸습니다 — cross-spawn 7.0.6 → 7.1.2(GHSA-ghv9-86vm-4v8m·GHSA-m6qr-m48x-3xhh), minimatch 10.2.6 → 11.0.8(GHSA-g3hv-75wg-m249·GHSA-c859-jr93-m5j4), glob 14.0.4 → 14.0.7(GHSA…",
-  },
-  {
-    version: "1.10.1",
-    date: "2026-12-04",
-    summary:
-      "쓰이지 않는 코드를 지웠습니다. 화면과 기능은 그대로입니다(렌더 결과 변화 없음). 제거: packages/gear-art/src/models/devices.tsx의 tklKeyboard 함수(72줄). 피닉스 키보드가 phoenix-tkl 모델로 교체된 뒤 어디서도 부르지 않았습니다",
   },
 ];

@@ -391,6 +391,26 @@ a.sk-logo:hover {
 }
 
 /* ── 파란 면: 대시보드 수치 ── */
+
+/* 누적 매출(02)은 숫자가 길어 한 줄 전체(좁은 화면)나 넓은 칸(넓은 화면)을 쓰고, 나머지는 그 아래 줄로 내려갑니다. */
+.sk-stats > .sk-stat:nth-child(2) {
+  grid-column: 1 / -1;
+}
+
+@media (width >= 960px) {
+  .sk-stats {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .sk-stats > .sk-stat {
+    grid-column: span 2;
+  }
+
+  .sk-stats > .sk-stat:nth-child(2) {
+    grid-column: span 4;
+  }
+}
+
 .sk-stats {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
