@@ -92,7 +92,7 @@ async function ProductContent({ slug }: { slug: string }) {
             <dd>{soldOut ? "품절" : product.stock < 5 ? `${product.stock}개 남음` : "재고 있음"}</dd>
           </dl>
 
-          <h1 className="font-display text-5xl leading-[0.95] tracking-tight md:text-7xl">{product.name}</h1>
+          <h1 className="font-display text-5xl leading-[1.2] tracking-tight md:text-7xl">{product.name}</h1>
           <EnglishName product={product} className="-mt-3 font-mono text-sm text-label md:text-base" />
           <p className="text-lg text-mute-100">{product.tagline}</p>
           <p className="text-mute-200">{product.description}</p>
