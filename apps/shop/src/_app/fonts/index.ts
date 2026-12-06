@@ -7,12 +7,15 @@ import "@fontsource/ibm-plex-sans-kr/500.css";
 import "@fontsource/nanum-gothic-coding/400.css";
 import "./korean.css";
 
-/** 영문 큰 제목: 획 대비가 큰 디도네. 크게 쓸 때 가는 획이 살도록 광학 크기 축(opsz)이 있는 가변 글꼴을 쓴다. */
-const displayLatin = localFont({
-  src: "../../../node_modules/@fontsource-variable/bodoni-moda/files/bodoni-moda-latin-opsz-normal.woff2",
-  weight: "400 900",
-  variable: "--ff-display-latin",
-  adjustFontFallback: "Times New Roman",
+/** 영문·숫자 제목·본문: 좁고 힘 있는 Teko(라틴만). 한글은 아래 한글 글꼴이 그림 */
+const sansLatin = localFont({
+  src: [
+    { path: "../../../node_modules/@fontsource/teko/files/teko-latin-400-normal.woff2", weight: "400" },
+    { path: "../../../node_modules/@fontsource/teko/files/teko-latin-500-normal.woff2", weight: "500" },
+    { path: "../../../node_modules/@fontsource/teko/files/teko-latin-700-normal.woff2", weight: "700" },
+  ],
+  variable: "--ff-latin",
+  adjustFontFallback: "Arial",
   // Google Fonts의 라틴 조각과 같은 글자 범위에만 쓴다(next/font는 옵션에 글자 그대로의 값만 받는다).
   declarations: [
     {
@@ -45,4 +48,4 @@ const monoLatin = localFont({
  * 그래서 미리 받지 않는다. 굵기마다 조각별 @font-face 규칙이 100개 남짓 붙어 CSS가 커지므로, 한글은 쓰는 굵기만 둔다
  * (본문 400·500, 제목 500, 라벨 400. <strong>은 500을 굵게 합성).
  */
-export const fontVariables = [displayLatin, monoLatin].map((font) => font.variable).join(" ");
+export const fontVariables = [sansLatin, monoLatin].map((font) => font.variable).join(" ");

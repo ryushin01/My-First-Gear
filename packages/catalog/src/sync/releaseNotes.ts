@@ -3,6 +3,12 @@ import type { ReleaseNote } from "./rss";
 
 export const releaseNotes: ReleaseNote[] = [
   {
+    version: "1.11.4",
+    date: "2026-12-06",
+    summary:
+      "변경: 쇼핑몰의 영문·숫자 제목·본문 글꼴을 Bodoni Moda·IBM Plex Sans KR의 영문에서 Teko(@fontsource/teko, 라틴 400·500·700)로 바꿈. 한글(본명조·IBM Plex Sans KR·나눔고딕코딩)과 영문 라벨(IBM Plex Mono), 어드민은 그대로 제거: 쓰지 않는 @fontsource-variable/bodoni-moda 의존성 보류: 한글 글꼴 넥슨 풋볼고딕은 눈누 라이선스 요약에 '복제·배포 금지'가 있어 적용하지 않음",
+  },
+  {
     version: "1.11.3",
     date: "2026-12-06",
     summary: "보안: 오버라이드로 minimatch 11.0.10(공유 패턴 캐시의 프로토타입 키 우회, 2026-12-05 경고)으로 올림(개발 도구 경로)",
@@ -54,11 +60,5 @@ export const releaseNotes: ReleaseNote[] = [
     date: "2026-12-04",
     summary:
       "쓰이지 않는 코드를 지웠습니다. 화면과 기능은 그대로입니다(렌더 결과 변화 없음). 제거: packages/gear-art/src/models/devices.tsx의 tklKeyboard 함수(72줄). 피닉스 키보드가 phoenix-tkl 모델로 교체된 뒤 어디서도 부르지 않았습니다",
-  },
-  {
-    version: "1.10.0",
-    date: "2026-11-28",
-    summary:
-      "상품 그림 5종을 실제 제품 사진을 보고 실사에 가깝게 새로 그리고, 상품 그림을 여러 구도로 볼 수 있는 기능을 더했습니다(첫 적용: 피닉스 키보드 후면). 다른 상품의 그림은 그대로입니다(모델 키 137개의 렌더 SVG 해시를 이전 main과 비교해 확인). 추가: 그림 5종을 새로 그림 — 삼성 오디세이 OLED G9(19 KB), 허먼밀러 뉴 에어론(31 KB), 소니 NW-WM1ZM2(19 KB), Astell&Kern AK120(22 KB), 피닉스 키보드 텐키리스(앞면 17.5 KB…",
   },
 ];
