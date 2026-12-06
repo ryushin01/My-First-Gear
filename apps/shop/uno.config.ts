@@ -16,11 +16,11 @@ export default defineConfig({
       rgb: { red: "#ff2846", blue: "#2896ff" },
     },
     font: {
-      // 큰 제목: 영문 Teko, 한글 넥슨 풋볼고딕
-      display: "var(--ff-sans-latin), var(--ff-sans-ko), 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans CJK KR', system-ui, sans-serif",
+      // 큰 제목: 영문 Teko, 한글 본명조. 대체 글꼴도 명조 계열
+      display: "var(--ff-latin), var(--ff-display-ko), 'AppleMyungjo', 'Batang', 'Noto Serif CJK KR', serif",
       // 라벨·숫자: 영문 IBM Plex Mono, 한글 나눔고딕코딩
       mono: "var(--ff-mono-latin), var(--ff-mono), ui-monospace, 'SF Mono', Menlo, Consolas, D2Coding, monospace",
-      sans: "var(--ff-sans-latin), var(--ff-sans-ko), 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans CJK KR', system-ui, sans-serif",
+      sans: "var(--ff-latin), var(--ff-sans), 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans CJK KR', system-ui, sans-serif",
     },
     // HUD 상자처럼 각지게: 둥근 모서리 단계를 모두 0으로 둔다(rounded-full은 그대로 원)
     radius: {

@@ -132,14 +132,14 @@ test("검색 엔진·공유: sitemap, robots, 구조화 데이터, OG 이미지"
   expect(jsonLd).toMatchObject({ "@type": "Product", name: "안텍 토크", offers: { priceCurrency: "KRW" } });
 });
 
-test("성능 예산: 홈 글꼴 900KB 이하, 홈에는 추천 상품만 싣는다", async ({ page }) => {
+test("성능 예산: 홈 글꼴 700KB 이하, 홈에는 추천 상품만 싣는다", async ({ page }) => {
   let fontBytes = 0;
   page.on("response", async (res) => {
     if (res.request().resourceType() === "font") fontBytes += (await res.body().catch(() => Buffer.alloc(0))).length;
   });
   const html = await (await page.request.get("/")).text();
   await page.goto("/", { waitUntil: "networkidle" });
-  expect(fontBytes).toBeLessThan(900 * 1024);
+  expect(fontBytes).toBeLessThan(700 * 1024);
   // 추천 상품(14)과 모니터 존(4)만 싣고 전체 카탈로그(91)는 싣지 않는다.
   expect(new Set(html.match(/p-[a-z]+-0\d\d/g)).size).toBeLessThanOrEqual(18);
 });

@@ -173,12 +173,13 @@ packages/
 
 | 글꼴 | 쓰는 곳 | 굵기 |
 |---|---|---|
-| Teko | 영문·숫자 제목·본문(쇼핑몰) | 400·500·700 |
-| 넥슨 풋볼고딕 | 한글 제목·본문(쇼핑몰) | 300·700 |
+| Teko | 영문·숫자 제목·본문 | 400·500·700 |
+| Noto Serif KR | 한글 큰 제목 | 500 |
+| IBM Plex Sans KR | 본문(한글) | 400·500 |
 | IBM Plex Mono | 영문 라벨·숫자·금액 | 400·500 |
 | 나눔고딕코딩 | 한글 라벨 | 400 |
 
-저작자·라이선스·원본은 아래 출처 표에 있습니다. 넥슨 풋볼고딕은 수정할 수 없는 글꼴이라 받은 파일 그대로(`apps/shop/src/_app/fonts/football-gothic`) 한글에만 쓰고, 나머지는 Fontsource 패키지(`@fontsource/*`, Google Fonts와 같은 파일과 글자 묶음 조각)를 설치해 빌드에 넣고 같은 사이트에서 제공합니다(외부 글꼴 CDN 없음, 빌드에도 인터넷이 필요 없음). 어드민은 Lexend와 Noto Sans KR을 같은 방식으로 씁니다.
+저작자·라이선스·원본은 아래 출처 표에 있습니다. 모두 Fontsource 패키지(`@fontsource/*`, Google Fonts와 같은 파일과 글자 묶음 조각)를 설치해 빌드에 넣고 같은 사이트에서 제공합니다(외부 글꼴 CDN 없음, 빌드에도 인터넷이 필요 없음). 어드민은 Lexend와 Noto Sans KR을 같은 방식으로 씁니다.
 
 ## 출처
 
@@ -186,7 +187,8 @@ packages/
 |---|---|---|---|
 | 트로피 아이콘 (두 앱의 파비콘·홈 화면 아이콘·머리글 로고) | Slidicon | Flaticon 무료 라이선스(저작자 표기 조건) | [Flaticon "Trophy"](https://www.flaticon.com/free-icon/trophy_3865212) — [Trophy icons created by Slidicon - Flaticon](https://www.flaticon.com/free-icons/trophy) |
 | Teko (영문·숫자 제목·본문) | Indian Type Foundry | SIL OFL 1.1 | [Google Fonts](https://fonts.google.com/specimen/Teko) |
-| 넥슨 풋볼고딕 (한글 제목·본문) | 넥슨코리아 | 무료(웹 임베딩·상업 사용 가능, 수정·판매 금지) | [눈누](https://noonnu.cc/font_page/436) |
+| Noto Serif KR (한글 큰 제목) | Google, Adobe (본명조) | SIL OFL 1.1 | [Google Fonts](https://fonts.google.com/noto/specimen/Noto+Serif+KR) |
+| IBM Plex Sans KR (한글 본문) | Mike Abbink, Bold Monday (IBM) | SIL OFL 1.1 | [Google Fonts](https://fonts.google.com/specimen/IBM+Plex+Sans+KR) |
 | IBM Plex Mono (영문 라벨·금액) | Mike Abbink, Bold Monday (IBM) | SIL OFL 1.1 | [Google Fonts](https://fonts.google.com/specimen/IBM+Plex+Mono) |
 | Nanum Gothic Coding (한글 라벨) | Sandoll Communication (네이버 나눔글꼴) | SIL OFL 1.1 | [Google Fonts](https://fonts.google.com/specimen/Nanum+Gothic+Coding) |
 | Pretendard Bold (공유 이미지) | 길형진 (orioncactus) | SIL OFL 1.1 | [GitHub](https://github.com/orioncactus/pretendard) |
