@@ -3,6 +3,11 @@ import type { ReleaseNote } from "./rss";
 
 export const releaseNotes: ReleaseNote[] = [
   {
+    version: "1.11.3",
+    date: "2026-12-06",
+    summary: "보안: 오버라이드로 minimatch 11.0.10(공유 패턴 캐시의 프로토타입 키 우회, 2026-12-05 경고)으로 올림(개발 도구 경로)",
+  },
+  {
     version: "1.11.2",
     date: "2026-12-06",
     summary:
@@ -55,11 +60,5 @@ export const releaseNotes: ReleaseNote[] = [
     date: "2026-11-28",
     summary:
       "상품 그림 5종을 실제 제품 사진을 보고 실사에 가깝게 새로 그리고, 상품 그림을 여러 구도로 볼 수 있는 기능을 더했습니다(첫 적용: 피닉스 키보드 후면). 다른 상품의 그림은 그대로입니다(모델 키 137개의 렌더 SVG 해시를 이전 main과 비교해 확인). 추가: 그림 5종을 새로 그림 — 삼성 오디세이 OLED G9(19 KB), 허먼밀러 뉴 에어론(31 KB), 소니 NW-WM1ZM2(19 KB), Astell&Kern AK120(22 KB), 피닉스 키보드 텐키리스(앞면 17.5 KB…",
-  },
-  {
-    version: "1.9.2",
-    date: "2026-11-27",
-    summary:
-      "검사를 한 명령으로 모으고, 커버리지·시각 회귀·예산 검사를 더하고, CI를 나눠 시간을 줄였습니다. 화면과 기능은 그대로입니다. 유료 도구는 쓰지 않습니다. 추가: pnpm check(scripts/check.mjs) — 형식·린트·타입·단위 테스트(static) → 빌드(build) → E2E(e2e [shop|admin] [--shard=1/2]) → 번들 크기·Lighthouse(budget). CI도 단계마다 같은 명령을 부릅니다 추가: Vitest 커버리지(v8, @vitest/cov…",
   },
 ];
