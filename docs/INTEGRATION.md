@@ -7,7 +7,7 @@
 | V(`v-setup-planner`)         | 데스크·게이밍 셋업 배치도와 제품 목록을 주고받음                           | 없음(공개 JSON)                                              | 저장소에 든 `vFeed.ts`(생성 파일)로 동작                                      |
 | Neon(Postgres)               | 운영 DB(Vercel Marketplace 연동)                                           | `DATABASE_URL`, `DATABASE_URL_UNPOOLED`(마이그레이션용), `MFG_DATABASE_URL` | 비우거나 닿지 않으면 서버 안 임시 데모 DB(PGlite). `MFG_DEMO_DB=off`면 오류 안내 |
 | Vercel(서버 배포·Cron)       | 서버 배포로 되돌릴 때 배포, 매일 04:00(KST) 데모 초기화 크론                | `CRON_SECRET`                                                | 로컬에서는 크론 없음                                                          |
-| Cloudflare Workers(정적 자산)             | 운영 정적 데모 두 프로젝트(1.11.0부터, `pnpm deploy:demo`)                  | 없음(이 컴퓨터의 `wrangler login`)                           | 로컬은 `scripts/static-demo/serve.mjs`                                        |
+| Cloudflare Workers(정적 자산)             | 운영 정적 데모 두 프로젝트(1.11.0부터, `main` 병합 때 `deploy.yml`)                  | 저장소 시크릿 `CLOUDFLARE_API_TOKEN`·`CLOUDFLARE_ACCOUNT_ID` | 로컬은 `scripts/static-demo/serve.mjs`                                        |
 | Sentry                       | 브라우저 오류·나쁜 Web Vitals 수집(쇼핑몰)                                  | `NEXT_PUBLIC_SENTRY_DSN`                                     | 번들에 넣지 않음                                                              |
 | Auth.js                      | 쇼핑몰 회원 로그인(Credentials + Drizzle 어댑터)                           | `MFG_SESSION_SECRET`                                         | 로컬은 로컬 전용 값                                                           |
 

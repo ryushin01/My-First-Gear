@@ -1,0 +1,53 @@
+name: Deploy
+
+# main에 병합되면 두 앱의 정적 데모를 빌드해 Cloudflare Workers(정적 자산만 있는 Worker)에 올립니다.
+# 쇼핑몰 https://my-first-gear-ryushin01.ryushin01.workers.dev/ · 어드민 https://my-first-gear-admin-ryushin01.ryushin01.workers.dev/
+# 매일 V 카탈로그 동기화(gear-sync.yml)는 GITHUB_TOKEN으로 main에 올려 push 이벤트가 생기지 않으므로 이 워크플로를 직접 부릅니다.
+# 저장소 시크릿 CLOUDFLARE_API_TOKEN(Workers 편집 권한)·CLOUDFLARE_ACCOUNT_ID가 없으면 배포를 건너뜁니다.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+# 배포는 한 번에 하나만, 진행 중인 배포는 끝까지 둠
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Cloudflare Workers
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment:
+      name: production
+      url: https://my-first-gear-ryushin01.ryushin01.workers.dev/
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - name: 시크릿 확인
+        id: secret
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then echo "Cloudflare 시크릿이 없어 배포를 건너뜁니다."; echo "ok=0" >> "$GITHUB_OUTPUT"; else echo "ok=1" >> "$GITHUB_OUTPUT"; fi
+      # 동기화 워크플로가 부를 때도 방금 올린 main을 받는다.
+      - uses: actions/checkout@v7
+        if: steps.secret.outputs.ok == '1'
+        with:
+          ref: main
+      - uses: pnpm/action-setup@v6
+        if: steps.secret.outputs.ok == '1'
+      - uses: actions/setup-node@v7
+        if: steps.secret.outputs.ok == '1'
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - if: steps.secret.outputs.ok == '1'
+        run: pnpm install --frozen-lockfile
+      - name: 빌드·배포
+        if: steps.secret.outputs.ok == '1'
+        run: pnpm build:demo && pnpm deploy:demo

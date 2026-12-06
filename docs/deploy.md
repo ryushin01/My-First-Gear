@@ -15,7 +15,7 @@
 
 V 배치도가 매일 받는 상품 피드는 https://my-first-gear-ryushin01.ryushin01.workers.dev/feed/gear.json (빌드할 때 만든 정적 JSON)입니다.
 
-### 빌드와 배포 (이 컴퓨터에서)
+### 빌드와 배포
 
 ```bash
 pnpm build:demo                       # 두 앱 정적 데모 빌드 → apps/shop/out, apps/admin/out (_headers·_redirects 포함)
@@ -24,7 +24,7 @@ pnpm --filter admin test:e2e:demo
 pnpm deploy:demo                      # 앱마다 wrangler deploy(정적 자산만 있는 Worker)
 ```
 
-- 배포는 `wrangler login`(OAuth)이 된 컴퓨터에서 합니다. 저장소에 Cloudflare 시크릿(`CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`)이 없어 자동 배포 워크플로는 두지 않았습니다. Workers 배포 권한이 있는 토큰을 시크릿으로 넣으면 `main` 푸시 때 `pnpm build:demo`와 `wrangler deploy`를 돌리는 워크플로를 더할 수 있습니다.
+- `main`에 푸시(병합)되면 `.github/workflows/deploy.yml`이 `pnpm build:demo && pnpm deploy:demo`를 돌립니다. 저장소 시크릿 `CLOUDFLARE_API_TOKEN`(Workers 편집 권한)·`CLOUDFLARE_ACCOUNT_ID`를 쓰고, 없으면 건너뜁니다. 손으로 올릴 때는 Actions에서 Deploy를 실행하거나 `wrangler login`(OAuth)이 된 컴퓨터에서 위 명령을 돌립니다.
 - Cloudflare Pages가 아니라 Workers 정적 자산을 쓰는 까닭: 2026-12-06 이 계정의 Pages 프로젝트 수가 한도(20개)에 닿아 새 프로젝트를 만들 수 없었습니다. Workers 정적 자산도 `_headers`·`_redirects`를 그대로 따르고, 정적 파일 요청은 Worker 코드를 거치지 않습니다(`html_handling: auto-trailing-slash`, `not_found_handling: 404-page`).
 - `pnpm dev`·`pnpm build`(서버 빌드)는 그대로입니다. 정적 데모는 `MFG_STATIC_DEMO=1`일 때만 다르게 빌드됩니다.
 
@@ -144,7 +144,7 @@ Worker 코드 없이 정적 자산만 올리므로 요청당 CPU 한도(10ms)와
 4. `pnpm build`
 5. 쇼핑몰 E2E, 어드민 + 쇼핑몰 E2E (실패하면 결과를 아티팩트로 올림)
 
-`.github/workflows/gear-sync.yml`은 매일 03:40(KST) V 배치도의 제품 목록(`https://v-ryushin01.pages.dev/feed/gear.json`)을 받아 `packages/catalog/src/sync/vFeed.ts`를 고칩니다. 바뀌었으면 타입 검사와 카탈로그·DB 시험을 돌린 뒤 ryushin01 이름으로 main에 바로 올립니다. 정적 데모는 자동 배포가 없어 `pnpm build:demo && pnpm deploy:demo`로 다시 올립니다(서버 배포일 때는 Vercel이 그 커밋으로 운영 배포). Actions 탭에서 직접 실행할 수도 있습니다.
+`.github/workflows/gear-sync.yml`은 매일 03:40(KST) V 배치도의 제품 목록(`https://v-ryushin01.pages.dev/feed/gear.json`)을 받아 `packages/catalog/src/sync/vFeed.ts`를 고칩니다. 바뀌었으면 타입 검사와 카탈로그·DB 시험을 돌린 뒤 ryushin01 이름으로 main에 바로 올립니다. 이어서 `deploy.yml`을 불러 정적 데모를 다시 올립니다(`GITHUB_TOKEN`으로 올린 커밋은 push 이벤트를 만들지 않기 때문, 서버 배포일 때는 Vercel이 그 커밋으로 운영 배포). Actions 탭에서 직접 실행할 수도 있습니다.
 
 `.github/workflows/smoke.yml`은 Actions 탭에서 직접 실행하거나(정적 데모 배포 뒤), 서버 배포일 때 Vercel이 운영 배포를 마치고 보내는 `repository_dispatch`(`vercel.deployment.success`) 이벤트에 맞춰(프로젝트 Git 설정에서 저장소 이벤트를 켜 둠), 운영 주소(기본은 Workers 주소)를 대상으로 읽기 전용 스모크 테스트(`apps/shop/smoke`)를 돌립니다. 주요 화면 응답, DB 연결(시드 후기), sitemap·robots·OG 이미지, 크론 거절, 어드민 `noindex`, 두 앱의 보안 헤더를 확인합니다. Actions 탭에서 직접 실행할 수도 있습니다.
 
