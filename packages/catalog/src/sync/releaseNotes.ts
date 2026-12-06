@@ -3,6 +3,12 @@ import type { ReleaseNote } from "./rss";
 
 export const releaseNotes: ReleaseNote[] = [
   {
+    version: "1.11.6",
+    date: "2026-12-07",
+    summary:
+      "변경: 의존성 갱신(Dependabot #66·#67 내용을 ryushin01 커밋으로 반영). turbo 2.11.13, vitest·@vitest/coverage-v8 5.1.1, @sentry/browser 11.17.0, @electric-sql/pglite 0.6.0, @testing-library/jest-dom 8.0.0(vitest 5 지원, 이 저장소는 이미 vitest 5) 외 4개",
+  },
+  {
     version: "1.11.5",
     date: "2026-12-07",
     summary:
@@ -54,11 +60,5 @@ export const releaseNotes: ReleaseNote[] = [
     date: "2026-12-05",
     summary:
       "개발 도구와 문서만 바뀝니다. 화면과 기능은 그대로입니다(어드민 CSS의 형식 정리는 아래 참고). 추가: 커밋 전 검사 — husky + lint-staged(lint-staged.config.mjs). 바뀐 파일에 Prettier, TS·JS 파일에는 소속 앱의 ESLint(--fix, 경고 0), CSS에는 Stylelint(--fix)를 돌립니다. prepare로 설치하며 CI·.git이 없는 곳에서도 실패하지 않습니다 추가: Stylelint(stylelint-config-standar…",
-  },
-  {
-    version: "1.10.2",
-    date: "2026-12-05",
-    summary:
-      "개발·빌드 도구가 끌어오던 하위 의존성의 보안 취약점을 고쳤습니다. 화면과 기능은 그대로입니다. 수정: pnpm-workspace.yaml에 overrides를 더해 하위 의존성을 고쳐진 버전으로 올렸습니다 — cross-spawn 7.0.6 → 7.1.2(GHSA-ghv9-86vm-4v8m·GHSA-m6qr-m48x-3xhh), minimatch 10.2.6 → 11.0.8(GHSA-g3hv-75wg-m249·GHSA-c859-jr93-m5j4), glob 14.0.4 → 14.0.7(GHSA…",
   },
 ];

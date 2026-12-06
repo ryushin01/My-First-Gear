@@ -1,5 +1,9 @@
 # 버전 기록
 
+## 1.11.6 - 2026-12-07
+
+- 변경: 의존성 갱신(Dependabot #66·#67 내용을 ryushin01 커밋으로 반영). turbo 2.11.13, vitest·@vitest/coverage-v8 5.1.1, @sentry/browser 11.17.0, @electric-sql/pglite 0.6.0, @testing-library/jest-dom 8.0.0(vitest 5 지원, 이 저장소는 이미 vitest 5) 외 4개
+
 ## 1.11.5 - 2026-12-07
 
 - 수정: 쇼핑몰 제품 상세의 제품명 줄 간격을 `leading-[0.95]`에서 `leading-[1.2]`로 늘려 두 줄로 접힐 때 글자가 겹치지 않게 함
