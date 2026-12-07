@@ -17,8 +17,8 @@ type ShareUndoOptions<T> = {
   parse: (value: unknown) => T | null;
   // 비어 있는 값이면 남길 필요가 없다
   isEmpty: (value: T) => boolean;
-  same: (a: T, b: T) => boolean;
   // 공유 값과 지금 값이 같으면 바꾸지 않는다
+  same: (a: T, b: T) => boolean;
 };
 
 /**

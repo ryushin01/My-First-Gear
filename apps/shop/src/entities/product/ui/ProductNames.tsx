@@ -2,8 +2,8 @@
 import type { ComponentProps } from "react";
 // 상품 타입
 import type { Product } from "@mfg/catalog";
-/** 브랜드 이름. 한글 브랜드는 영문 표기를 함께 적는다(영어 병기). */
 
+/** 브랜드 이름. 한글 브랜드는 영문 표기를 함께 적는다(영어 병기). */
 export function BrandName({ product }: { product: Pick<Product, "brand" | "brandEn"> }) {
   // 브랜드 이름과
   return (

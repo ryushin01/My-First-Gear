@@ -84,11 +84,10 @@ describe("Auth.js 전환 마이그레이션", () => {
     // 이메일로 회원을 찾으면 Auth.js 회원 id(authId)로 나온다.
     const found = await adapter.getUserByEmail?.("old@example.com");
     expect(found).toMatchObject({ id: old?.authId, name: "예전회원", email: "old@example.com" });
-    // 세션은 auth_id를 가리키고, 회원을 지우면 함께 지워진다.
 
+    // 세션은 auth_id를 가리키고, 회원을 지우면 함께 지워진다.
     await db.insert(schema.authSessions).values({ sessionToken: "t1", userId: old?.authId ?? "", expires: new Date(Date.now() + 60_000) });
     await db.delete(schema.users).where(eq(schema.users.email, "old@example.com"));
     expect(await db.select().from(schema.authSessions)).toHaveLength(0);
-    // 마이그레이션이 느릴 수 있어 시간 제한을 60초로 늘린다.
-  }, 60_000);
+  }, 60_000); // 마이그레이션이 느릴 수 있어 시간 제한을 60초로 늘린다.
 });

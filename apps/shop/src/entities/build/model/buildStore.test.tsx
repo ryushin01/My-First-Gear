@@ -3,8 +3,8 @@ import { act, render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { products } from "@mfg/catalog";
 import { clearPart, resetBuild, selectPart, toBuild, toggleService, useBuildState } from "./build";
-/** 견적 상태를 글자로 보여 주는 시험용 컴포넌트 */
 
+/** 견적 상태를 글자로 보여 주는 시험용 컴포넌트 */
 function Build() {
   const state = useBuildState();
   return <p>견적: {JSON.stringify(state)}</p>;

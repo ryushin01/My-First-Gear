@@ -4,8 +4,8 @@ import type { Db } from "./client";
 import { seedMerch } from "./merch";
 import { consultRequests, loginAttempts, orders, productMerch, questions, reviews, users } from "./schema";
 import { SEED_MEMBERS, SEED_QUESTIONS, SEED_REVIEWS } from "./seed";
-/** 데모 데이터를 처음 상태로 되돌린다. 주문, 상담, 회원(과 그 후기·문의·찜·견적)을 지우고 판매 정보와 시드 회원·후기·질문을 다시 넣는다. */
 
+/** 데모 데이터를 처음 상태로 되돌린다. 주문, 상담, 회원(과 그 후기·문의·찜·견적)을 지우고 판매 정보와 시드 회원·후기·질문을 다시 넣는다. */
 export async function resetDemoData(db: Db) {
   // 트랜잭션: 중간에 실패하면 전부 되돌려 반쯤 지워진 상태가 남지 않는다.
   await db.transaction(async (tx) => {

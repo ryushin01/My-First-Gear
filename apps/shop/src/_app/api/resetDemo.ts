@@ -20,13 +20,13 @@ function authorized(request: Request) {
   const expected = Buffer.from(`Bearer ${secret}`);
   return given.length === expected.length && timingSafeEqual(given, expected);
 }
+
 /**
  * Vercel Cron이 매일 04:00(KST)에 부른다 (apps/shop/vercel.json).
  * 1. 만료된 세션과 하루 지난 시도 기록을 지운다(항상).
  * 2. 데모 초기화: 주문·상담·회원을 지우고 판매 정보와 데모 회원·후기·질문을 시드 값으로 되돌린 뒤 캐시를 비운다.
  * 실제 서비스로 운영할 때는 MFG_DEMO_RESET=off로 끄고 정리만 한다.
  */
-
 export async function GET(request: Request) {
   // 비밀값이 맞지 않으면 401
   if (!authorized(request)) return Response.json({ ok: false }, { status: 401 });

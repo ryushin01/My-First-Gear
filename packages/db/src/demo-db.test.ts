@@ -7,8 +7,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { DEMO_MEMBER } from "./seed";
 // 회원 표
 import { users } from "./schema";
-/** 연결 문자열·데모 설정은 모듈을 처음 읽을 때가 아니라 부를 때 읽지만, 연결 풀은 모듈에 기억하므로 경우마다 새로 읽는다. */
 
+/** 연결 문자열·데모 설정은 모듈을 처음 읽을 때가 아니라 부를 때 읽지만, 연결 풀은 모듈에 기억하므로 경우마다 새로 읽는다. */
 async function loadClient() {
   // 기억해 둔 모듈을 비워 client를 처음부터 다시 읽는다.
   vi.resetModules();
@@ -51,8 +51,7 @@ describe("데모 DB(.env 없음, DB 끊김)", () => {
     const count = await db.transaction(async (tx) => (await tx.select().from(users)).length);
     // 시드 회원이 3명 이상 있다.
     expect(count).toBeGreaterThanOrEqual(3);
-    // 데모 DB를 띄우는 데 시간이 걸려 60초까지 기다린다.
-  }, 60_000);
+  }, 60_000); // 데모 DB를 띄우는 데 시간이 걸려 60초까지 기다린다.
 
   // 연결 문자열이 있어도 DB에 닿지 않으면 데모 DB로 바꾸고 그 사실을 알린다.
   it("연결 문자열이 있어도 DB에 닿지 않으면 데모 DB로 바꾸고 그 사실을 알린다", async () => {

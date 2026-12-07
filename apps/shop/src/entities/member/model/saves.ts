@@ -8,8 +8,8 @@ export type MemberSaver = {
   schedule(): void;
   // 남은 저장을 바로 보내고 끝날 때까지 기다린다(보내는 사이 또 바뀐 것까지). 다 보냈거나 보낼 것이 없으면 true, save가 던지면 false
   flush(): Promise<boolean>;
-  cancel(): void;
   // 남은 저장을 버린다. 서버 세션이 끝나 더 저장할 곳이 없을 때 쓴다.
+  cancel(): void;
 };
 
 /** save가 던지면(네트워크 끊김, 서버 오류) 실패로 보고, 다음 저장 때 다시 보낸다. */

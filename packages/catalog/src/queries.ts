@@ -64,45 +64,44 @@ export function listProducts(query: ProductQuery = {}, source: Product[] = produ
       .filter((p) => !query.inStockOnly || p.stock > 0)
       .toSorted(comparators[query.sort ?? "recommended"])
   );
-  // slug로 상품 하나를 찾는다(상세 화면).
 }
 
+// slug로 상품 하나를 찾는다(상세 화면).
 export function getProductBySlug(slug: string, source: Product[] = products): Product | undefined {
   return source.find((p) => p.slug === slug);
-  // id로 상품 하나를 찾는다(장바구니·주문).
 }
 
+// id로 상품 하나를 찾는다(장바구니·주문).
 export function getProductById(id: string, source: Product[] = products): Product | undefined {
   return source.find((p) => p.id === id);
-  // 홈 캐러셀에 싣는 추천 상품.
 }
 
+// 홈 캐러셀에 싣는 추천 상품.
 export function featuredProducts(source: Product[] = products): Product[] {
   return source.filter((p) => p.featured);
-  // 목록의 브랜드 이름을 겹치지 않게 모아 한국어 가나다순으로 정렬한다.
 }
 
+// 목록의 브랜드 이름을 겹치지 않게 모아 한국어 가나다순으로 정렬한다.
 export function brandsOf(list: Product[]): string[] {
   return [...new Set(list.map((p) => p.brand))].sort((a, b) => a.localeCompare(b, "ko"));
-  // 같은 카테고리에서 다음 상품. 마지막이면 처음으로 돌아간다("Next tape").
 }
 
+// 같은 카테고리에서 다음 상품. 마지막이면 처음으로 돌아간다("Next tape").
 export function nextInCategory(product: Product, source: Product[] = products): Product {
   // % 연산으로 끝에서 처음으로 돈다.
   const list = listProducts({ categoryId: product.categoryId }, source);
   const index = list.findIndex((p) => p.id === product.id);
   return list[(index + 1) % list.length];
-  // 숫자를 1,234,567처럼 쉼표로 끊어 주는 포맷터. 만들기가 비싸므로 한 번만 만든다.
 }
 
-/** 가격 표기: 1,234,000원 */
+/** 가격 표기: 1,234,000원. 숫자를 쉼표로 끊어 주는 포맷터는 만들기가 비싸므로 한 번만 만든다. */
 const won = new Intl.NumberFormat("ko-KR");
 
 export function formatPrice(value: number): string {
   return `${won.format(value)}원`;
-  // 할인율(%). 정가가 없거나 판매가보다 낮지 않으면 null.
 }
 
+// 할인율(%). 정가가 없거나 판매가보다 낮지 않으면 null.
 export function discountRate(product: Product): number | null {
   if (!product.listPrice || product.listPrice <= product.price) return null;
   return Math.round((1 - product.price / product.listPrice) * 100);

@@ -14,11 +14,11 @@ export const notFoundMetadata: Metadata = { title: { absolute: `${NOT_FOUND_TITL
 
 /** 보조 링크 모양 */
 const linkClass = "inline-flex min-h-11 items-center rounded-md border border-white/30 px-5 hover:border-white";
+
 /**
  * 없는 주소·상품·카테고리 화면. Next가 noindex를 붙인다.
  * 없는 상품·카테고리는 부분 프리렌더가 껍데기를 먼저 보내 상태 코드는 200이지만, 화면과 noindex는 같다.
  */
-
 export function NotFoundScreen() {
   return (
     // 화면 틀 이름은 "NO SIGNAL"

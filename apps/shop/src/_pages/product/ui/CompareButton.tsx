@@ -7,8 +7,8 @@ import Link from "next/link";
 import { useState } from "react";
 // 비교 목록 최대 개수, 담기·빼기 함수, 목록 훅
 import { COMPARE_MAX, toggleCompare, useCompareList } from "@/entities/product";
-/** 비교 목록에 담기 (상태는 aria-pressed로 알린다) */
 
+/** 비교 목록에 담기 (상태는 aria-pressed로 알린다) */
 export function CompareButton({ slug, name }: { slug: string; name: string }) {
   // 지금 비교 목록(상품 slug 목록)
   const list = useCompareList();

@@ -57,8 +57,8 @@ export function summarizeCart(cart: CartLine[], catalog: Product[]) {
   // 합계와 조립 서비스 포함 여부까지 함께 돌려준다.
   return { lines, subtotal, shipping, total: subtotal + shipping, hasAssembly: lines.some((l) => l.id === "svc-assembly") };
 }
-/** 장바구니를 상품 정보와 금액까지 풀어서 돌려준다. */
 
+/** 장바구니를 상품 정보와 금액까지 풀어서 돌려준다. */
 export function useCartSummary() {
   return summarizeCart(useCart(), useCatalog());
 }

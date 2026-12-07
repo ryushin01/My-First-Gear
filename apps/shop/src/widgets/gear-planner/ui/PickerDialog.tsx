@@ -12,11 +12,11 @@ type PickerDialogProps = {
   onClose: () => void;
   children: ReactNode;
 };
+
 /**
  * 상품 고르기 대화상자의 틀. 네이티브 dialog를 써서 초점 가두기와 Esc 닫기를 브라우저에 맡긴다.
  * 닫힌 뒤에도 그려 두어야 브라우저가 열기 전 버튼으로 초점을 돌려준다.
  */
-
 export function PickerDialog({ open, title, onClose, children }: PickerDialogProps) {
   // dialog 요소
   const ref = useRef<HTMLDialogElement>(null);

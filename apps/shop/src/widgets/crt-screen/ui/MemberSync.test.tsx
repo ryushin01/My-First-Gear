@@ -16,8 +16,8 @@ vi.mock("@/features/restock-alert", () => ({ applyRestockedCount: vi.fn(), nextR
 
 /** 이 기기 값의 주인 표식을 저장하는 키 */
 const OWNER_KEY = "mfg:member-owner";
-/** 동기화 상태(불러온 회원, 마지막 확인 시각)가 모듈에 남으므로 테스트마다 새로 불러온다. */
 
+/** 동기화 상태(불러온 회원, 마지막 확인 시각)가 모듈에 남으므로 테스트마다 새로 불러온다. */
 async function load() {
   vi.resetModules();
   const [{ MemberSync }, member, cart] = await Promise.all([import("./MemberSync"), import("@/entities/member"), import("@/entities/cart")]);
@@ -56,13 +56,13 @@ describe("MemberSync", () => {
     expect(window.localStorage.getItem(OWNER_KEY)).toBe("tag-a");
     addToCart("p-ssd-001");
     cleanup();
-    // 1분 안에 다른 화면으로 옮기면 다시 확인하지 않는다
 
+    // 1분 안에 다른 화면으로 옮기면 다시 확인하지 않는다
     render(<MemberSync />);
     cleanup();
     expect(actions.checkMemberSessionAction).not.toHaveBeenCalled();
-    // 1분이 지나 옮기면 불러오기는 건너뛰되 세션은 확인한다
 
+    // 1분이 지나 옮기면 불러오기는 건너뛰되 세션은 확인한다
     vi.setSystemTime(Date.now() + 61_000);
     // 서버 세션이 끝난 것으로 답하게 하고
     actions.checkMemberSessionAction.mockResolvedValue("signed-out");
@@ -153,8 +153,8 @@ describe("MemberSync", () => {
     // 회원 A의 저장이 나갔고 응답을 기다린다
     await vi.advanceTimersByTimeAsync(800);
     expect(actions.saveMemberCartAction).toHaveBeenCalledWith("tag-a", []);
-    // 다른 탭에서 회원 B로 로그인했다
 
+    // 다른 탭에서 회원 B로 로그인했다
     document.cookie = "mfg_member=member-b; path=/";
     actions.loadMemberStateAction.mockResolvedValue({ owner: "tag-b", cart: [], build: null });
     await act(async () => notifyMemberChanged());
@@ -197,8 +197,8 @@ describe("MemberSync", () => {
     actions.loadMemberStateAction.mockImplementationOnce(() => new Promise((resolve) => (finishA = resolve)));
     // 회원 A를 불러오는 중
     render(<MemberSync />);
-    // 다른 탭에서 회원 B로 로그인했고, B를 먼저 불러와 합쳤다
 
+    // 다른 탭에서 회원 B로 로그인했고, B를 먼저 불러와 합쳤다
     document.cookie = "mfg_member=member-b; path=/";
     actions.loadMemberStateAction.mockResolvedValueOnce({ owner: "tag-b", cart: [{ productId: "p-gpu-001", quantity: 1 }], build: null });
     await act(async () => notifyMemberChanged());

@@ -1,8 +1,8 @@
 // 후기·질문 목록의 정적 데모판(*.demo.tsx)
 // 브라우저에서 도는 클라이언트 컴포넌트
 "use client";
-// 정적 데모 빌드: 후기·질문은 브라우저 DB에 있으므로 원래 목록(CommunityLists.tsx)을 브라우저에서 돌려 그린다.
 
+// 정적 데모 빌드: 후기·질문은 브라우저 DB에 있으므로 원래 목록(CommunityLists.tsx)을 브라우저에서 돌려 그린다.
 // 서버 컴포넌트를 브라우저에서 그리는 훅
 import { useClientRender } from "@mfg/hooks";
 // 원래 목록 컴포넌트

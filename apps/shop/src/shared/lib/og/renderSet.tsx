@@ -18,8 +18,8 @@ type SetImage = {
   // 총액
   total: number;
 };
-/** PC 견적·데스크 셋업 공유 이미지: 칸마다 상품 그림과 이름, 아래에 총액 (1200×630) */
 
+/** PC 견적·데스크 셋업 공유 이미지: 칸마다 상품 그림과 이름, 아래에 총액 (1200×630) */
 export function renderSet({ label, rows, note, total }: SetImage) {
   // 공유 이미지 틀 안에 그린다.
   return renderOg(

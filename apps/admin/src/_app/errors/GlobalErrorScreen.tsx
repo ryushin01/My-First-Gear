@@ -6,8 +6,8 @@
 import { useEffect } from "react";
 // 레이아웃이 없으니 Bulma 스타일을 직접 가져온다.
 import "bulma/css/bulma.min.css";
-/** 루트 레이아웃까지 실패했을 때의 화면(global-error.tsx). 레이아웃을 대신하므로 html·body를 직접 둔다. */
 
+/** 루트 레이아웃까지 실패했을 때의 화면(global-error.tsx). 레이아웃을 대신하므로 html·body를 직접 둔다. */
 export function GlobalErrorScreen({ error, retry }: { error: unknown; retry: () => void }) {
   useEffect(() => {
     // 오류를 콘솔에 남긴다.

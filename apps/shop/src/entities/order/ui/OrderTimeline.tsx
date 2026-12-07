@@ -5,11 +5,11 @@ import { orderStatusLabel, type OrderStatus } from "../model/types";
 const FLOW: OrderStatus[] = ["paid", "preparing", "assembling", "shipped", "delivered"];
 /** 한국 표준시 짧은 날짜·시간 형식 */
 const time = new Intl.DateTimeFormat("ko-KR", { dateStyle: "short", timeStyle: "short", timeZone: "Asia/Seoul" });
+
 /**
  * 주문 단계 타임라인. 지나온 단계는 시각과 함께, 남은 단계는 흐리게 보여 준다.
  * 조립 서비스가 없는 주문은 조립 단계를 건너뛴다.
  */
-
 export function OrderTimeline({ events, assembly }: { events: { status: OrderStatus; createdAt: string | Date }[]; assembly: boolean }) {
   // 상태별로 도달한 시각을 모으고
   const reached = new Map(events.map((e) => [e.status, e.createdAt]));

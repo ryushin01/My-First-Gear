@@ -14,8 +14,8 @@ export const ogContentType = "image/png";
 export function generateOgParams() {
   return products.map((p) => ({ slug: p.slug }));
 }
-/** 상품 공유 이미지: 직접 그린 상품 그림과 이름, 가격 (가격은 코드 기본값) */
 
+/** 상품 공유 이미지: 직접 그린 상품 그림과 이름, 가격 (가격은 코드 기본값) */
 export async function ProductOgImage({ params }: { params: Promise<{ slug: string }> }) {
   // 주소의 slug로 상품을 찾고
   const product = getProductBySlug((await params).slug);

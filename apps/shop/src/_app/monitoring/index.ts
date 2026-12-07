@@ -6,22 +6,22 @@ type SentryModule = typeof import("./sentry");
 
 /** Sentry 전송 주소(DSN). 없으면 모니터링 전송을 하지 않는다. */
 const dsn = process.env.NEXT_PUBLIC_SENTRY_DSN;
+
 /** Sentry를 받기 전에 모아 둘 오류 수. 오류가 반복돼도 메모리를 계속 쓰지 않게 한다. */
-
 const MAX_EARLY_ERRORS = 20;
-/** 방문 기록(세션), 이동·클릭 기록(브레드크럼), 콘솔 기록은 모으지 않습니다. */
 
+/** 방문 기록(세션), 이동·클릭 기록(브레드크럼), 콘솔 기록은 모으지 않습니다. */
 const OFF_INTEGRATIONS = new Set(["BrowserSession", "Breadcrumbs", "Console"]);
 
 /** 받아 온 Sentry(없으면 undefined) */
 let sentry: Promise<SentryModule | undefined> | undefined;
+
 /**
  * 브라우저의 오류·성능 모니터링을 켭니다. `instrumentation-client.ts`가 화면을 그리기 전에 부릅니다.
  * 첫 화면을 무겁게 하지 않도록 Sentry와 web-vitals는 나중에 따로 받습니다.
  * - NEXT_PUBLIC_SENTRY_DSN이 있으면 처리하지 못한 오류와 나쁜(poor) Web Vitals를 Sentry로 보냅니다.
  * - 없으면 Sentry를 번들에 넣지 않고, 개발 모드에서만 Web Vitals를 콘솔에 찍습니다.
  */
-
 export function initMonitoring() {
   // 서버에서는 하지 않는다.
   if (typeof window === "undefined") return;
@@ -71,8 +71,8 @@ export function initMonitoring() {
               // Error가 아닌 일반 객체로 거부된 Promise는 그 필드 값(이메일·토큰 등)이 여기에 담깁니다.
               delete event.extra.arguments;
               delete event.extra.__serialized__;
-              // 주소의 # 뒤(로그인 토큰 등)는 보내지 않습니다.
             }
+            // 주소의 # 뒤(로그인 토큰 등)는 보내지 않습니다.
             if (event.request?.url) event.request.url = event.request.url.split("#")[0];
             return event;
           },
@@ -82,15 +82,15 @@ export function initMonitoring() {
         // 모아 둔 오류를 "처리되지 않은 오류"로 보낸다.
         for (const { error, type } of early.splice(0)) captureUnhandled(Sentry, error, type);
         return Sentry;
-        // Sentry를 받지 못해도 앱은 그대로 돕니다.
       })
       .catch(() => {
+        // Sentry를 받지 못해도 앱은 그대로 돕니다.
         stopBuffering();
         return undefined;
       });
   }
-  // 보낼 곳도 찍을 곳도 없으면(DSN 없는 배포) 지표 관찰기를 달지 않습니다.
 
+  // 보낼 곳도 찍을 곳도 없으면(DSN 없는 배포) 지표 관찰기를 달지 않습니다.
   if (!dsn && process.env.NODE_ENV !== "development") return;
 
   // 성능 지표 라이브러리를 나중에 받아
@@ -98,8 +98,8 @@ export function initMonitoring() {
     .then(({ onCLS, onINP, onLCP, onFCP, onTTFB }) => {
       // 다섯 지표(CLS·INP·LCP·FCP·TTFB)를 보고 함수에 연결한다.
       for (const subscribe of [onCLS, onINP, onLCP, onFCP, onTTFB]) subscribe(reportMetric);
-      // 지표를 받지 못해도 앱은 그대로 돕니다.
     })
+    // 지표를 받지 못해도 앱은 그대로 돕니다.
     .catch(() => undefined);
 }
 
@@ -122,17 +122,17 @@ export function reportMetric(metric: Metric) {
     }),
   );
 }
-/** 오류 경계(error.tsx)에서 잡은 오류를 보냅니다. */
 
+/** 오류 경계(error.tsx)에서 잡은 오류를 보냅니다. */
 export function reportError(error: unknown) {
   if (!sentry) return;
   void sentry.then((Sentry) => Sentry?.captureException(error));
 }
+
 /**
  * 전역 오류 처리기가 잡은 것처럼 "처리되지 않은 오류"로 표시해 보냅니다.
  * captureException은 기본으로 handled: true를 붙이므로 이벤트 처리기에서 바꿉니다.
  */
-
 function captureUnhandled(Sentry: SentryModule, error: unknown, type: string) {
   Sentry.withScope((scope) => {
     // 이벤트의 오류 종류를 처리되지 않은 것(handled: false)으로 바꾼다.
@@ -143,12 +143,12 @@ function captureUnhandled(Sentry: SentryModule, error: unknown, type: string) {
     Sentry.captureException(error);
   });
 }
+
 /**
  * 페이지를 다 받은 뒤(load) 브라우저가 한가할 때 풀립니다. 첫 화면을 그리는 동안 Sentry를 받느라 대역폭을 나눠 쓰지 않게 합니다.
  * requestIdleCallback이 없는 브라우저(Safari 등)는 바로 다음 차례에 풉니다. 그 사이 오류는 위의 버퍼가 모읍니다.
  * load가 10초 안에 오지 않으면 그때 바로 받기 시작합니다.
  */
-
 function afterFirstPaint(): Promise<void> {
   return new Promise((resolve) => {
     // 한가할 때(최대 3초 뒤)까지 기다리고, 지원하지 않으면 다음 차례에 푼다.

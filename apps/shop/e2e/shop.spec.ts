@@ -68,8 +68,8 @@ test("장바구니에 담고 모의 결제 후 주문을 조회한다", async ({
   await page.getByLabel("수량").fill("2");
   await expect(page.getByText(`${(unit * 2).toLocaleString("ko-KR")}원`).first()).toBeVisible();
   await page.getByRole("link", { name: "주문하기" }).click();
-  // 빈 칸으로 제출하면 오류 요약에 초점이 간다
 
+  // 빈 칸으로 제출하면 오류 요약에 초점이 간다
   await page.getByRole("button", { name: /결제하기/ }).click();
   await expect(page.locator(".error-summary:visible")).toBeFocused();
   await expect(page.getByLabel("받는 분")).toHaveAttribute("aria-invalid", "true");

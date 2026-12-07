@@ -3,8 +3,8 @@ import { getProductById, type PartKind } from "@mfg/catalog";
 
 /** 주소에 담을 수 있는 견적 모양(부품 종류별 상품 id, 서비스 id 목록) */
 export type EncodableBuild = { parts: Partial<Record<PartKind, string>>; services: string[] };
-/** 공유 주소에 담을 문자열. 예: cpu:p-cpu-001,gpu:p-gpu-001|svc-assembly,svc-os */
 
+/** 공유 주소에 담을 문자열. 예: cpu:p-cpu-001,gpu:p-gpu-001|svc-assembly,svc-os */
 export function encodeBuild(state: EncodableBuild): string {
   // "종류:상품 id"를 쉼표로 잇고
   const parts = Object.entries(state.parts)

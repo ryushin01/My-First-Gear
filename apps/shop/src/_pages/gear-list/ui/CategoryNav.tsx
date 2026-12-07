@@ -2,8 +2,8 @@
 import Link from "next/link";
 // 분류·그룹 목록과 채널 번호, 분류 id 타입
 import { categories, categoryGroups, channelOf, type CategoryId } from "@mfg/catalog";
-/** 카테고리를 그룹별 채널 목록으로 보여준다. */
 
+/** 카테고리를 그룹별 채널 목록으로 보여준다. */
 /** 지금 보는 분류(없으면 전체) */
 export function CategoryNav({ current }: { current?: CategoryId }) {
   return (

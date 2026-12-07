@@ -131,8 +131,8 @@ export const consultRequests = pgTable("consult_requests", {
   status: text("status").$type<ConsultStatus>().notNull().default("new"),
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
 });
-/** 상품 후기. 회원 한 명이 상품마다 하나만 쓴다. */
 
+/** 상품 후기. 회원 한 명이 상품마다 하나만 쓴다. */
 export const reviews = pgTable(
   "reviews",
   {
@@ -149,8 +149,8 @@ export const reviews = pgTable(
   // 회원·상품 조합을 유일하게 하고, 상품별 후기 조회용 인덱스를 둔다.
   (table) => [uniqueIndex("reviews_user_product_idx").on(table.userId, table.productId), index("reviews_product_idx").on(table.productId)],
 );
-/** 상품 Q&A. 답변은 어드민이 단다. */
 
+/** 상품 Q&A. 답변은 어드민이 단다. */
 export const questions = pgTable(
   "questions",
   {
@@ -171,8 +171,8 @@ export const questions = pgTable(
 /** 1:1 문의 분류 값 목록(주문, 배송, 조립, A/S, 기타) */
 export const inquiryCategories = ["order", "delivery", "assembly", "as", "etc"] as const;
 export type InquiryCategory = (typeof inquiryCategories)[number];
-/** 1:1 문의. 작성한 회원과 어드민만 본다. */
 
+/** 1:1 문의. 작성한 회원과 어드민만 본다. */
 export const inquiries = pgTable(
   "inquiries",
   {
@@ -203,8 +203,8 @@ export const wishlists = pgTable(
   // 회원·상품 조합 자체가 기본 키라 같은 상품을 두 번 찜할 수 없다.
   (table) => [primaryKey({ columns: [table.userId, table.productId] })],
 );
-/** 저장한 PC 견적. encoded는 /build?b= 주소에 쓰는 값과 같다. */
 
+/** 저장한 PC 견적. encoded는 /build?b= 주소에 쓰는 값과 같다. */
 export const savedBuilds = pgTable(
   "saved_builds",
   {
@@ -227,8 +227,8 @@ export const usersRelations = relations(users, ({ many }) => ({ orders: many(ord
 export const reviewsRelations = relations(reviews, ({ one }) => ({ user: one(users, { fields: [reviews.userId], references: [users.id] }) }));
 export const questionsRelations = relations(questions, ({ one }) => ({ user: one(users, { fields: [questions.userId], references: [users.id] }) }));
 export const inquiriesRelations = relations(inquiries, ({ one }) => ({ user: one(users, { fields: [inquiries.userId], references: [users.id] }) }));
-/** 회원의 장바구니와 PC 견적. 로그인하면 다른 기기에서도 이어서 쓴다. */
 
+/** 회원의 장바구니와 PC 견적. 로그인하면 다른 기기에서도 이어서 쓴다. */
 /** 장바구니 한 줄: 상품 id와 수량 */
 export type StoredCartLine = { productId: string; quantity: number };
 /** PC 견적: 부품 종류별 상품 id와 선택한 서비스 목록 */
@@ -245,11 +245,11 @@ export const memberStates = pgTable("member_states", {
   build: jsonb("build").$type<StoredBuild | null>(),
   updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
 });
+
 /**
  * 1.8.x까지 쓰던 로그인 세션. 1.9.0부터는 auth_sessions를 쓰고 이 테이블에는 새 행을 넣지 않는다.
  * 배포하는 동안 이전 배포가 계속 읽을 수 있게 이번 버전에서는 남겨 두고(남은 행은 7일 안에 만료되어 정리됨) 다음 버전에서 지운다.
  */
-
 export const sessions = pgTable(
   "sessions",
   {
@@ -262,8 +262,8 @@ export const sessions = pgTable(
   },
   (table) => [index("sessions_user_idx").on(table.userId)],
 );
-/** 시도 기록(로그인·비회원 주문 조회·상담 신청·가입 제한). key는 "member:이메일|IP", "lookup:IP" 같은 문자열의 해시다. */
 
+/** 시도 기록(로그인·비회원 주문 조회·상담 신청·가입 제한). key는 "member:이메일|IP", "lookup:IP" 같은 문자열의 해시다. */
 export const loginAttempts = pgTable(
   "login_attempts",
   {
@@ -276,8 +276,8 @@ export const loginAttempts = pgTable(
   // 같은 key의 최근 기록을 빨리 세려고 (key, 시각) 인덱스를 둔다.
   (table) => [index("login_attempts_key_idx").on(table.key, table.createdAt)],
 );
-/** 재입고 알림 신청 */
 
+/** 재입고 알림 신청 */
 export const restockRequests = pgTable(
   "restock_requests",
   {
@@ -289,8 +289,8 @@ export const restockRequests = pgTable(
   },
   (table) => [primaryKey({ columns: [table.userId, table.productId] })],
 );
-/** 주문 상태 이력 (배송 단계 타임라인) */
 
+/** 주문 상태 이력 (배송 단계 타임라인) */
 export const orderEvents = pgTable(
   "order_events",
   {
@@ -309,13 +309,13 @@ export const orderEvents = pgTable(
 export const orderEventsRelations = relations(orderEvents, ({ one }) => ({
   order: one(orders, { fields: [orderEvents.orderId], references: [orders.id] }),
 }));
+
 /**
  * Auth.js(@auth/drizzle-adapter) 테이블. 열 이름(TS 키)은 어댑터가 정한 이름을 따른다.
  * 비밀번호 로그인(Credentials)은 JWT 세션이라 어댑터가 쓰지 않고, 로그아웃·데모 초기화로 바로 끊을 수 있게
  * 로그인마다 auth_sessions에 행을 하나 두고 JWT에는 그 토큰만 담는다(entities/member/api/auth.ts).
  * 외부 로그인 계정(OAuth). 지금은 공급자를 넣지 않아 비어 있다.
  */
-
 export const authAccounts = pgTable(
   "auth_accounts",
   {
@@ -337,8 +337,8 @@ export const authAccounts = pgTable(
   },
   (table) => [primaryKey({ columns: [table.provider, table.providerAccountId] }), index("auth_accounts_user_idx").on(table.userId)],
 );
-/** 로그인 세션. 행을 지우면 그 세션의 JWT 쿠키는 바로 무효가 된다. */
 
+/** 로그인 세션. 행을 지우면 그 세션의 JWT 쿠키는 바로 무효가 된다. */
 export const authSessions = pgTable(
   "auth_sessions",
   {
@@ -350,8 +350,8 @@ export const authSessions = pgTable(
   },
   (table) => [index("auth_sessions_user_idx").on(table.userId)],
 );
-/** 이메일 인증 토큰(Auth.js). 지금은 메일 발송을 하지 않아 비어 있다. */
 
+/** 이메일 인증 토큰(Auth.js). 지금은 메일 발송을 하지 않아 비어 있다. */
 export const authVerificationTokens = pgTable(
   "auth_verification_tokens",
   {

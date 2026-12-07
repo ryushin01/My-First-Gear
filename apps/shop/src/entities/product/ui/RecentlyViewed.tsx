@@ -11,15 +11,15 @@ import { getProductBySlug } from "@mfg/catalog";
 import { GearArt } from "@mfg/gear-art";
 // 최근 본 상품 목록 읽기·기록 함수
 import { recordRecent, useRecentList } from "../model/lists";
-/** 상품 상세에서 본 상품을 기록한다. 화면에는 아무것도 그리지 않는다. */
 
+/** 상품 상세에서 본 상품을 기록한다. 화면에는 아무것도 그리지 않는다. */
 export function RecordRecentView({ slug }: { slug: string }) {
   // 화면에 나타날 때 기록한다.
   useEffect(() => recordRecent(slug), [slug]);
   return null;
 }
-/** 최근 본 상품. 기록이 없으면 그리지 않는다. */
 
+/** 최근 본 상품. 기록이 없으면 그리지 않는다. */
 export function RecentlyViewed({ exclude, headingLevel = 2 }: { exclude?: string; headingLevel?: 2 | 3 }) {
   // 기록에서 지금 보는 상품을 빼고
   const items = useRecentList()

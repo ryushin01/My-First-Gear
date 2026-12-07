@@ -3,8 +3,8 @@
 
 // 장바구니 수량 훅
 import { useCartCount } from "../model/cart";
-/** 헤더 장바구니 링크 옆 수량. */
 
+/** 헤더 장바구니 링크 옆 수량. */
 export function CartCount() {
   // 담긴 수량
   const count = useCartCount();

@@ -3,11 +3,11 @@
 import { connection } from "next/server";
 // DB 모드 확인
 import { databaseMode } from "@mfg/db";
+
 /**
  * DB 연결 문자열이 없거나(.env 없음) 설정한 DB에 닿지 않아 서버 안 임시 데모 DB(시드 데이터)를 쓰는 동안 알린다.
  * 요청마다 판단하므로 화면을 그릴 때(서버) 읽는다.
  */
-
 export async function DemoDbNotice() {
   // 빌드 때 미리 그리지 않고 요청 때 판단한다.
   await connection();

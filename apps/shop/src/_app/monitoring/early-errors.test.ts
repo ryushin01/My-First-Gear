@@ -121,8 +121,8 @@ it("콘솔·세션·브레드크럼 연동은 끈다", async () => {
   const kept = integrations(["Console", "BrowserSession", "Breadcrumbs", "GlobalHandlers"].map((name) => ({ name })));
   // 오류 처리기(GlobalHandlers)만 남긴다.
   expect(kept.map(({ name }: { name: string }) => name)).toEqual(["GlobalHandlers"]);
-  // 감싼 콜백의 인수는 보내지 않습니다.
 
+  // 감싼 콜백의 인수는 보내지 않습니다.
   const { beforeSend } = sentry.init.mock.calls.at(-1)![0];
   // 보내기 전에 인수와 직렬화된 값을 지우고
   expect(beforeSend({ extra: { arguments: ["secret"], __serialized__: { email: "a@b.c" }, other: 1 } })).toEqual({ extra: { other: 1 } });

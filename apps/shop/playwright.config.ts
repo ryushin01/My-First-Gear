@@ -10,8 +10,8 @@ const PORT = Number(process.env.E2E_PORT ?? 3100);
 const NO_ENV_PORT = Number(process.env.E2E_NO_ENV_PORT ?? 3102);
 /** .env 없음 전용 시험 파일을 가리키는 패턴 */
 const NO_ENV = /no-env\.spec\.ts/;
-// 프로덕션 빌드(next start)를 띄워 검사한다.
 
+// 프로덕션 빌드(next start)를 띄워 검사한다.
 export default defineConfig({
   // 시험 폴더
   testDir: "./e2e",

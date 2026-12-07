@@ -5,11 +5,11 @@
 import { useId, useRef } from "react";
 // 같은 세로 메뉴를 서랍 안에서도 쓴다.
 import { SideNav } from "./SideNav";
+
 /**
  * 좁은 화면의 "Menu" 버튼과 파란 서랍 메뉴.
  * 네이티브 <dialog>의 showModal()이 초점을 안에 가두고, Escape로 닫히며, 닫히면 "Menu" 버튼으로 초점을 돌려준다.
  */
-
 export function MenuDialog() {
   // 대화 상자 요소
   const dialogRef = useRef<HTMLDialogElement>(null);

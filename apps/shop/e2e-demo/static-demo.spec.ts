@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
-// 정적 데모 빌드: 서버 없이 브라우저 DB(PGlite)로 회원·주문·후기가 동작하는지 본다. 처음 DB를 만드는 데 몇 초 걸린다.
 
+// 정적 데모 빌드: 서버 없이 브라우저 DB(PGlite)로 회원·주문·후기가 동작하는지 본다. 처음 DB를 만드는 데 몇 초 걸린다.
 test.describe.configure({ timeout: 90_000 });
 
 // 데모 안내와 정적 피드·보안 헤더가 있다.
@@ -54,8 +54,8 @@ test("데모 회원으로 들어가 후기를 쓰고, 주문하고, 마이페이
   await page.getByLabel("받는 분 이름").fill("김기어");
   await page.getByRole("button", { name: "조회하기" }).click();
   await expect(page.getByText("결제 완료").first()).toBeVisible();
-  // 다시 열어도(새로 고침) 브라우저 DB에 남는다.
 
+  // 다시 열어도(새로 고침) 브라우저 DB에 남는다.
   await page.goto("/my");
   await expect(page.getByRole("rowheader", { name: orderId })).toBeVisible({ timeout: 30_000 });
   // 로그아웃하면 로그인 링크가 다시 보인다.

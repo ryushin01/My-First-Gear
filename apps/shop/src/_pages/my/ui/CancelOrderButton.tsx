@@ -7,11 +7,11 @@ import { useActionState } from "react";
 import { useActionFormLock } from "@/shared/lib";
 // 주문 취소 서버 액션
 import { cancelOrderAction } from "../api/orderActions";
+
 /**
  * 회원 주문 취소. 취소에 성공하면 버튼은 사라지지만 결과 안내는 남도록 항상 그려 둔다.
  * (cancellable이 false여도 컴포넌트를 유지해 상태가 지워지지 않게 한다)
  */
-
 export function CancelOrderButton({ orderId, cancellable }: { orderId: string; cancellable: boolean }) {
   // 액션 결과 상태와 진행 중 여부
   const [state, action, pending] = useActionState(cancelOrderAction, null);

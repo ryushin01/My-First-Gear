@@ -6,25 +6,25 @@ import type { PgDatabase, PgQueryResultHKT } from "drizzle-orm/pg-core";
 import pg from "pg";
 import type { LocalDb } from "./localServer";
 import * as schema from "./schema";
+
 /** 질의 함수가 받는 DB. 서버는 node-postgres, 정적 데모 빌드는 브라우저 PGlite(client.demo.ts)라 드라이버를 가리지 않는 타입을 쓴다. */
-
 export type Db = PgDatabase<PgQueryResultHKT, typeof schema>;
-/** primary: 설정한 DB(Neon, 로컬 PGlite 서버) · demo: 서버 안 임시 데모 DB · none: DB 없음 */
 
+/** primary: 설정한 DB(Neon, 로컬 PGlite 서버) · demo: 서버 안 임시 데모 DB · none: DB 없음 */
 export type DatabaseMode = "primary" | "demo" | "none";
 
 /** 연결 풀은 한 번만 만들어 재사용한다(요청마다 새로 연결하지 않는다). */
 let cached: { db: Db; pool: pg.Pool } | null = null;
-/** 연결 문자열: MFG_DATABASE_URL(로컬·테스트) → DATABASE_URL(Vercel의 Neon 연동이 넣어 주는 값) */
 
+/** 연결 문자열: MFG_DATABASE_URL(로컬·테스트) → DATABASE_URL(Vercel의 Neon 연동이 넣어 주는 값) */
 export function resolveConnectionString(): string | null {
   return process.env.MFG_DATABASE_URL || process.env.DATABASE_URL || null;
 }
+
 /**
  * 데모 DB를 쓸 수 있는지. `MFG_DEMO_DB=off`면 끄고(원래 동작: DB가 없으면 "연결할 수 없음" 안내),
  * 빌드 중에는 띄우지 않는다(정적 화면은 코드의 기본 카탈로그로 만든다).
  */
-
 export function demoDatabaseEnabled(): boolean {
   return process.env.MFG_DEMO_DB !== "off" && process.env.NEXT_PHASE !== "phase-production-build";
 }
@@ -33,8 +33,8 @@ export function demoDatabaseEnabled(): boolean {
 export function hasDatabase(): boolean {
   return resolveConnectionString() !== null || demoDatabaseEnabled();
 }
-/** 데모 DB는 프로세스에 하나만 둔다. 개발 서버가 모듈을 다시 읽어도 같은 DB를 쓰도록 globalThis에 둔다. */
 
+/** 데모 DB는 프로세스에 하나만 둔다. 개발 서버가 모듈을 다시 읽어도 같은 DB를 쓰도록 globalThis에 둔다. */
 type DemoServer = { local: LocalDb; pool: pg.Pool };
 type DemoState = { server: Promise<DemoServer> | null; primaryDownUntil: number };
 declare global {
@@ -44,8 +44,8 @@ function demoState(): DemoState {
   globalThis.__mfgDemoDb ??= { server: null, primaryDownUntil: 0 };
   return globalThis.__mfgDemoDb;
 }
-/** 설정한 DB에 닿지 않으면 이 시간 동안 데모 DB를 쓰고, 지나면 다시 설정한 DB에 접속해 본다. */
 
+/** 설정한 DB에 닿지 않으면 이 시간 동안 데모 DB를 쓰고, 지나면 다시 설정한 DB에 접속해 본다. */
 const RETRY_PRIMARY_MS = 30_000;
 
 /** 지금 어느 DB를 쓰는지. */
@@ -87,13 +87,13 @@ function demoPool(): Promise<pg.Pool> {
   });
   return state.server.then(({ pool }) => pool);
 }
-/** 데모 DB를 쓰는 중이면 미리 띄운다(서버를 켤 때 불러, 첫 요청이 PGlite 시작·마이그레이션을 기다리지 않게). */
 
+/** 데모 DB를 쓰는 중이면 미리 띄운다(서버를 켤 때 불러, 첫 요청이 PGlite 시작·마이그레이션을 기다리지 않게). */
 export async function warmDemoDb(): Promise<void> {
   if (resolveConnectionString() === null && demoDatabaseEnabled()) await demoPool();
 }
-/** 데모 DB를 끈다(테스트용). */
 
+/** 데모 DB를 끈다(테스트용). */
 export async function closeDemoDb() {
   const state = demoState();
   const server = state.server;
@@ -104,8 +104,8 @@ export async function closeDemoDb() {
   await started?.pool.end();
   await started?.local.stop();
 }
-/** 접속 단계의 네트워크 오류(DB에 닿지 않음). 쿼리 오류(문법·제약 조건)는 여기에 들지 않는다. */
 
+/** 접속 단계의 네트워크 오류(DB에 닿지 않음). 쿼리 오류(문법·제약 조건)는 여기에 들지 않는다. */
 const UNREACHABLE_CODES = new Set(["ECONNREFUSED", "ENOTFOUND", "EAI_AGAIN", "ETIMEDOUT", "EHOSTUNREACH", "ENETUNREACH", "ECONNRESET"]);
 /** 오류 코드나 메시지로 "닿지 않음"인지 판별한다. AggregateError는 안의 오류를 하나씩 본다. */
 function isUnreachable(error: unknown): boolean {
@@ -117,11 +117,11 @@ function isUnreachable(error: unknown): boolean {
 
 /** pg-pool의 connect 콜백 모양. */
 type ConnectCallback = (err: Error | undefined, client: pg.PoolClient | undefined, done: (release?: Error | boolean) => void) => void;
+
 /**
  * 설정한 DB에 접속하되, 닿지 않으면(또는 연결 문자열이 없으면) 데모 DB의 연결을 빌려준다.
  * Drizzle은 pool.query와 트랜잭션의 pool.connect를 쓰고, pg-pool의 query도 connect를 거치므로 connect만 바꾼다.
  */
-
 class DemoFallbackPool extends pg.Pool {
   // #primary: 클래스 안에서만 보이는 비공개 필드.
   readonly #primary: boolean;
@@ -176,8 +176,8 @@ export function getDb(): Db {
   cached = { pool, db: drizzle(pool, { schema }) };
   return cached.db;
 }
-/** 테스트에서 연결을 바꿀 때 쓴다. */
 
+/** 테스트에서 연결을 바꿀 때 쓴다. */
 export function createDb(connectionString: string): { db: NodePgDatabase<typeof schema>; close: () => Promise<void> } {
   const pool = new pg.Pool({ connectionString, max: 2 });
   return { db: drizzle(pool, { schema }), close: () => pool.end() };

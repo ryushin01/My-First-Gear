@@ -19,8 +19,8 @@ function setMemberCookie(name: string | null) {
   const value = name === null ? "" : encodeURIComponent(encodeURIComponent(name));
   document.cookie = `${MEMBER_COOKIE}=${value}; path=/; samesite=lax; max-age=${name === null ? 0 : SESSION_MAX_AGE}`;
 }
-/** 이 기기의 장바구니·견적이 어느 회원 것인지 가리는 표식. 데모는 이 브라우저 안에서만 쓰므로 회원 번호로 만든다. */
 
+/** 이 기기의 장바구니·견적이 어느 회원 것인지 가리는 표식. 데모는 이 브라우저 안에서만 쓰므로 회원 번호로 만든다. */
 export function memberTag(userId: number): string {
   return `demo-member-${userId}`;
 }

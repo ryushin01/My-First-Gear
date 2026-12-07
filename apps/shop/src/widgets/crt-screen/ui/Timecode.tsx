@@ -13,8 +13,8 @@ function format(totalSeconds: number) {
   const s = totalSeconds % 60;
   return [h, m, s].map((n) => String(n).padStart(2, "0")).join(":");
 }
-/** 페이지에 머문 시간을 VHS 타임코드처럼 보여준다. 장식이므로 보조기기에는 읽히지 않게 한다. */
 
+/** 페이지에 머문 시간을 VHS 타임코드처럼 보여준다. 장식이므로 보조기기에는 읽히지 않게 한다. */
 export function Timecode() {
   // 흐른 초
   const [seconds, setSeconds] = useState(0);

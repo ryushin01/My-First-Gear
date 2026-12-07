@@ -2,8 +2,8 @@
 import type { NextConfig } from "next";
 // 정적 데모 빌드 설정을 입히는 함수
 import { withStaticDemo } from "../../scripts/static-demo/withStaticDemo.mjs";
-/** 모든 응답에 붙이는 보안 헤더 (쇼핑몰과 같다). 어드민은 검색 엔진에도 노출하지 않는다. */
 
+/** 모든 응답에 붙이는 보안 헤더 (쇼핑몰과 같다). 어드민은 검색 엔진에도 노출하지 않는다. */
 const securityHeaders = [
   // 다른 사이트가 이 화면을 프레임에 넣지 못하게 하고, 기준 주소·객체·폼 제출 대상을 제한한다.
   { key: "Content-Security-Policy", value: "frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'self'" },
@@ -18,8 +18,8 @@ const securityHeaders = [
   // 검색 엔진에 색인하지 않게 한다.
   { key: "X-Robots-Tag", value: "noindex, nofollow" },
 ];
-/** 어드민은 요청마다 DB를 읽는 동적 화면이라 Cache Components를 쓰지 않는다. */
 
+/** 어드민은 요청마다 DB를 읽는 동적 화면이라 Cache Components를 쓰지 않는다. */
 /**
  * Next 설정 본문
  * next dev가 AGENTS.md에 영어 에이전트 안내 블록을 넣지 않게 합니다. 같은 내용은 AGENTS.md에 한국어로 적었습니다.
@@ -40,6 +40,6 @@ const nextConfig: NextConfig = {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
 };
-// MFG_STATIC_DEMO=1이면 서버 없이 Cloudflare Workers(정적 자산)에 올리는 브라우저 데모로 빌드한다(docs/deploy.md).
 
+// MFG_STATIC_DEMO=1이면 서버 없이 Cloudflare Workers(정적 자산)에 올리는 브라우저 데모로 빌드한다(docs/deploy.md).
 export default withStaticDemo(nextConfig);

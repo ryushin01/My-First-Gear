@@ -5,8 +5,8 @@
 import { setEffects, useEffectsOn } from "../model/effects";
 // ON/OFF 표시
 import { SwitchMark } from "./SwitchMark";
-/** 움직이는 효과를 멈추는 토글 (KWCAG 6.2.2 정지). 상태는 aria-pressed로 알린다. */
 
+/** 움직이는 효과를 멈추는 토글 (KWCAG 6.2.2 정지). 상태는 aria-pressed로 알린다. */
 export function FxToggle() {
   // 지금 효과가 켜져 있는지
   const on = useEffectsOn();

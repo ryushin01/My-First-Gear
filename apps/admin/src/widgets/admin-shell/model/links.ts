@@ -8,8 +8,8 @@ export const ADMIN_LINKS = [
   { href: "/inquiries", label: "문의" },
   { href: "/members", label: "회원" },
 ] as const;
-/** 대시보드(/)는 정확히 같을 때만, 나머지는 하위 주소까지 현재 메뉴로 본다. */
 
+/** 대시보드(/)는 정확히 같을 때만, 나머지는 하위 주소까지 현재 메뉴로 본다. */
 export function isCurrentPath(pathname: string, href: string) {
   // /는 모든 주소의 앞부분이라 따로 정확히 비교한다.
   return href === "/" ? pathname === "/" : pathname.startsWith(href);

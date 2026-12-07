@@ -43,10 +43,10 @@ export function searchProducts(query: string, source: Product[] = products): Pro
         // 점수 = 이름·브랜드에 들어간 낱말 수. 이름에 맞는 상품이 위로 온다.
         const name = normalize(`${product.name} ${product.nameEn ?? ""} ${product.brand} ${product.brandEn ?? ""}`);
         return { product, score: terms.filter((term) => name.includes(term)).length };
-        // 타입 가드로 null을 거른다. 이 뒤로 TypeScript가 hit을 null이 아닌 값으로 본다.
       })
-      // 점수가 같으면 많이 팔린 순(salesRank가 작을수록 위). ||는 앞의 차이가 0일 때만 뒤를 쓴다.
+      // 타입 가드로 null을 거른다. 이 뒤로 TypeScript가 hit을 null이 아닌 값으로 본다.
       .filter((hit): hit is { product: Product; score: number } => hit !== null)
+      // 점수가 같으면 많이 팔린 순(salesRank가 작을수록 위). ||는 앞의 차이가 0일 때만 뒤를 쓴다.
       .sort((a, b) => b.score - a.score || a.product.salesRank - b.product.salesRank)
       .map((hit) => hit.product)
   );

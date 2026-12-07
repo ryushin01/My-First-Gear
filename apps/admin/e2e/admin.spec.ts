@@ -45,8 +45,8 @@ test("가격과 노출을 바꾸면 쇼핑몰에 반영된다", async ({ page })
   await page.getByLabel("삼성전자 990 PRO 2TB 정가").fill("");
   await page.getByRole("button", { name: /저장\s*:\s*삼성전자 990 PRO 2TB/ }).click();
   await expect(page.getByText("삼성전자 990 PRO 2TB을(를) 저장했습니다.")).toBeVisible();
-  // 정가가 판매가보다 작으면 거절
 
+  // 정가가 판매가보다 작으면 거절
   await page.getByLabel("WD BLACK SN850X 1TB 정가").fill("1000");
   await page.getByRole("button", { name: /저장\s*:\s*WD BLACK SN850X 1TB/ }).click();
   await expect(page.getByText(/정가는 판매가보다 커야 합니다/)).toBeVisible();
@@ -91,8 +91,8 @@ test("쇼핑몰 주문을 어드민에서 처리한다", async ({ page }) => {
   await shop.getByLabel("받는 분 이름").fill("박데모");
   await shop.getByRole("button", { name: "조회하기" }).click();
   await expect(shop.getByText("배송 중").first()).toBeVisible();
-  // 어드민이 취소하면 재고를 돌려놓고, 취소한 주문은 다시 바꿀 수 없다.
 
+  // 어드민이 취소하면 재고를 돌려놓고, 취소한 주문은 다시 바꿀 수 없다.
   await page.getByLabel(`${orderId} 상태`).selectOption("cancelled");
   await page.getByRole("button", { name: new RegExp(`변경\\s*:\\s*${orderId}`) }).click();
   await expect(page.getByText(`${orderId}을(를) 취소하고 재고를 돌려놓았습니다.`)).toBeVisible();
@@ -144,8 +144,8 @@ test("문의에 답하면 회원 마이페이지와 상품 Q&A에 보인다", as
   await page.getByLabel(`“${title}” 답변`).fill(reply);
   await page.getByLabel(`“${title}” 답변`).locator("xpath=ancestor::form").getByRole("button").click();
   await expect(page.getByText("답변을 등록했습니다.").first()).toBeVisible();
-  // 시드 질문(RTX 5070 Ti 파워)에 답변
 
+  // 시드 질문(RTX 5070 Ti 파워)에 답변
   const seedAnswer = page.getByLabel("이데모님 질문 답변");
   await seedAnswer.fill("750W GOLD 등급이면 충분합니다.");
   // 두 번째 실행에서는 "답변 고치기"
@@ -193,15 +193,15 @@ test("재입고 알림을 신청한 상품이 다시 들어오면 회원 머리�
   await shop.goto(`${SHOP}/product/nintendo-switch-2`);
   await shop.getByRole("button", { name: "재입고 알림 신청" }).click();
   await expect(shop.getByRole("button", { name: "재입고 알림 신청" })).toHaveAttribute("aria-pressed", "true");
-  // 어드민이 재고를 채운다
 
+  // 어드민이 재고를 채운다
   await login(page);
   await page.goto("/products?category=console");
   await page.getByLabel("닌텐도 스위치 2 재고").fill("5");
   await page.getByRole("button", { name: /저장\s*:\s*닌텐도 스위치 2/ }).click();
   await expect(page.getByText("닌텐도 스위치 2을(를) 저장했습니다.")).toBeVisible();
-  // 회원이 쇼핑몰을 다시 열면 머리글에 알리고, 누르면 재입고 목록으로 간다
 
+  // 회원이 쇼핑몰을 다시 열면 머리글에 알리고, 누르면 재입고 목록으로 간다
   const notice = shop.getByRole("navigation", { name: "주요 메뉴" }).getByRole("link", { name: /입고 1/ });
   await expect(async () => {
     await shop.goto(`${SHOP}/`);
@@ -238,8 +238,8 @@ test("세로 메뉴는 지금 화면을 알리고, 좁은 화면의 메뉴 서�
   await drawer.getByRole("link", { name: "회원" }).click();
   await expect(page).toHaveURL(/\/members$/);
   await expect(drawer).toBeHidden();
-  // 세로 메뉴 오른쪽의 원을 누르면 다음 섹션(본문 내용)으로 간다
 
+  // 세로 메뉴 오른쪽의 원을 누르면 다음 섹션(본문 내용)으로 간다
   await page.getByRole("button", { name: /CLICK HERE/ }).click();
   await expect(page.locator(".sk-content")).toBeFocused();
 });
@@ -267,8 +267,8 @@ test("두 앱 모두 보안 헤더를 붙이고 프레임워크를 드러내지 
     expect(headers["x-powered-by"], url).toBeUndefined();
   }
 });
-// DB를 초기화하므로 이 파일의 마지막에 둔다 (workers 1, 순서대로 실행).
 
+// DB를 초기화하므로 이 파일의 마지막에 둔다 (workers 1, 순서대로 실행).
 // 데모 초기화 크론은 비밀 값이 맞을 때만 주문·상담을 지운다.
 test("데모 초기화 크론은 비밀 값이 맞을 때만 주문·상담을 지운다", async ({ page, request }) => {
   // 비밀값 없이 부르면 401이고

@@ -2,11 +2,11 @@
 // 접근성 자동 검사 도구(axe)
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
+
 // 시각 회귀: 주요 화면과 대화상자를 데스크톱·휴대폰에서 찍어 기준 이미지(visual.spec.ts-snapshots/*-linux.png)와 비교합니다.
 // 기준 이미지는 CI(ubuntu)에서 만들어 커밋합니다. 글꼴 렌더링이 OS마다 달라 다른 OS에서는 건너뜁니다.
 // 바꾼 화면이 의도한 것이면 CI 실패 결과물(reports)의 새 이미지를 받아 기준 이미지를 바꿉니다(docs/development.md).
 // 레퍼런스 사이트·다른 서비스의 화면은 찍지 않습니다.
-
 // 리눅스가 아니면 건너뛴다.
 test.skip(process.platform !== "linux", "기준 이미지는 CI(리눅스)에서 만든 것만 씁니다");
 
@@ -22,8 +22,8 @@ async function settle(page: Page) {
   await expect(page.getByRole("heading", { level: 1 }).first()).toBeVisible();
   await page.evaluate(() => document.fonts.ready);
 }
-/** 화면 한 장(첫 화면 크기). 시계처럼 시각에 따라 바뀌는 곳은 가린다. */
 
+/** 화면 한 장(첫 화면 크기). 시계처럼 시각에 따라 바뀌는 곳은 가린다. */
 async function snap(page: Page, name: string) {
   // 기준 이미지와 비교한다(애니메이션·커서 끔, 1%까지 차이 허용).
   await expect(page).toHaveScreenshot(`${name}.png`, {

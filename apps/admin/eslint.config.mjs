@@ -5,8 +5,8 @@ import { defineConfig, globalIgnores } from "eslint/config";
 import nextVitals from "eslint-config-next/core-web-vitals";
 // Next TypeScript 규칙 모음
 import nextTs from "eslint-config-next/typescript";
-/** eslint-config-next가 등록한 jsx-a11y 플러그인을 그대로 쓴다. 플러그인을 다시 등록하면 중복 오류가 난다. */
 
+/** eslint-config-next가 등록한 jsx-a11y 플러그인을 그대로 쓴다. 플러그인을 다시 등록하면 중복 오류가 난다. */
 const jsxA11y = nextVitals.find((config) => config.plugins?.["jsx-a11y"])?.plugins?.["jsx-a11y"];
 
 /** 최종 설정 목록 */

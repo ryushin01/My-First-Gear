@@ -18,11 +18,11 @@ export type BuildState = {
 
 /** 처음 상태: 부품 없음, 조립 서비스만 켜 둠 */
 const EMPTY: BuildState = { parts: {}, services: ["svc-assembly"] };
+
 /**
  * 저장된 견적을 정리한다. 객체가 아니면 null(빈 견적으로 시작), 모르는 칸·문자열이 아닌 값은 뺀다.
  * services가 배열이 아니면 기본(조립 맡기기)으로 둔다.
  */
-
 export function parseBuildState(value: unknown): BuildState | null {
   if (typeof value !== "object" || value === null || Array.isArray(value)) return null;
   const { parts, services } = value as Record<string, unknown>;
@@ -38,11 +38,11 @@ export function parseBuildState(value: unknown): BuildState | null {
   const cleanServices = Array.isArray(services) ? services.filter((s): s is string => typeof s === "string") : EMPTY.services;
   return { parts: cleanParts, services: cleanServices };
 }
+
 /**
  * 견적 내용이 같은지. 칸을 고른 순서·서비스 순서와 상관없이 비교한다.
  * (공유 주소는 고른 순서대로 담기므로, 같은 견적도 주소 문자열은 다를 수 있다)
  */
-
 export function sameBuild(a: BuildState, b: BuildState): boolean {
   // 모든 칸의 상품이 같아야 하고
   if (!buildSlots.every((slot) => a.parts[slot.part] === b.parts[slot.part])) return false;
@@ -63,8 +63,8 @@ const share = createShareUndo(store, "mfg:build:previous", {
   isEmpty: (state) => Object.keys(state.parts).length === 0,
   same: sameBuild,
 });
-/** 공유 주소의 견적으로 바꾼다. 고르던 견적이 다르면 되돌릴 수 있게 남겨 둔다. */
 
+/** 공유 주소의 견적으로 바꾼다. 고르던 견적이 다르면 되돌릴 수 있게 남겨 둔다. */
 export const applySharedBuild = share.apply;
 export const usePreviousBuild = share.usePrevious;
 export const restorePreviousBuild = share.restore;
@@ -101,14 +101,14 @@ export function toggleService(id: string, on: boolean) {
 export function resetBuild() {
   store.set(EMPTY);
 }
-/** 로그아웃용: 고르던 견적과 공유 주소로 덮어쓰기 전 견적까지 지운다(공용 컴퓨터에 회원 견적이 남지 않게). */
 
+/** 로그아웃용: 고르던 견적과 공유 주소로 덮어쓰기 전 견적까지 지운다(공용 컴퓨터에 회원 견적이 남지 않게). */
 export function forgetBuild() {
   resetBuild();
   share.dismiss();
 }
-/** 회원 동기화용: 바뀔 때마다 알림을 받고, 현재 값을 읽는다. */
 
+/** 회원 동기화용: 바뀔 때마다 알림을 받고, 현재 값을 읽는다. */
 export const onBuildChange = (listener: () => void) => store.subscribe(listener);
 export const readBuild = () => store.get();
 

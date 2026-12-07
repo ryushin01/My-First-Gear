@@ -10,8 +10,8 @@ import { ArtTransition } from "./ArtTransition";
 import { PriceTag } from "./PriceTag";
 // 브랜드·영문 이름
 import { BrandName, EnglishName } from "./ProductNames";
-/** 목록용 상품 카드. 카드 전체가 하나의 링크다. */
 
+/** 목록용 상품 카드. 카드 전체가 하나의 링크다. */
 export function ProductCard({ product, headingLevel = 3 }: { product: Product; headingLevel?: 2 | 3 | 4 }) {
   // 제목 단계는 호출하는 곳이 정한다(2~4).
   const Heading = `h${headingLevel}` as const;

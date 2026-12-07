@@ -16,8 +16,8 @@ import { createLocalStore, parseStringList } from "@/shared/lib";
 
 /** 최근 검색어 저장소 */
 const recentTerms = createLocalStore<string[]>("mfg:search", [], parseStringList);
-/** 검색 상자와 결과. 검색어는 주소(?q=)에 담아 새로고침·공유해도 유지한다. */
 
+/** 검색 상자와 결과. 검색어는 주소(?q=)에 담아 새로고침·공유해도 유지한다. */
 export function SearchResults() {
   // 주소의 검색어(80자까지)
   const query = (useSearchParams().get("q") ?? "").slice(0, 80);

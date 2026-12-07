@@ -14,11 +14,11 @@ export class AuthError extends Error {}
 
 /** 해시 길이(바이트). */
 const KEY_LENGTH = 32;
+
 /**
  * scrypt를 비동기로 돌린다. 동기 버전(scryptSync)은 해시하는 동안 이벤트 루프를 막아,
  * 한 인스턴스가 여러 요청을 함께 처리할 때 다른 요청까지 멈춘다.
  */
-
 function scryptAsync(password: string, salt: string, length: number): Promise<Buffer> {
   return new Promise((resolve, reject) => scrypt(password, salt, length, (error, key) => (error ? reject(error) : resolve(key))));
 }
@@ -37,8 +37,8 @@ export async function verifyPassword(password: string, stored: string): Promise<
   // timingSafeEqual: 비교 시간이 일치한 글자 수에 따라 달라지지 않게 하는 비교(시간차 공격 방지).
   return actual.length === expected.length && timingSafeEqual(actual, expected);
 }
-/** 없는 이메일에도 같은 비용을 들이려고 검사하는 가짜 해시. 어떤 비밀번호와도 맞지 않는다. */
 
+/** 없는 이메일에도 같은 비용을 들이려고 검사하는 가짜 해시. 어떤 비밀번호와도 맞지 않는다. */
 const ABSENT_USER_HASH = `scrypt$absent-user-salt$${"A".repeat(43)}`;
 
 /** 행에서 공개해도 되는 필드만 남긴다. */

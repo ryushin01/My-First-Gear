@@ -107,8 +107,8 @@ export function checkSetup(setup: Setup): SetupIssue[] {
         slots: ["monitor", "monitor-arm"],
         message: `모니터암은 ${arm.maxInch}인치까지 받칩니다. 모니터는 ${monitor.inch}인치입니다.`,
       });
-      // 무게를 알 때만, 받침 범위를 벗어나면 오류.
     } else if (monitor.weightKg !== undefined && (monitor.weightKg > arm.maxKg || monitor.weightKg < arm.minKg)) {
+      // 무게를 알 때만, 받침 범위를 벗어나면 오류.
       issues.push({
         level: "error",
         slots: ["monitor", "monitor-arm"],
@@ -134,8 +134,8 @@ export function checkSetup(setup: Setup): SetupIssue[] {
         slots: ["monitor", "desk"],
         message: `모니터 폭(약 ${monitor.widthMm}mm)이 책상 폭(${desk.widthMm}mm)보다 넓습니다.`,
       });
-      // 스피커까지 골랐는데 옆 자리가 좁으면 경고.
     } else if (setup.speaker && monitor.widthMm + SPEAKER_ROOM_MM > desk.widthMm) {
+      // 스피커까지 골랐는데 옆 자리가 좁으면 경고.
       issues.push({
         level: "warning",
         slots: ["monitor", "desk", "speaker"],

@@ -7,8 +7,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 // 메뉴 항목과 현재 메뉴 판별 함수
 import { ADMIN_LINKS, isCurrentPath } from "../model/links";
-/** 세로 메뉴: 지금 화면은 앞에 점을 찍고 굵게, 마우스를 올린 항목도 굵게. */
 
+/** 세로 메뉴: 지금 화면은 앞에 점을 찍고 굵게, 마우스를 올린 항목도 굵게. */
 /** label은 메뉴의 접근성 이름, onNavigate는 눌렀을 때(모바일 메뉴 닫기 등) 부르는 함수 */
 export function SideNav({ label, onNavigate }: { label: string; onNavigate?: () => void }) {
   const pathname = usePathname();

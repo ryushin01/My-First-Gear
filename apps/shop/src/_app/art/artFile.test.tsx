@@ -13,13 +13,13 @@ const request = (file: string) => GET(new Request(`http://x/art/${file}`), { par
 
 /** 구도 등록부 타입 */
 type Registry = Readonly<Record<string, ArtViewSet>>;
+
 /**
  * 그림 모델 키와 구도 등록부의 어긋남을 문장으로 돌려준다(빈 목록이면 정상).
  * - 구도 모델(키에 `--` 포함)은 대표 모델이 상품에 쓰이고 등록부에 그 구도가 있어야 한다.
  * - 등록부의 구도는 모델이 있어야 하고, 등록부의 대표 모델은 상품이 써야 한다.
  * - 구도 아닌 모델은 상품이 써야 한다.
  */
-
 function modelProblems(keys: string[], used: Set<string | undefined>, registry: Registry): string[] {
   // 발견한 문제 목록
   const problems: string[] = [];
@@ -67,9 +67,9 @@ describe("상품 그림 파일", () => {
     // 겹치는 파일이 없다.
     expect(new Set(files).size).toBe(files.length);
   });
+
   // 모든 상품 그림(실사풍 포함 수십 KB짜리)을 jsdom으로 파싱한다. 로컬은 0.5초 안팎이지만 커버리지를 켠 CI 러너에서는
   // 기본 제한 5초를 넘긴 적이 있어(main CI, v1.10.1 병합) 이 테스트만 제한을 넉넉히 준다.
-
   // 그림 파일은 선 색을 직접 칠한 올바른 SVG 문서다.
   it("그림 파일은 선 색을 직접 칠한 올바른 SVG 문서다", { timeout: 30_000 }, () => {
     const parser = new DOMParser();

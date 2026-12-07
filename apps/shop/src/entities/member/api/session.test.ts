@@ -29,8 +29,8 @@ vi.mock("@mfg/db", () => ({ getDb: () => ({}), hasDatabase: () => true, getSessi
 
 /** 가짜를 등록한 뒤에 시험 대상 모듈을 가져온다. */
 const { getActionUserId, getSessionUser, memberTag, signInWithPassword } = await import("./session");
-/** Auth.js의 CredentialsSignin과 같은 모양(type·code)의 오류 */
 
+/** Auth.js의 CredentialsSignin과 같은 모양(type·code)의 오류 */
 class CredentialsSignin extends Error {
   type = "CredentialsSignin";
   code = "credentials";

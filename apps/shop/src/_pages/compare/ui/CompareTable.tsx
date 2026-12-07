@@ -9,8 +9,8 @@ import { formatPrice, getCategory } from "@mfg/catalog";
 import { GearArt } from "@mfg/gear-art";
 // 브랜드·영문 이름, 비교 목록 함수와 훅, 카탈로그 읽기 훅
 import { BrandName, clearCompare, EnglishName, toggleCompare, useCatalog, useCompareList } from "@/entities/product";
-/** 비교 목록의 상품을 표로 나란히 놓는다. 행은 사양 이름을 합친 것이다. */
 
+/** 비교 목록의 상품을 표로 나란히 놓는다. 행은 사양 이름을 합친 것이다. */
 export function CompareTable() {
   // 판매 정보가 반영된 카탈로그
   const catalog = useCatalog();

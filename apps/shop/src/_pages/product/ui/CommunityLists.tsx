@@ -2,8 +2,8 @@
 import { connection } from "next/server";
 // 후기·질문 읽기(캐시)
 import { getQuestions, getReviews } from "../api/communityQueries";
-/** 상품 후기·질문 목록. 요청 때 DB를 읽는다(정적 데모 빌드는 CommunityLists.demo.tsx가 브라우저에서 그림). */
 
+/** 상품 후기·질문 목록. 요청 때 DB를 읽는다(정적 데모 빌드는 CommunityLists.demo.tsx가 브라우저에서 그림). */
 /** 한국 표준시 날짜 형식 */
 const date = new Intl.DateTimeFormat("ko-KR", { dateStyle: "medium", timeZone: "Asia/Seoul" });
 

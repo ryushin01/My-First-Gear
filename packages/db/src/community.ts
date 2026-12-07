@@ -67,8 +67,8 @@ export async function createReview(db: Db, input: { productId: string; userId: n
   const [row] = await db.insert(reviews).values(input).returning();
   return row;
 }
-/** 상품 Q&A */
 
+/** 상품 Q&A */
 /** 질문과 답변, 작성자 이름(가림)을 읽는다. 구조는 listReviews와 같다. */
 export async function listQuestions(db: Db, productId: string) {
   const rows = await db
@@ -94,8 +94,8 @@ export async function createQuestion(db: Db, input: { productId: string; userId:
   const [row] = await db.insert(questions).values(input).returning();
   return row;
 }
-/** 어드민용: 답변을 기다리는 질문을 먼저 */
 
+/** 어드민용: 답변을 기다리는 질문을 먼저 */
 export async function listQuestionsForAdmin(db: Db) {
   return (
     db
@@ -121,8 +121,8 @@ export async function answerQuestion(db: Db, id: number, answer: string) {
   const [row] = await db.update(questions).set({ answer, answeredAt: new Date() }).where(eq(questions.id, id)).returning();
   return row;
 }
-/** 1:1 문의 */
 
+/** 1:1 문의 */
 /** 문의를 남긴다. 분류(category)는 정해진 값만 받는다. */
 export async function createInquiry(db: Db, input: { userId: number; category: InquiryCategory; title: string; body: string }) {
   const [row] = await db.insert(inquiries).values(input).returning();

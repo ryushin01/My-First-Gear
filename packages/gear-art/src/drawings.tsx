@@ -2,12 +2,12 @@
 // 모두 200×200 좌표계에 currentColor 선과 강조색(a)으로 그린다.
 // 그림이 돌려주는 요소 타입
 import type { ReactNode } from "react";
+
 /**
  * 상품 그림. 모두 200×200 좌표에 선 위주로 그린다.
  * 로고, 엠블럼, 상표 문양은 넣지 않는다.
  * a = 강조 색, v = 모양 변형
  */
-
 export type Drawing = (a: string, v?: string) => ReactNode;
 
 /** 0부터 n-1까지 정수 배열(반복해서 같은 모양을 늘어놓을 때 쓴다) */

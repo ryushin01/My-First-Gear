@@ -4,8 +4,8 @@ import { channelOf, getCategory, type Product } from "@mfg/catalog";
 import { GearArt } from "@mfg/gear-art";
 // 영문 이름 표시
 import { EnglishName } from "./ProductNames";
-/** HUD 신호 카드처럼 꾸민 상품 커버. 장식 요소라 텍스트 정보는 캐러셀 캡션이 따로 전한다. */
 
+/** HUD 신호 카드처럼 꾸민 상품 커버. 장식 요소라 텍스트 정보는 캐러셀 캡션이 따로 전한다. */
 export function TapeSleeve({ product }: { product: Product }) {
   // 상품의 분류
   const category = getCategory(product.categoryId);

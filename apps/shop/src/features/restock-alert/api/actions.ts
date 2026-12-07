@@ -16,8 +16,8 @@ export async function getRestockAction(productId: string): Promise<boolean | nul
   if (userId === null || !hasDatabase()) return null;
   return hasRestockRequest(getDb(), userId, productId);
 }
-/** 지금 회원의 다시 들어온 재입고 알림 수. 로그인하지 않았거나 DB가 없으면 null */
 
+/** 지금 회원의 다시 들어온 재입고 알림 수. 로그인하지 않았거나 DB가 없으면 null */
 export async function getRestockedCountAction(): Promise<number | null> {
   if (!hasDatabase()) return null;
   const userId = await getActionUserId();

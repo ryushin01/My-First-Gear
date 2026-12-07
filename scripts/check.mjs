@@ -70,11 +70,11 @@ const stages = {
 // "all"이면 전체 단계를 차례로 돌리고
 if (stage === "all") {
   for (const name of ["static", "build", "e2e", "budget", "demo"]) stages[name]();
-  // 아는 단계면 그 단계만 돌리고
 } else if (stage in stages) {
+  // 아는 단계면 그 단계만 돌리고
   stages[stage]();
-  // 모르는 단계면 안내하고 실패로 끝낸다.
 } else {
+  // 모르는 단계면 안내하고 실패로 끝낸다.
   console.error(`알 수 없는 단계: ${stage} (static, build, e2e, budget, demo 중 하나)`);
   process.exit(1);
 }

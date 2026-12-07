@@ -9,8 +9,8 @@ const ADMIN = Number(process.env.E2E_ADMIN_PORT ?? 3211);
 const NO_ENV = Number(process.env.E2E_ADMIN_NO_ENV_PORT ?? 3212);
 /** .env 없음 전용 시험 파일을 가리키는 패턴 */
 const NO_ENV_SPEC = /no-env\.spec\.ts/;
-// 어드민과 쇼핑몰을 같은 로컬 DB로 띄워 함께 검사한다. 두 앱 모두 먼저 빌드해 둔다.
 
+// 어드민과 쇼핑몰을 같은 로컬 DB로 띄워 함께 검사한다. 두 앱 모두 먼저 빌드해 둔다.
 export default defineConfig({
   // 시험 폴더
   testDir: "./e2e",

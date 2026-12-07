@@ -15,14 +15,14 @@ const RECENT_MAX = 8;
 const compareStore = createLocalStore<string[]>("mfg:compare", [], (value) => parseStringList(value)?.slice(0, COMPARE_MAX) ?? null);
 /** 최근 본 상품 저장소 */
 const recentStore = createLocalStore<string[]>("mfg:recent", [], (value) => parseStringList(value)?.slice(0, RECENT_MAX) ?? null);
-/** 비교 목록 (상품 slug, 최대 4개) */
 
+/** 비교 목록 (상품 slug, 최대 4개) */
 export function useCompareList(): string[] {
   // 서버 렌더링에서는 서버용 초기값을 쓴다.
   return useSyncExternalStore(compareStore.subscribe, compareStore.get, compareStore.getServer);
 }
-/** 비교 목록에 넣거나 뺀다. 가득 차서 넣지 못하면 false */
 
+/** 비교 목록에 넣거나 뺀다. 가득 차서 넣지 못하면 false */
 export function toggleCompare(slug: string): boolean {
   const list = compareStore.get();
   // 이미 있으면 빼고
@@ -41,8 +41,8 @@ export function toggleCompare(slug: string): boolean {
 export function clearCompare() {
   compareStore.set([]);
 }
-/** 최근 본 상품 (최근 것이 앞, 최대 8개) */
 
+/** 최근 본 상품 (최근 것이 앞, 최대 8개) */
 export function useRecentList(): string[] {
   return useSyncExternalStore(recentStore.subscribe, recentStore.get, recentStore.getServer);
 }

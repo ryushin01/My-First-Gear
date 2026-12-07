@@ -75,8 +75,8 @@ async function page(request) {
         .catch(() => {});
     }
     return response;
-    // 인터넷이 끊겼으면
   } catch {
+    // 인터넷이 끊겼으면
     // 담아 둔 화면을 쓰고
     const cached = await caches.match(request, { cacheName: PAGES, ignoreVary: true });
     // 없으면 오프라인 안내 화면을 503으로 보여 준다.

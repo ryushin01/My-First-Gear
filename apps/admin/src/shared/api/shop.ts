@@ -1,11 +1,11 @@
 // 어드민에서 쇼핑몰에 보내는 요청. 어드민이 값을 바꾸면 쇼핑몰의 캐시도 갱신해야 한다.
 // HTTP 요청 라이브러리
 import superagent from "superagent";
+
 /** 쇼핑몰 응답을 기다리는 최대 시간(ms). 넘기면 갱신을 포기하고 오류만 남긴다. */
-
 export const REVALIDATE_TIMEOUT_MS = 10_000;
-/** 쇼핑몰 캐시를 갱신한다. 태그를 주지 않으면 판매 정보(merch) 캐시를 비운다. 설정이 없으면(로컬) 건너뛴다. */
 
+/** 쇼핑몰 캐시를 갱신한다. 태그를 주지 않으면 판매 정보(merch) 캐시를 비운다. 설정이 없으면(로컬) 건너뛴다. */
 export async function revalidateShop(tags?: string[]): Promise<void> {
   // 쇼핑몰 주소와 두 앱이 같이 쓰는 비밀값
   const url = process.env.MFG_SHOP_URL;

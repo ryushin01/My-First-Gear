@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
-// 정적 데모 빌드: 서버 없이 브라우저 DB(PGlite)로 로그인·주문 처리·판매 정보 변경이 동작하는지 본다. 처음 DB를 만드는 데 몇 초 걸린다.
 
+// 정적 데모 빌드: 서버 없이 브라우저 DB(PGlite)로 로그인·주문 처리·판매 정보 변경이 동작하는지 본다. 처음 DB를 만드는 데 몇 초 걸린다.
 test.describe.configure({ timeout: 90_000 });
 
 // 로그인하지 않으면 로그인 화면으로 보내고, noindex 헤더가 붙는다.
@@ -21,8 +21,8 @@ test("로그인해 시작 주문을 처리하고, 판매 정보를 바꾸고, �
   await page.getByLabel("비밀번호").fill("demo-admin");
   await page.getByRole("button", { name: "로그인" }).click();
   await expect(page).toHaveURL(/\/orders$/);
-  // 브라우저 데모의 시작 주문 세 건 중 결제 완료 주문을 상세 화면(정적 빈 자리 화면으로 돌린 주소)에서 처리한다.
 
+  // 브라우저 데모의 시작 주문 세 건 중 결제 완료 주문을 상세 화면(정적 빈 자리 화면으로 돌린 주소)에서 처리한다.
   await expect(page.locator("tbody tr")).toHaveCount(3, { timeout: 30_000 });
   await page.getByRole("link", { name: "결제 완료" }).click();
   await expect(page).toHaveURL(/status=paid/);

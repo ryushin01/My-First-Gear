@@ -2,10 +2,10 @@
 // 접근성 자동 검사 도구(axe)
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
+
 // 시각 회귀: 어드민 주요 화면과 대화상자(휴대폰 메뉴)를 데스크톱·휴대폰에서 찍어 기준 이미지와 비교합니다.
 // 기준 이미지는 CI(ubuntu)에서 만들어 커밋합니다. 글꼴 렌더링이 OS마다 달라 다른 OS에서는 건너뜁니다.
 // 어드민은 사용자 지시로 레퍼런스 색을 그대로 써서 axe의 글자 대비(color-contrast) 규칙만 뺍니다(offline.spec.ts와 같음).
-
 // 리눅스가 아니면 건너뛴다.
 test.skip(process.platform !== "linux", "기준 이미지는 CI(리눅스)에서 만든 것만 씁니다");
 

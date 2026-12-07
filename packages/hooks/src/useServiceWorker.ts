@@ -16,6 +16,5 @@ export function useServiceWorker(path = "/sw.js") {
     if (process.env.NODE_ENV !== "production" || !("serviceWorker" in navigator)) return;
     // register는 Promise를 돌려준다. 실패를 잡지 않으면 "처리되지 않은 거부" 오류가 되므로 catch로 경고만 남긴다.
     navigator.serviceWorker.register(path, { scope: "/" }).catch((error: unknown) => console.warn("[sw] 서비스 워커를 등록하지 못했습니다.", error));
-    // 경로가 바뀔 일은 거의 없지만, 이펙트가 쓰는 값이므로 의존성에 넣는다.
-  }, [path]);
+  }, [path]); // 경로가 바뀔 일은 거의 없지만, 이펙트가 쓰는 값이므로 의존성에 넣는다.
 }

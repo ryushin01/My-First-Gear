@@ -18,8 +18,8 @@ const shim = (name) => join(here, "shims", name);
 
 /** 정적 데모 빌드인지 */
 export const STATIC_DEMO = process.env.MFG_STATIC_DEMO === "1";
-/** 서버 배포에서만 쓰는 라우트(`route.dynamic.ts`, `proxy.dynamic.ts`)는 정적 데모 빌드에서 뺀다. */
 
+/** 서버 배포에서만 쓰는 라우트(`route.dynamic.ts`, `proxy.dynamic.ts`)는 정적 데모 빌드에서 뺀다. */
 /** 서버 빌드는 .dynamic 파일까지, 데모 빌드는 일반 파일만 라우트로 본다. */
 const SERVER_PAGE_EXTENSIONS = ["tsx", "ts", "dynamic.tsx", "dynamic.ts"];
 const DEMO_PAGE_EXTENSIONS = ["tsx", "ts"];

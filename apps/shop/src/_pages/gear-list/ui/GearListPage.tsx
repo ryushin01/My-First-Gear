@@ -27,8 +27,8 @@ function GearList({ categoryId }: { categoryId?: CategoryId }) {
   // 분류가 없으면 전체
   const category = categoryId ? getCategory(categoryId) : undefined;
   const channel = categoryId ? channelOf(categoryId) : "00";
-  // 분류 메뉴는 넓은 화면에서 위쪽에 붙어 따라온다.
 
+  // 분류 메뉴는 넓은 화면에서 위쪽에 붙어 따라온다.
   return (
     <div className="grid gap-10 py-10 lg:grid-cols-[200px_1fr]">
       <aside className="lg:sticky lg:top-40 lg:self-start">
@@ -66,11 +66,11 @@ export function AllGearPage() {
 export const allGearMetadata: Metadata = { title: "전체 기어" };
 
 type CategoryPageProps = { params: Promise<{ category: string }> };
+
 /**
  * 분류 화면에서 주소 값(분류 id)을 Promise로 받는다.
  * 화면 프레임은 Suspense 밖에 두어, 내용이 들어와도 본문 바로가기와 초점이 그대로 남게 한다.
  */
-
 export function CategoryGearPage({ params }: CategoryPageProps) {
   return (
     // 상태 표시줄 값은 주소 값이 풀리면 채운다(올바른 분류일 때만).

@@ -29,8 +29,8 @@ async function scrollToSection(page: Page, labelledby: string) {
   });
   await page.waitForTimeout(800);
 }
-/** 홈의 조립 연출(고정 화면) 진행도 ratio 위치로 옮깁니다. */
 
+/** 홈의 조립 연출(고정 화면) 진행도 ratio 위치로 옮깁니다. */
 async function assembly(page: Page, ratio: number) {
   await page.goto(SHOP);
   await page.locator('section[aria-labelledby="home-assembly"]').evaluate((element, at) => {
@@ -39,8 +39,8 @@ async function assembly(page: Page, ratio: number) {
   }, ratio);
   await page.waitForTimeout(3000);
 }
-/** 빠른 견적에서 PC 견적 화면(/build)으로 넘어가 편집기가 그려질 때까지 기다립니다. */
 
+/** 빠른 견적에서 PC 견적 화면(/build)으로 넘어가 편집기가 그려질 때까지 기다립니다. */
 async function openedBuildEditor(page: Page) {
   await page.waitForURL((url) => url.pathname === "/build");
   // CPU 칸이 그려지고(고르기·바꾸기 중 하나), 추천 CPU가 들어가 있어 '바꾸기'인지 확인합니다.

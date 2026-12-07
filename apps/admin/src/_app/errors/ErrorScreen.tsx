@@ -8,8 +8,8 @@ import Link from "next/link";
 import { useEffect } from "react";
 // 어드민 공통 틀
 import { AdminShell } from "@/widgets/admin-shell";
-/** 화면을 그리다 난 오류의 경계(error.tsx). 서버 로그와 맞춰 볼 수 있게 오류 식별자(digest)를 보여 준다. */
 
+/** 화면을 그리다 난 오류의 경계(error.tsx). 서버 로그와 맞춰 볼 수 있게 오류 식별자(digest)를 보여 준다. */
 export function ErrorScreen({ error, retry }: { error: unknown; retry: () => void }) {
   // 오류를 콘솔에 남긴다.
   useEffect(() => {

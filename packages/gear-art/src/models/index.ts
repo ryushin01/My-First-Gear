@@ -15,8 +15,8 @@ import { premiumModels } from "./premium";
 import { vehicleModels } from "./vehicles";
 // 시계
 import { watchModels } from "./watches";
-/** 상품별 실사풍 그림 (키: 상품 slug). 없으면 종류별 선 그림을 쓴다. */
 
+/** 상품별 실사풍 그림 (키: 상품 slug). 없으면 종류별 선 그림을 쓴다. */
 export const models: Record<string, () => ReactNode> = {
   // 같은 키가 겹치면 뒤에 있는 것이 이긴다.
   ...pcModels,

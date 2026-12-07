@@ -15,8 +15,8 @@ import { callAction, useSubmitLock } from "@/shared/lib";
 import { getRestockAction, toggleRestockAction } from "../api/actions";
 // 재입고 수 다시 받기
 import { refreshRestockedCount } from "../model/refreshRestocked";
-/** 품절 상품의 재입고 알림 신청. 토글 버튼이라 상태는 aria-pressed로 알리고, 버튼 이름은 그대로 둔다. */
 
+/** 품절 상품의 재입고 알림 신청. 토글 버튼이라 상태는 aria-pressed로 알리고, 버튼 이름은 그대로 둔다. */
 export function RestockButton({ productId }: { productId: string }) {
   // 로그인한 회원 이름
   const name = useMemberName();

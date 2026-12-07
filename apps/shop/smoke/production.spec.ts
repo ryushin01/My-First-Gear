@@ -1,12 +1,12 @@
 // 운영 스모크 시험: 배포한 주소에서 읽기만 해 주요 화면과 보안 헤더를 확인한다.
 // Playwright 시험 도구
 import { expect, test } from "@playwright/test";
+
 /**
  * 운영 스모크 테스트: 배포 직후 실제 주소에서 읽기만 한다 (데이터를 바꾸지 않음).
  * 기본 대상은 Cloudflare Workers(정적 자산)의 정적 데모(서버 없이 브라우저 DB)다. 서버 배포(Vercel 등)를 검사하려면
  * SMOKE_SHOP_URL, SMOKE_ADMIN_URL로 주소를 바꾼다.
  */
-
 /** 쇼핑몰 주소 */
 const SHOP = process.env.SMOKE_SHOP_URL ?? "https://my-first-gear-ryushin01.ryushin01.workers.dev";
 /** 어드민 주소 */

@@ -11,8 +11,8 @@ import "@fontsource/ibm-plex-sans-kr/500.css";
 import "@fontsource/nanum-gothic-coding/400.css";
 // 대체 글꼴 지표와 한글 글꼴 CSS 변수
 import "./korean.css";
-/** 영문·숫자 제목·본문: 좁고 힘 있는 Teko(라틴만). 한글은 아래 한글 글꼴이 그림 */
 
+/** 영문·숫자 제목·본문: 좁고 힘 있는 Teko(라틴만). 한글은 아래 한글 글꼴이 그림 */
 const sansLatin = localFont({
   // 설치한 패키지의 Teko 파일 세 굵기(400·500·700)
   src: [
@@ -33,8 +33,8 @@ const sansLatin = localFont({
     },
   ],
 });
-/** 라벨·숫자(영문): HUD 표시처럼 담백한 고정폭 */
 
+/** 라벨·숫자(영문): HUD 표시처럼 담백한 고정폭 */
 const monoLatin = localFont({
   // IBM Plex Mono 두 굵기(400·500)
   src: [
@@ -52,11 +52,11 @@ const monoLatin = localFont({
     },
   ],
 });
+
 /**
  * 한글 글꼴(본명조 제목, IBM Plex Sans KR 본문, 나눔고딕코딩 라벨)은 조각 파일이라 화면에 쓰인 글자의 조각만 받는다.
  * 그래서 미리 받지 않는다. 굵기마다 조각별 @font-face 규칙이 100개 남짓 붙어 CSS가 커지므로, 한글은 쓰는 굵기만 둔다
  * (본문 400·500, 제목 500, 라벨 400. <strong>은 500을 굵게 합성).
  */
-
 /** <html>에 붙일 글꼴 변수 클래스 이름(영문 두 글꼴) */
 export const fontVariables = [sansLatin, monoLatin].map((font) => font.variable).join(" ");

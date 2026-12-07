@@ -14,12 +14,12 @@ import { Select } from "@/shared/ui";
 
 /** 속성: 분류 또는 분류 그룹 */
 type ProductBrowserProps = { categoryId?: CategoryId; group?: CategoryGroupId };
-/** 한 번에 보여 주는 상품 수. 나머지는 "더 보기"로 이어 본다(전체 기어처럼 상품이 수백 개인 목록을 가볍게). */
 
+/** 한 번에 보여 주는 상품 수. 나머지는 "더 보기"로 이어 본다(전체 기어처럼 상품이 수백 개인 목록을 가볍게). */
 export const PAGE_SIZE = 48;
 const BRAND_FOLD = 24;
-/** 브랜드가 이보다 많으면 브랜드 필터를 접어 둔다. */
 
+/** 브랜드가 이보다 많으면 브랜드 필터를 접어 둔다. */
 /** 정렬, 브랜드, 재고 필터. 상태는 주소(쿼리)에 담아 새로고침과 공유에도 유지한다. */
 export function ProductBrowser({ categoryId, group }: ProductBrowserProps) {
   const params = useSearchParams();
@@ -79,9 +79,9 @@ export function ProductBrowser({ categoryId, group }: ProductBrowserProps) {
       </span>
     </label>
   ));
+
   // 폼의 현재 상태를 주소에 담는다. 입력은 비제어라 하이드레이션 전에 누른 체크도 버려지지 않고,
   // 마운트할 때 한 번 맞춰 준다. 네이티브 history API를 쓰면 Next가 useSearchParams와 동기화한다.
-
   function sync() {
     const form = formRef.current;
     if (!form) return;
@@ -97,8 +97,8 @@ export function ProductBrowser({ categoryId, group }: ProductBrowserProps) {
     if (query === params.toString()) return;
     window.history.replaceState(null, "", query ? `${pathname}?${query}` : pathname);
   }
-  // 마운트할 때 한 번만 맞춘다. 이펙트 이벤트로 감싸 최신 sync를 읽되, 다시 돌리지는 않는다.
 
+  // 마운트할 때 한 번만 맞춘다. 이펙트 이벤트로 감싸 최신 sync를 읽되, 다시 돌리지는 않는다.
   const syncOnMount = useEffectEvent(sync);
   useEffect(() => syncOnMount(), []);
 
@@ -187,8 +187,8 @@ export function ProductBrowser({ categoryId, group }: ProductBrowserProps) {
     </div>
   );
 }
-/** 주소를 읽기 전(정적 렌더링)에 보여줄 기본 목록 */
 
+/** 주소를 읽기 전(정적 렌더링)에 보여줄 기본 목록 */
 export function ProductBrowserFallback({ categoryId, group }: ProductBrowserProps) {
   // 필터 없이 처음 한 쪽(PAGE_SIZE개)만 보인다.
   const shown = listProducts({ categoryId, group }, useCatalog()).slice(0, PAGE_SIZE);

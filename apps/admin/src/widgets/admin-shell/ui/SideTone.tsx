@@ -3,11 +3,11 @@
 
 // 효과 훅
 import { useEffect } from "react";
+
 /**
  * 고정된 왼쪽 메뉴 아래로 파란 면이 지나가면, 그 위에 걸친 항목(로고·메뉴·저작권 표시)만 흰색으로 바꾼다.
  * 파란 면은 [data-blue-surface]로 표시한다.
  */
-
 export function SideTone() {
   // 화면에 붙는 동안만 동작한다.
   useEffect(() => {

@@ -17,14 +17,14 @@ import { callAction, useActionFormLock } from "@/shared/lib";
 import { ErrorSummary, TextField } from "@/shared/ui";
 // 로그인·데모 로그인·로그아웃·가입 서버 액션과 상태 타입
 import { demoLoginAction, loginAction, logoutAction, signupAction, type AuthState } from "../api/actions";
-/** 클라이언트 상태를 모두 버리는 전체 페이지 이동 (로그인 상태가 바뀔 때만 쓴다) */
 
+/** 클라이언트 상태를 모두 버리는 전체 페이지 이동 (로그인 상태가 바뀔 때만 쓴다) */
 function hardNavigate(path: string) {
   window.location.href = new URL(path, window.location.origin).href;
-  // 로그인 상태가 바뀌면 전체 페이지를 다시 불러온다.
-  // Cache Components는 이전 화면을 숨겨 두었다가 다시 보여 주므로, 로그인 전 화면이 남지 않게 한다.
 }
 
+// 로그인 상태가 바뀌면 전체 페이지를 다시 불러온다.
+// Cache Components는 이전 화면을 숨겨 두었다가 다시 보여 주므로, 로그인 전 화면이 남지 않게 한다.
 function useAfterAuth(state: AuthState) {
   // 오류 요약이 들어 있는 영역 참조(초점을 옮길 때 쓴다)
   const summaryRef = useRef<HTMLDivElement>(null);
@@ -35,8 +35,8 @@ function useAfterAuth(state: AuthState) {
     if (state.ok) {
       notifyMemberChanged();
       hardNavigate(state.next ?? "/my");
-      // 실패하면 오류 요약(또는 알림)으로 초점을 옮긴다.
     } else {
+      // 실패하면 오류 요약(또는 알림)으로 초점을 옮긴다.
       summaryRef.current?.querySelector<HTMLElement>(".error-summary, [role=alert]")?.focus();
     }
   }, [state]);
@@ -103,8 +103,8 @@ export function LoginForm({ next }: { next: string }) {
     </form>
   );
 }
-/** 공개 데모 계정으로 바로 들어가는 버튼. 데모 데이터는 매일 04:00(KST)에 처음 상태로 돌아간다. */
 
+/** 공개 데모 계정으로 바로 들어가는 버튼. 데모 데이터는 매일 04:00(KST)에 처음 상태로 돌아간다. */
 export function DemoLoginButton({ next }: { next: string }) {
   const [state, action, pending] = useActionState(demoLoginAction, null);
   const guardSubmit = useActionFormLock(state, true);
@@ -220,9 +220,9 @@ export function LogoutButton() {
         if (!result.ok) {
           setMessage(result.message);
           return;
-          // 회원 장바구니·견적은 서버에 저장되어 다음 로그인 때 돌아온다. 이 기기에는 남기지 않는다(공용 컴퓨터 등).
-          // 세션을 먼저 지운 뒤 비우므로 빈 값이 서버에 저장되지 않는다.
         }
+        // 회원 장바구니·견적은 서버에 저장되어 다음 로그인 때 돌아온다. 이 기기에는 남기지 않는다(공용 컴퓨터 등).
+        // 세션을 먼저 지운 뒤 비우므로 빈 값이 서버에 저장되지 않는다.
         clearCart();
         forgetBuild();
         notifyMemberChanged();

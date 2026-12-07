@@ -1,9 +1,9 @@
 import { expect, test, type Page } from "@playwright/test";
+
 /**
  * 재방문 오프라인: 한 번 본 어드민 화면은 인터넷이 끊겨도 다시 열리고, 끊김 안내(role="status")를 보여 줍니다.
  * 서비스 워커가 화면을 맡을 때까지 기다린다.
  */
-
 async function waitForServiceWorker(page: Page) {
   await page.evaluate(async () => {
     await navigator.serviceWorker.ready;

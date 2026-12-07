@@ -5,8 +5,8 @@ import { fileURLToPath } from "node:url";
 import { defineConfig } from "vitest/config";
 // 저장소 공통 커버리지 설정 함수
 import { coverage } from "../../vitest.coverage.ts";
-/** 1.9.2에서 잰 전체 커버리지(내림). 떨어지지 않게 하는 기준선이다. */
 
+/** 1.9.2에서 잰 전체 커버리지(내림). 떨어지지 않게 하는 기준선이다. */
 const BASELINE = { lines: 21, statements: 20, functions: 19, branches: 19 };
 
 export default defineConfig({

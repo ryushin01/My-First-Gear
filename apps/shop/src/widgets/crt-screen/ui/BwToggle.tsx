@@ -28,8 +28,9 @@ function write(on: boolean) {
   try {
     // 저장소에도 적는다.
     window.localStorage.setItem(STORAGE_KEY, on ? "on" : "off");
+  } catch {
     // 저장이 막혀 있어도 이번 화면에서는 토글이 동작한다.
-  } catch {}
+  }
   // 구독자에게 알린다.
   listeners.forEach((listener) => listener());
 }
@@ -40,8 +41,8 @@ function subscribe(listener: () => void) {
   document.documentElement.dataset.bw = read() ? "on" : "off";
   return () => listeners.delete(listener);
 }
-/** 화면 전체를 흑백으로 바꾸는 토글. 상태는 aria-pressed로 알린다. */
 
+/** 화면 전체를 흑백으로 바꾸는 토글. 상태는 aria-pressed로 알린다. */
 export function BwToggle() {
   // 서버 렌더링에서는 꺼진 것으로 본다.
   const on = useSyncExternalStore(subscribe, read, () => false);

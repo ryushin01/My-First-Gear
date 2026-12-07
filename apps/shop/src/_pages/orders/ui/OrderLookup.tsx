@@ -13,8 +13,8 @@ import { TextField } from "@/shared/ui";
 /** 조회 상태: 대기, 조회 중, 찾음, 없음, 오류 */
 type LookupState =
   { kind: "idle" } | { kind: "loading" } | { kind: "found"; order: OrderSummary } | { kind: "missing" } | { kind: "error"; message: string };
-/** 비회원 주문 조회. 주문 번호와 받는 분 이름이 모두 맞아야 보여준다. */
 
+/** 비회원 주문 조회. 주문 번호와 받는 분 이름이 모두 맞아야 보여준다. */
 export function OrderLookup() {
   // 현재 조회 상태(처음에는 대기)
   const [state, setState] = useState<LookupState>({ kind: "idle" });

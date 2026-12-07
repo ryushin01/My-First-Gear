@@ -6,11 +6,11 @@ import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { expect, it } from "vitest";
+
 /**
  * next/font는 빌드할 때 글꼴을 가져온다. Google Fonts(next/font/google)를 쓰면 인터넷이 없을 때 빌드가 실패하므로
  * 글꼴은 저장소·설치한 패키지 안의 파일만 쓴다.
  */
-
 /** 이 시험 파일이 있는 폴더 */
 const here = dirname(fileURLToPath(import.meta.url));
 /** 글꼴 설정 파일(index.ts)의 내용을 글자로 읽어 검사한다. */

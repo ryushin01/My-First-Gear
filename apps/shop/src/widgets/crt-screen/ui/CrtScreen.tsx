@@ -40,8 +40,8 @@ type CrtScreenProps = {
   source?: ReactNode;
   bare?: boolean;
 };
-/** HUD 화면 틀. 헤더, 본문, 하단 상태 표시줄로 이루어진다. */
 
+/** HUD 화면 틀. 헤더, 본문, 하단 상태 표시줄로 이루어진다. */
 export function CrtScreen({ children, source = "MY FIRST GEAR", bare = false }: CrtScreenProps) {
   return (
     // CRT 화면 전체 틀

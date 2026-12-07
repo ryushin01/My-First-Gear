@@ -3,8 +3,8 @@
 
 // 재입고 수 훅
 import { useRestockedCount } from "../model/restockNotice";
-/** 머리글 My 옆 재입고 알림 수. 장바구니 수량과 같은 모양이다. 없으면 그리지 않는다. */
 
+/** 머리글 My 옆 재입고 알림 수. 장바구니 수량과 같은 모양이다. 없으면 그리지 않는다. */
 export function RestockedBadge() {
   // 다시 들어온 신청 상품 수
   const count = useRestockedCount();

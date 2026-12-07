@@ -8,8 +8,8 @@ import { MEMBER_COOKIE } from "./cookie";
 
 /** 회원 변경 알림 이벤트 이름 */
 const EVENT = "mfg:member";
-/** 화면 표시용 쿠키의 회원 이름. 로그아웃하면 서버가 지운다. */
 
+/** 화면 표시용 쿠키의 회원 이름. 로그아웃하면 서버가 지운다. */
 export function readMemberName(): string | null {
   // 쿠키에서 회원 이름 쿠키를 찾고
   const match = document.cookie.split("; ").find((part) => part.startsWith(`${MEMBER_COOKIE}=`));
@@ -18,8 +18,8 @@ export function readMemberName(): string | null {
   try {
     // 서버가 두 번 인코딩해 보낸 값을 풀어 이름을 읽는다.
     return decodeURIComponent(decodeURIComponent(match.slice(MEMBER_COOKIE.length + 1))) || null;
-    // 풀지 못하면 null
   } catch {
+    // 풀지 못하면 null
     return null;
   }
 }
@@ -32,13 +32,13 @@ function subscribe(onChange: () => void) {
   window.addEventListener("focus", onChange, { signal: controller.signal });
   return () => controller.abort();
 }
-/** 로그인한 회원 이름. 로그인 전이거나 서버 렌더링 중이면 null */
 
+/** 로그인한 회원 이름. 로그인 전이거나 서버 렌더링 중이면 null */
 export function useMemberName(): string | null {
   return useSyncExternalStore(subscribe, readMemberName, () => null);
 }
-/** 로그인·로그아웃 뒤 화면의 회원 표시를 갱신한다. */
 
+/** 로그인·로그아웃 뒤 화면의 회원 표시를 갱신한다. */
 export function notifyMemberChanged() {
   window.dispatchEvent(new Event(EVENT));
 }

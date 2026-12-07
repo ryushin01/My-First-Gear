@@ -16,8 +16,8 @@ type SetupPickerProps = {
   onClose: () => void;
   onSelect: (productId: string) => void;
 };
-/** 칸 하나의 상품 고르기. 대화상자 틀은 위젯(PickerDialog)이 맡는다. */
 
+/** 칸 하나의 상품 고르기. 대화상자 틀은 위젯(PickerDialog)이 맡는다. */
 export function SetupPicker({ slot, setup, open, onClose, onSelect }: SetupPickerProps) {
   // 판매 정보가 반영된 카탈로그
   const catalog = useCatalog();

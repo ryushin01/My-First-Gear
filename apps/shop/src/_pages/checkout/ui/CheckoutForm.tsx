@@ -30,12 +30,12 @@ const rules = {
   email: { pattern: [EMAIL_PATTERN, "이메일 주소 형식이 아닙니다. 예: gear@example.com"] as [RegExp, string] },
   address: { required: "배송 주소를 입력해 주세요." },
 };
-/** 결과를 모르는 실패 뒤 안내. 이미 접수됐을 수 있어 입력을 잠그고 처음 보낸 내용 그대로 다시 확인한다. */
 
+/** 결과를 모르는 실패 뒤 안내. 이미 접수됐을 수 있어 입력을 잠그고 처음 보낸 내용 그대로 다시 확인한다. */
 const UNCERTAIN_MESSAGE =
   "결제 결과를 확인하지 못했습니다. 이미 접수됐을 수 있어 입력을 잠갔습니다. 아래 버튼으로 같은 내용을 다시 보내면 결과를 확인합니다(주문은 한 번만 만들어집니다).";
-/** 결제 제출 번호. 응답이 끊겨 다시 결제할 때 같은 번호를 보내 서버가 주문을 두 번 만들지 않게 한다. */
 
+/** 결제 제출 번호. 응답이 끊겨 다시 결제할 때 같은 번호를 보내 서버가 주문을 두 번 만들지 않게 한다. */
 function newSubmissionId() {
   // randomUUID가 있으면 쓰고, 없으면 시각과 무작위 글자로 만든다.
   return typeof crypto !== "undefined" && "randomUUID" in crypto
@@ -71,8 +71,8 @@ export function CheckoutForm() {
   // 결과를 모르는 요청이 남아 있으면(새로 고친 뒤 포함) 그 안내를 보여 준다.
   const titleId = useId();
   const shownError = serverError || (pending ? UNCERTAIN_MESSAGE : "");
-  // 결과를 모르는 동안은 다시 보낼 요청의 줄과 금액을 보여 준다(그사이 장바구니가 바뀌어도 화면과 보낼 내용이 같게).
 
+  // 결과를 모르는 동안은 다시 보낼 요청의 줄과 금액을 보여 준다(그사이 장바구니가 바뀌어도 화면과 보낼 내용이 같게).
   const { lines, shipping, total } = pending
     ? summarizeCart(
         pending.lines.map((line) => ({ productId: line.itemId, quantity: line.quantity })),

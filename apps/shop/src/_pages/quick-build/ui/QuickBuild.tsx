@@ -18,8 +18,8 @@ import { useCatalog } from "@/entities/product";
 
 /** 용도 값 목록 */
 const purposeValues = purposes.map((purpose) => purpose.value);
-/** 예산과 용도를 고르면 호환되는 구성을 추천하고, 그대로 PC 견적으로 가져간다. */
 
+/** 예산과 용도를 고르면 호환되는 구성을 추천하고, 그대로 PC 견적으로 가져간다. */
 export function QuickBuild() {
   // 판매 정보가 반영된 카탈로그
   const catalog = useCatalog();

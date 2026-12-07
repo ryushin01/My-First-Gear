@@ -20,11 +20,11 @@ type BaseProps = {
 /** 입력 칸 공통 모양(오류일 때 테두리가 붉어진다). */
 const inputClass =
   "min-h-11 w-full rounded-md border border-white/20 bg-black/30 px-3 text-cream placeholder:text-mute-200/70 aria-[invalid=true]:border-brand";
+
 /**
  * Cache Components는 이전 화면을 숨긴 채 DOM에 남긴다.
  * 고정 id를 쓰면 숨은 화면의 입력과 겹쳐 레이블이 엉뚱한 칸에 연결되므로 useId로 고유 id를 만든다.
  */
-
 function useFieldIds(name: string, hint?: ReactNode, error?: string) {
   // 칸 이름 앞에 고유 값을 붙여 입력·도움말·오류 id를 만든다.
   const base = `${useId()}${name}`;
@@ -76,8 +76,8 @@ function FieldShell({
     </div>
   );
 }
-/** 레이블, 도움말, 오류 메시지를 입력 상자와 연결한 필드 (KWCAG 7.3.1, 7.3.2) */
 
+/** 레이블, 도움말, 오류 메시지를 입력 상자와 연결한 필드 (KWCAG 7.3.1, 7.3.2) */
 export function TextField({ id, label, hint, error, required, ...props }: BaseProps & InputHTMLAttributes<HTMLInputElement>) {
   // 고유 id와 설명 연결을 만든다.
   const ids = useFieldIds(id, hint, error);
@@ -120,8 +120,8 @@ export function TextAreaField({ id, label, hint, error, required, ...props }: Ba
     </FieldShell>
   );
 }
-/** 오류 요약 링크: 같은 폼 안에서 이름이 같은 칸으로 초점을 옮긴다. */
 
+/** 오류 요약 링크: 같은 폼 안에서 이름이 같은 칸으로 초점을 옮긴다. */
 function focusField(event: MouseEvent<HTMLAnchorElement>, name: string) {
   // 링크가 속한 폼 안에서
   const form = event.currentTarget.closest("form");
@@ -134,8 +134,8 @@ function focusField(event: MouseEvent<HTMLAnchorElement>, name: string) {
   // 그 칸으로 초점을 옮긴다.
   field.focus();
 }
-/** 제출 실패 시 초점을 받는 오류 요약 */
 
+/** 제출 실패 시 초점을 받는 오류 요약 */
 export function ErrorSummary({ errors, titleId }: { errors: Record<string, string>; titleId: string }) {
   // 오류가 없으면 그리지 않는다.
   const entries = Object.entries(errors);

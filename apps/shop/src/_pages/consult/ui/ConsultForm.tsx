@@ -20,8 +20,8 @@ const rules = {
     pattern: [PHONE_PATTERN, "휴대폰 번호를 010-1234-5678 형식으로 입력해 주세요."] as [RegExp, string],
   },
 };
-/** 고가 상품 구매 상담 신청 (모의 접수) */
 
+/** 고가 상품 구매 상담 신청 (모의 접수) */
 export function ConsultForm({ product }: { product?: Product }) {
   // 칸별 오류
   const [errors, setErrors] = useState<Record<string, string>>({});

@@ -7,8 +7,8 @@ import type { CartCompat } from "../model/cartCompat";
 
 /** 부품 종류의 화면 이름(없으면 종류 이름 그대로) */
 const label = (part: string) => buildSlots.find((slot) => slot.part === part)?.label ?? part;
-/** 장바구니 PC 부품의 호환성 안내. 문제가 있을 때만 보인다. */
 
+/** 장바구니 PC 부품의 호환성 안내. 문제가 있을 때만 보인다. */
 export function CartCompatNotice({ compat }: { compat: CartCompat }) {
   // 심각한 문제(호환 안 됨)와
   const errors = compat.issues.filter((i) => i.level === "error");

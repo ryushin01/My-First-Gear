@@ -24,8 +24,9 @@ export function createLocalStore<T>(key: string, initial: T, parse: (value: unkn
         const parsed: unknown = JSON.parse(raw);
         value = parse(parsed) ?? initial;
       }
+    } catch {
       // 읽지 못하면 초기값을 쓴다.
-    } catch {}
+    }
   }
 
   return {
@@ -45,8 +46,9 @@ export function createLocalStore<T>(key: string, initial: T, parse: (value: unkn
       // 저장소에 적는다.
       try {
         window.localStorage.setItem(key, JSON.stringify(value));
+      } catch {
         // 저장하지 못해도 이번 화면에서는 값을 유지한다.
-      } catch {}
+      }
       // 구독자에게 알린다.
       listeners.forEach((listener) => listener());
     },
@@ -69,8 +71,8 @@ export function createLocalStore<T>(key: string, initial: T, parse: (value: unkn
     },
   };
 }
-/** 문자열 배열만 받는다. 배열이 아니면 null, 문자열이 아닌 항목은 뺀다. (비교 목록, 최근 본 상품, 최근 검색어) */
 
+/** 문자열 배열만 받는다. 배열이 아니면 null, 문자열이 아닌 항목은 뺀다. (비교 목록, 최근 본 상품, 최근 검색어) */
 export function parseStringList(value: unknown): string[] | null {
   return Array.isArray(value) ? value.filter((item): item is string => typeof item === "string") : null;
 }

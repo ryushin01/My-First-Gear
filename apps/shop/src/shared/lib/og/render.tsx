@@ -13,23 +13,23 @@ import { artSvg } from "@/shared/lib/art";
 
 /** 공유 이미지 크기(1200×630) */
 export const OG_SIZE = { width: 1200, height: 630 };
-/** 한글이 들어가므로 Satori가 읽을 수 있는 OTF 글꼴을 쓴다. 요청과 상관없으니 한 번만 읽는다. */
 
+/** 한글이 들어가므로 Satori가 읽을 수 있는 OTF 글꼴을 쓴다. 요청과 상관없으니 한 번만 읽는다. */
 const fontData = readFile(join(process.cwd(), "node_modules/pretendard/dist/public/static/Pretendard-Bold.otf"));
+
 /**
  * 머리글 로고는 사이트 머리글·파비콘과 같은 트로피 그림(public/brand/logo.png)을 그대로 읽는다. 로고 파일을 바꾸면 공유 이미지도 함께 바뀐다.
  * 빌드가 이 경로를 추적해 이 파일을 쓰는 서버 함수마다 넣는다(.next/server 아래의 .nft.json 파일).
  */
-
 /** 로고를 이미지 데이터 주소로 바꿔 둔다. */
 const logoSrc = readFile(join(process.cwd(), "public/brand/logo.png")).then((png) => `data:image/png;base64,${png.toString("base64")}`);
-/** 상품 그림(SVG)을 이미지 주소로 바꾼다. 선 색은 화면 글자색으로 칠한다(artSvg). */
 
+/** 상품 그림(SVG)을 이미지 주소로 바꾼다. 선 색은 화면 글자색으로 칠한다(artSvg). */
 export function artDataUri(art: GearArtValue) {
   return `data:image/svg+xml;base64,${Buffer.from(artSvg(art)).toString("base64")}`;
 }
-/** 화면 네 모서리의 조준선 하나 (사이트 HUD 틀과 같은 모양) */
 
+/** 화면 네 모서리의 조준선 하나 (사이트 HUD 틀과 같은 모양) */
 function Corner({ top, left }: { top: boolean; left: boolean }) {
   // 선 모양(흰색 3px)
   const line = "3px solid #f5f5f2";
@@ -46,8 +46,8 @@ function Corner({ top, left }: { top: boolean; left: boolean }) {
     />
   );
 }
-/** 사이트처럼 검은 바탕에 네 모서리 조준선을 단 1200×630 공유 이미지 틀 */
 
+/** 사이트처럼 검은 바탕에 네 모서리 조준선을 단 1200×630 공유 이미지 틀 */
 export async function renderOg(children: ReactNode) {
   return new ImageResponse(
     // 바깥 검은 바탕

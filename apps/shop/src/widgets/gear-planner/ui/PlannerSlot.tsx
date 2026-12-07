@@ -25,8 +25,8 @@ type PlannerSlotProps = {
   onPick: () => void;
   onClear: () => void;
 };
-/** 견적·셋업 플래너의 칸 하나: 고른 상품, 호환성 문제, 고르기·빼기 버튼 */
 
+/** 견적·셋업 플래너의 칸 하나: 고른 상품, 호환성 문제, 고르기·빼기 버튼 */
 export function PlannerSlot({ index, label, optional, product, emptyText, issues, errorPrefix, onPick, onClear }: PlannerSlotProps) {
   // 칸 번호를 두 자리로 만든다.
   const number = String(index + 1).padStart(2, "0");

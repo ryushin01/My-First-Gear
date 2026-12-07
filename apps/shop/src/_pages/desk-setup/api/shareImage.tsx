@@ -4,8 +4,8 @@ import { decodeSetup, setupSlots, setupTotal, toSetup } from "@mfg/catalog";
 import { getCatalog } from "@/entities/product/index.server";
 // 구성 이미지 그리기
 import { renderSet } from "@/shared/lib/og";
-/** 공유 주소의 셋업(`/setup?s=`)을 칸 순서대로 풀고 총액을 낸다. 공유 이미지와 미리보기 제목이 같은 값을 쓴다. */
 
+/** 공유 주소의 셋업(`/setup?s=`)을 칸 순서대로 풀고 총액을 낸다. 공유 이미지와 미리보기 제목이 같은 값을 쓴다. */
 export async function summarizeSetup(encoded: string) {
   // 주소 값은 500자까지만 읽고 푼다.
   const state = decodeSetup(encoded.slice(0, 500));
@@ -21,8 +21,8 @@ export async function summarizeSetup(encoded: string) {
   // 고른 장비가 하나라도 있을 때만 요약을 돌려준다.
   return rows.length > 0 ? { rows, total: setupTotal(setup) } : null;
 }
-/** GET /api/og/setup?s=… : 데스크 셋업 공유 이미지 (장비 그림·이름과 총액) */
 
+/** GET /api/og/setup?s=… : 데스크 셋업 공유 이미지 (장비 그림·이름과 총액) */
 export async function GET(request: Request) {
   // 주소의 s(셋업 문자열)로 요약을 만든다.
   const summary = await summarizeSetup(new URL(request.url).searchParams.get("s") ?? "");

@@ -1,7 +1,7 @@
 // 자식 타입
 import type { ReactNode } from "react";
-/** 채널 라벨과 큰 세리프 제목 */
 
+/** 채널 라벨과 큰 세리프 제목 */
 export function PageHeading({ label, title, children }: { label: string; title: string; children?: ReactNode }) {
   return (
     // 화면 머리말 영역

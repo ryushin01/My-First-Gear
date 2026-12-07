@@ -7,8 +7,8 @@ import { QuestionForm, ReviewForm } from "./CommunityForms";
 
 /** 목록을 불러오는 동안 보일 문구 */
 const loading = <p className="text-sm text-mute-200">불러오는 중…</p>;
-/** 상품 상세 아래의 후기와 Q&A */
 
+/** 상품 상세 아래의 후기와 Q&A */
 export function ProductCommunity({ productId, reviewCount }: { productId: string; reviewCount: number }) {
   // 좁은 화면에서는 위아래, 넓은 화면에서는 두 칸으로 나눈다.
   return (

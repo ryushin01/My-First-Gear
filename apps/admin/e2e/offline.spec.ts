@@ -3,11 +3,11 @@
 import AxeBuilder from "@axe-core/playwright";
 // Playwright 시험 도구
 import { expect, test, type Page } from "@playwright/test";
+
 /**
  * 인터넷 없이(localhost 밖 요청을 모두 막고) 로컬 DB(PGlite)로 띄운 쇼핑몰·어드민이 내용과 함께 뜨는지 봅니다.
  * 상품 그림(SVG)·글꼴·카탈로그는 저장소 안에 있고, 주문·회원·상담은 로컬 DB의 시드 데이터를 씁니다.
  */
-
 /** 쇼핑몰 주소 */
 const SHOP = `http://localhost:${process.env.E2E_SHOP_PORT ?? 3210}`;
 
@@ -31,8 +31,8 @@ function watch(page: Page) {
   });
   return { errors, failed };
 }
-/** 어드민은 사용자 지시로 레퍼런스 색을 그대로 써서 글자 대비(color-contrast) 규칙만 뺀다. 쇼핑몰은 모든 규칙을 검사한다. */
 
+/** 어드민은 사용자 지시로 레퍼런스 색을 그대로 써서 글자 대비(color-contrast) 규칙만 뺀다. 쇼핑몰은 모든 규칙을 검사한다. */
 async function expectAccessible(page: Page, { admin = false } = {}) {
   // CRT 겹침 층은 검사에서 뺀다.
   const builder = new AxeBuilder({ page }).exclude(".crt-overlay");
@@ -78,8 +78,8 @@ test("어드민 로그인: 인터넷 없이도 데모 비밀번호 안내가 보
   await expect(page.getByLabel("비밀번호")).toBeVisible();
   await expectAccessible(page, { admin: true });
 });
-// 새 로컬 DB에는 주문이 없어 주문 화면은 빈 안내를 보여 줍니다(표는 상품·회원 화면에서 봅니다).
 
+// 새 로컬 DB에는 주문이 없어 주문 화면은 빈 안내를 보여 줍니다(표는 상품·회원 화면에서 봅니다).
 for (const path of ["/products", "/orders", "/members"]) {
   // 어드민 화면마다: 로그인 화면으로 갔다가 데모 비밀번호로 들어가 로컬 DB 내용을 본다.
   // 상품 표가 길어 axe 검사가 오래 걸립니다.

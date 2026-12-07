@@ -9,11 +9,11 @@ import { fontVariables } from "../fonts";
 import { reportError } from "../monitoring";
 // 레이아웃이 없으니 전역 스타일을 직접 가져온다.
 import "../styles/globals.css";
+
 /**
  * 루트 레이아웃까지 실패했을 때의 화면(global-error.tsx). 레이아웃을 대신하므로 html·body·전역 스타일을 직접 둔다.
  * 앱의 다른 부분에 기대지 않도록 브라운관 틀만 그리고, 홈으로는 전체 페이지를 다시 불러온다.
  */
-
 export function GlobalErrorScreen({ error, retry }: { error: unknown; retry: () => void }) {
   // 오류를 모니터링으로 보낸다.
   useEffect(() => {

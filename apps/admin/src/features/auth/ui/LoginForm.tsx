@@ -20,8 +20,8 @@ export function LoginForm({ next, hint }: { next: string; hint: string | null })
     </>
   );
 }
-/** 데모 비밀번호를 쓰는 동안 비밀번호를 입력하지 않고 바로 들어가는 버튼 */
 
+/** 데모 비밀번호를 쓰는 동안 비밀번호를 입력하지 않고 바로 들어가는 버튼 */
 function DemoLoginButton({ next }: { next: string }) {
   // 액션 결과를 상태로 받는다.
   const [state, action] = useActionState(demoLoginAction, null);

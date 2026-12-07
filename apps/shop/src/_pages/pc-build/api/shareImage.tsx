@@ -6,8 +6,8 @@ import { summarizeBuild } from "@/entities/build";
 import { getCatalog } from "@/entities/product/index.server";
 // 구성 이미지 그리기
 import { renderSet } from "@/shared/lib/og";
-/** GET /api/og/build?b=… : 견적 공유 이미지 (부품 그림·이름과 총액, 가격은 지금 판매가) */
 
+/** GET /api/og/build?b=… : 견적 공유 이미지 (부품 그림·이름과 총액, 가격은 지금 판매가) */
 export async function GET(request: Request) {
   // 주소의 b(견적 문자열)로 요약을 만든다.
   const summary = summarizeBuild(new URL(request.url).searchParams.get("b") ?? "", await getCatalog());

@@ -13,9 +13,8 @@ it("다른 PostgreSQL 주 버전으로 만든 폴더는 그 버전과 할 일을
     // PGlite를 올리기 전에 만든 폴더(PostgreSQL 10)인 것처럼 둔다.
     writeFileSync(join(directory, "PG_VERSION"), "10\n");
     await expect(startLocalDb({ directory })).rejects.toThrow(/PostgreSQL 10에서 만든 폴더.*폴더를 지우고 다시 실행/);
-    // 끝나면 임시 폴더를 반드시 지운다.
   } finally {
+    // 끝나면 임시 폴더를 반드시 지운다.
     rmSync(directory, { recursive: true, force: true });
   }
-  // DB 기동이 느릴 수 있어 제한 시간을 60초로 늘린다.
-}, 60_000);
+}, 60_000); // DB 기동이 느릴 수 있어 제한 시간을 60초로 늘린다.

@@ -45,11 +45,11 @@ async function loadMigrations(): Promise<{ tag: string; sql: string }[]> {
     }),
   );
 }
+
 /**
  * 처음 쓸 때 마이그레이션(시드 포함)을 적용하고, 그 전에는 앱 질의를 기다리게 하는 브라우저 PGlite.
  * PGlite가 시작하면서 스스로 부르는 질의(_initArrayTypes, 버전 0.5.16)는 기다리지 않게 한다(기다리면 시작이 멈춘다).
  */
-
 class DemoPGlite extends PGlite {
   // 마이그레이션이 끝나면 풀리는 약속
   readonly #migrated: Promise<void>;
@@ -126,8 +126,8 @@ let cached: Db | null = null;
 export function resolveConnectionString(): string | null {
   return null;
 }
-/** 브라우저에서만 DB가 있다(빌드 중 정적 화면은 기본 카탈로그로 만든다). */
 
+/** 브라우저에서만 DB가 있다(빌드 중 정적 화면은 기본 카탈로그로 만든다). */
 export function demoDatabaseEnabled(): boolean {
   return typeof window !== "undefined";
 }

@@ -12,8 +12,8 @@ export async function listOrdersByUser(db: Db, userId: number) {
     limit: 50,
   });
 }
-/** 찜 */
 
+/** 찜 */
 /** 찜한 상품 id를 최근 찜한 순으로. */
 export async function listWishlist(db: Db, userId: number): Promise<string[]> {
   const rows = await db
@@ -29,8 +29,8 @@ export async function isWished(db: Db, userId: number, productId: string): Promi
   const row = await db.query.wishlists.findFirst({ where: and(eq(wishlists.userId, userId), eq(wishlists.productId, productId)) });
   return Boolean(row);
 }
-/** 찜을 켜거나 끈다. 바뀐 뒤 상태를 돌려준다. */
 
+/** 찜을 켜거나 끈다. 바뀐 뒤 상태를 돌려준다. */
 export async function toggleWish(db: Db, userId: number, productId: string): Promise<boolean> {
   // 먼저 지워 보고, 지운 행이 있으면 "꺼짐", 없으면 새로 넣어 "켜짐"으로 한다.
   const deleted = await db
@@ -41,8 +41,8 @@ export async function toggleWish(db: Db, userId: number, productId: string): Pro
   await db.insert(wishlists).values({ userId, productId });
   return true;
 }
-/** 저장한 견적 */
 
+/** 저장한 견적 */
 export async function saveBuild(db: Db, input: { userId: number; name: string; encoded: string; total: number }) {
   const [row] = await db.insert(savedBuilds).values(input).returning();
   return row;

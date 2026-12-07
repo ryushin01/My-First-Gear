@@ -33,8 +33,8 @@ import { CrtScreen } from "@/widgets/crt-screen";
 
 /** 속성: 주소의 slug(Promise) */
 type ProductPageProps = { params: Promise<{ slug: string }> };
-/** 화면 프레임은 Suspense 밖에 두어, 내용이 들어와도 본문 바로가기와 초점이 그대로 남게 한다. */
 
+/** 화면 프레임은 Suspense 밖에 두어, 내용이 들어와도 본문 바로가기와 초점이 그대로 남게 한다. */
 export function ProductPage({ params }: ProductPageProps) {
   return (
     <CrtScreen
@@ -234,8 +234,8 @@ export async function generateProductMetadata({ params }: ProductPageProps): Pro
     openGraph: { title: product.name, description, url: `/product/${product.slug}` },
   };
 }
-/** 검색 엔진용 상품 구조화 데이터 (schema.org Product) */
 
+/** 검색 엔진용 상품 구조화 데이터 (schema.org Product) */
 function ProductJsonLd({ product }: { product: Product }) {
   // 이름, 영문 이름, 설명, 브랜드, 분류, 상품 번호
   const data = {

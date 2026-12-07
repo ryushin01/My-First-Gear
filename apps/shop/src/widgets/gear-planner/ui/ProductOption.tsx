@@ -12,8 +12,8 @@ type ProductOptionProps = {
   warning?: string;
   onSelect: (productId: string) => void;
 };
-/** 고르기 대화상자의 후보 상품 버튼. 품절이면 누를 수 없다. */
 
+/** 고르기 대화상자의 후보 상품 버튼. 품절이면 누를 수 없다. */
 export function ProductOption({ product, warning, onSelect }: ProductOptionProps) {
   return (
     <button

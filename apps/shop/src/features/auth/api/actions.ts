@@ -11,11 +11,11 @@ import { endSession, signInWithPassword, type SignInResult } from "@/entities/me
 import { ACTION_FAILED_MESSAGE, EMAIL_PATTERN } from "@/shared/lib";
 // 요청자 IP와 오류 방어
 import { clientIp, guardAction } from "@/shared/lib/server";
+
 /**
  * values: 실패했을 때 입력값을 되돌려 준다. (React 폼 액션은 제출 뒤 폼을 비우므로 다시 채운다)
  * 결과 상태: 성공 여부, 안내, 칸별 오류, 이동할 곳, 입력값
  */
-
 export type AuthState = {
   ok: boolean;
   message: string;
@@ -74,8 +74,8 @@ export async function loginAction(_: AuthState, formData: FormData): Promise<Aut
     () => ({ ok: false, message: ACTION_FAILED_MESSAGE, values }),
   );
 }
-/** "데모 회원으로 둘러보기": 공개 데모 계정(README·로그인 화면에 적힌 값)으로 바로 로그인한다. 시도 제한은 같은 규칙을 탄다. */
 
+/** "데모 회원으로 둘러보기": 공개 데모 계정(README·로그인 화면에 적힌 값)으로 바로 로그인한다. 시도 제한은 같은 규칙을 탄다. */
 export async function demoLoginAction(_: AuthState, formData: FormData): Promise<AuthState> {
   if (!hasDatabase()) return { ok: false, message: NO_DB };
   return guardAction<AuthState>(
@@ -132,8 +132,8 @@ export async function signupAction(_: AuthState, formData: FormData): Promise<Au
         const result = await signInWithPassword(email, password);
         if (!result.ok) return { ok: false, message: "가입했지만 로그인하지 못했습니다. 로그인 화면에서 다시 시도해 주세요.", values };
         return { ok: true, message: `${user.name}님, 가입을 환영합니다.`, next: safeNext(formData.get("next")) };
-        // 이미 있는 이메일 등 안내용 오류는 그대로 보여 주고
       } catch (error) {
+        // 이미 있는 이메일 등 안내용 오류는 그대로 보여 주고
         if (error instanceof AuthError) return { ok: false, message: error.message, errors: { email: error.message }, values };
         // 그 밖의 오류는 위로 올려 방어 함수가 처리한다.
         throw error;

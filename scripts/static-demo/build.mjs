@@ -45,8 +45,8 @@ const env = { ...process.env, MFG_STATIC_DEMO: "1", NEXT_PUBLIC_SITE_URL: proces
 const build = spawnSync("pnpm", ["exec", "next", "build", "--webpack"], { cwd: dir, stdio: "inherit", env });
 // 실패하면 그 종료 코드로 끝낸다.
 if (build.status !== 0) process.exit(build.status ?? 1);
-// 서버 빌드 설정(헤더 포함)을 읽는다. 이 프로세스에는 MFG_STATIC_DEMO를 두지 않는다.
 
+// 서버 빌드 설정(헤더 포함)을 읽는다. 이 프로세스에는 MFG_STATIC_DEMO를 두지 않는다.
 // 데모 모드 표시를 지우고
 delete process.env.MFG_STATIC_DEMO;
 /** Next 설정 파일을 가져와 */

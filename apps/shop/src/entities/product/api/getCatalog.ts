@@ -9,11 +9,11 @@ import { applyMerch, getDb, hasDatabase, listMerch, reviewStats } from "@mfg/db"
 
 /** 판매 정보 캐시 태그. 어드민이 값을 바꾸면 이 태그를 비운다. */
 export const MERCH_TAG = "merch";
+
 /**
  * 상품별 판매 정보: DB 판매 정보(가격, 재고, 추천, 노출)와 DB 후기를 더한 평점·후기 수. 숨긴 상품은 빠진다.
  * DB에 연결할 수 없으면(로컬 빌드 등) 코드의 기본값을 쓴다.
  */
-
 export async function getSalesInfo(): Promise<SalesInfo[]> {
   // Next 캐시 지시문
   "use cache";
@@ -29,14 +29,14 @@ export async function getSalesInfo(): Promise<SalesInfo[]> {
     const [merch, stats] = await Promise.all([listMerch(db), reviewStats(db)]);
     // 평점·후기 수에 DB 후기를 더한다.
     return toSalesInfo(applyMerch(merch, undefined, stats));
-    // 읽지 못하면 오류를 남기고 기본 카탈로그를 쓴다.
   } catch (error) {
+    // 읽지 못하면 오류를 남기고 기본 카탈로그를 쓴다.
     console.error("[catalog] DB를 읽지 못해 기본 카탈로그를 씁니다.", error);
     return toSalesInfo(baseProducts);
   }
 }
-/** 판매 정보를 반영한 상품 목록 (서버 컴포넌트용) */
 
+/** 판매 정보를 반영한 상품 목록 (서버 컴포넌트용) */
 export async function getCatalog(): Promise<Product[]> {
   return withSalesInfo(baseProducts, await getSalesInfo());
 }

@@ -13,15 +13,16 @@ const listeners = new Set<() => void>();
 function prefersReducedMotion() {
   return window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
 }
-/** 움직이는 효과(노이즈, 깜빡임, 타임코드)를 켤지. 저장한 값이 없으면 OS의 동작 줄이기 설정을 따른다. */
 
+/** 움직이는 효과(노이즈, 깜빡임, 타임코드)를 켤지. 저장한 값이 없으면 OS의 동작 줄이기 설정을 따른다. */
 function read(): boolean {
   try {
     // 저장한 값이 있으면 그 값을 따른다.
     const stored = window.localStorage.getItem(STORAGE_KEY);
     if (stored) return stored === "on";
+  } catch {
     // 저장소를 못 쓰면 OS 설정을 따른다.
-  } catch {}
+  }
   // 저장한 값이 없으면 동작 줄이기를 켜지 않은 경우에만 효과를 켠다.
   return !prefersReducedMotion();
 }
@@ -38,8 +39,9 @@ export function setEffects(on: boolean) {
   // 저장소에도 적는다.
   try {
     window.localStorage.setItem(STORAGE_KEY, on ? "on" : "off");
+  } catch {
     // 저장하지 못해도 이번 화면에서는 적용한다.
-  } catch {}
+  }
   // 구독자에게 바뀌었다고 알린다.
   listeners.forEach((listener) => listener());
 }

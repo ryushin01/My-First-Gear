@@ -13,8 +13,8 @@ import { useMemberFlag, useMemberName } from "@/entities/member";
 import { callAction, useSubmitLock } from "@/shared/lib";
 // 찜 읽기·바꾸기 서버 액션
 import { getWishAction, toggleWishAction } from "../api/wishActions";
-/** 찜 버튼. 상태는 aria-pressed로 알린다. */
 
+/** 찜 버튼. 상태는 aria-pressed로 알린다. */
 export function WishButton({ productId, productName }: { productId: string; productName: string }) {
   // 로그인한 회원 이름
   const name = useMemberName();
@@ -55,10 +55,10 @@ export function WishButton({ productId, productName }: { productId: string; prod
             // 잠금을 푼다.
             lock.release();
             // 성공하면 바뀐 값과 안내를 보이고
+            // 성공하면 찜 상태를 바꾸고, 실패하면 서버가 준 안내를 보인다.
             if (result.ok) {
               setWished(Boolean(result.wished));
               setMessage(result.wished ? `${productName}을(를) 찜했습니다.` : "찜을 해제했습니다.");
-              // 실패하면 서버가 준 안내를 보인다.
             } else setMessage(result.message ?? "");
           });
         }}

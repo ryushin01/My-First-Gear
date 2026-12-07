@@ -27,21 +27,21 @@ export type PlaceOrderInput = {
 
 /** 주문 규칙 위반을 화면에 보여 줄 문구와 함께 알리는 오류. */
 export class OrderError extends Error {}
-/** 주문 번호: MFG-YYMMDD-NNNNNN. 날짜는 한국 시간, 뒤 6자리는 암호학적 난수 */
 
+/** 주문 번호: MFG-YYMMDD-NNNNNN. 날짜는 한국 시간, 뒤 6자리는 암호학적 난수 */
 export function newOrderId() {
   // en-CA 형식은 YYYY-MM-DD라 앞 두 글자와 -를 지우면 YYMMDD가 된다.
   const date = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Seoul" }).format(new Date()).slice(2).replaceAll("-", "");
   return `MFG-${date}-${randomInt(0, 1_000_000).toString().padStart(6, "0")}`;
 }
-/** 주문 번호가 이미 있으면 새 번호로 다시 넣는 횟수. 하루 100만 개 중 하나라 여러 번 겹칠 일은 없다. */
 
+/** 주문 번호가 이미 있으면 새 번호로 다시 넣는 횟수. 하루 100만 개 중 하나라 여러 번 겹칠 일은 없다. */
 const ORDER_ID_ATTEMPTS = 5;
+
 /**
  * 주문 줄을 상품별로 합친다. 같은 상품이 여러 줄이면 수량을 더하고(재고는 합친 수량으로 확인), 조립 서비스는 한 번만 받는다.
  * 화면은 같은 상품을 한 줄로 담지만 서버 액션은 누구나 직접 부를 수 있어, 줄마다 따로 확인하면 재고보다 많이 팔린다.
  */
-
 function mergeLines(lines: PlaceOrderInput["lines"]) {
   const merged = new Map<string, number>();
   for (const line of lines) {
@@ -52,12 +52,12 @@ function mergeLines(lines: PlaceOrderInput["lines"]) {
   }
   return [...merged].map(([itemId, quantity]) => ({ itemId, quantity }));
 }
+
 /**
  * 주문을 만든다. 가격은 클라이언트 값을 믿지 않고 DB 판매 정보로 다시 계산하며,
  * 재고를 한 트랜잭션 안에서 줄인다(판매 정보 행을 잠근다). 결제는 모의 결제다.
  * generateId는 테스트에서 주문 번호 충돌을 재현할 때만 넘긴다.
  */
-
 export async function placeOrder(db: Db, input: PlaceOrderInput, generateId: () => string = newOrderId): Promise<Order> {
   const lines = mergeLines(input.lines);
   if (lines.length === 0) throw new OrderError("주문할 상품이 없습니다.");
@@ -75,8 +75,8 @@ export async function placeOrder(db: Db, input: PlaceOrderInput, generateId: () 
     // for("update")로 행을 잠가, 같은 상품을 동시에 사는 주문이 순서대로 재고를 확인하게 한다.
     const merchRows = productIds.length ? await tx.select().from(productMerch).where(inArray(productMerch.productId, productIds)).for("update") : [];
     const merch = new Map(merchRows.map((m) => [m.productId, m]));
-    // 같은 제출을 이미 받았으면 그 주문을 그대로 돌려준다(판매 정보 행을 잠근 뒤라 동시에 와도 한 번만 만든다).
 
+    // 같은 제출을 이미 받았으면 그 주문을 그대로 돌려준다(판매 정보 행을 잠근 뒤라 동시에 와도 한 번만 만든다).
     const submitted = await findSubmitted(tx);
     if (submitted) return submitted;
 
@@ -104,9 +104,9 @@ export async function placeOrder(db: Db, input: PlaceOrderInput, generateId: () 
     const shipping = shippingFee(subtotal);
     const assembly = resolved.some((l) => l.itemId === "svc-assembly");
     const status: OrderStatus = assembly ? "assembling" : "paid";
+
     // 번호가 겹치면 트랜잭션을 깨지 않고(ON CONFLICT DO NOTHING) 새 번호로 다시 넣는다.
     // 같은 제출 번호가 그사이 들어왔다면(잠글 상품이 없는 주문끼리 동시에 온 경우) 그 주문을 돌려준다.
-
     let order: Order | undefined;
     for (let attempt = 0; attempt < ORDER_ID_ATTEMPTS && !order; attempt++) {
       [order] = await tx
@@ -155,8 +155,8 @@ export async function placeOrder(db: Db, input: PlaceOrderInput, generateId: () 
 
 /** 트랜잭션 객체의 타입: transaction 콜백의 첫 매개변수 타입을 꺼낸다. */
 type Tx = Parameters<Parameters<Db["transaction"]>[0]>[0];
-/** 취소한 주문의 상품 재고를 돌려준다(조립 서비스 줄은 판매 정보가 없어 건너뛴다). */
 
+/** 취소한 주문의 상품 재고를 돌려준다(조립 서비스 줄은 판매 정보가 없어 건너뛴다). */
 async function restoreStock(tx: Tx, orderId: string) {
   const lines = await tx.select().from(orderLines).where(eq(orderLines.orderId, orderId));
   for (const line of lines) {
@@ -171,8 +171,8 @@ async function restoreStock(tx: Tx, orderId: string) {
 export async function getOrder(db: Db, id: string): Promise<OrderWithLines | undefined> {
   return db.query.orders.findFirst({ where: eq(orders.id, id), with: { lines: true, events: { orderBy: (e, { asc }) => [asc(e.id)] } } });
 }
-/** 비회원 조회: 주문 번호와 받는 분 이름이 모두 맞아야 한다. */
 
+/** 비회원 조회: 주문 번호와 받는 분 이름이 모두 맞아야 한다. */
 export async function findOrderForBuyer(db: Db, id: string, name: string): Promise<OrderWithLines | undefined> {
   return db.query.orders.findFirst({
     // 번호는 대문자로, 이름은 공백을 지워 비교한다.
@@ -193,11 +193,11 @@ export async function listOrders(db: Db, options: { status?: OrderStatus; limit?
 
 /** 상태 변경 결과: 성공이면 주문, 실패면 이유. */
 export type StatusChange = { ok: true; order: Order } | { ok: false; reason: "not-found" | "cancelled" | "same" };
+
 /**
  * 어드민 상태 변경. 취소된 주문은 다시 바꿀 수 없고(재고가 이미 돌아갔다), 같은 상태로는 이력을 남기지 않는다.
  * 취소로 바꾸면 재고를 돌려준다. 조건을 건 UPDATE로 바꿔, 동시에 두 번 와도 한 번만 바뀌고 재고도 한 번만 돌아간다.
  */
-
 export async function updateOrderStatus(db: Db, id: string, status: OrderStatus): Promise<StatusChange> {
   return db.transaction(async (tx) => {
     const [row] = await tx
@@ -217,14 +217,14 @@ export async function updateOrderStatus(db: Db, id: string, status: OrderStatus)
     return { ok: true, order: row };
   });
 }
-/** 회원이 취소할 수 있는 상태: 결제 완료, 상품 준비 중 (조립·배송이 시작되면 취소할 수 없다) */
 
+/** 회원이 취소할 수 있는 상태: 결제 완료, 상품 준비 중 (조립·배송이 시작되면 취소할 수 없다) */
 export const CANCELLABLE: OrderStatus[] = ["paid", "preparing"];
+
 /**
  * 회원이 자기 주문을 취소한다. 재고를 되돌린다.
  * 상태를 읽고 바꾸는 대신 "취소할 수 있는 상태일 때만" 바꾸는 UPDATE 한 번으로, 동시에 두 번 눌러도 재고는 한 번만 돌아간다.
  */
-
 export async function cancelOrderByUser(db: Db, userId: number, id: string): Promise<{ ok: boolean; message: string }> {
   return db.transaction(async (tx) => {
     const [row] = await tx

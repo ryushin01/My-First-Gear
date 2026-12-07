@@ -63,9 +63,9 @@ export function BuildPlanner() {
   // 저장 중복 제출 잠금과 저장 중 상태
   const saveLock = useSubmitLock();
   const [saving, setSaving] = useState(false);
+
   // 공유 주소(마이페이지 "불러오기" 포함)로 들어오면 그 견적을 불러온다. 고르던 견적이 다르면 되돌릴 수 있게 남겨 두고,
   // 새로 고칠 때 다시 덮어쓰지 않도록 주소에서 공유 값을 지운다.
-
   const shared = params.get("b");
   useEffect(() => {
     if (!shared) return;

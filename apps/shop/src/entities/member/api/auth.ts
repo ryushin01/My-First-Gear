@@ -38,14 +38,14 @@ declare module "next-auth" {
     sessionToken?: string;
   }
 }
+
 /** 세션 유지 기간(7일). JWT 쿠키와 auth_sessions 행이 같은 기간이다. */
-
 export const SESSION_MAX_AGE = 60 * 60 * 24 * 7;
+
 /** 1.8.x까지 쓰던 세션 쿠키. 남아 있으면 로그인·로그아웃 때 지운다. */
-
 const LEGACY_SESSION_COOKIE = "mfg_session";
-/** 로그인 실패 이유. code는 서버 액션이 안내 문구를 고르는 데만 쓰고 화면에 그대로 내보내지 않는다. */
 
+/** 로그인 실패 이유. code는 서버 액션이 안내 문구를 고르는 데만 쓰고 화면에 그대로 내보내지 않는다. */
 /** 시도 제한에 걸림(locked) */
 export class LoginLockedError extends CredentialsSignin {
   code = "locked";
@@ -60,23 +60,23 @@ const credentialsSchema = z.object({
   email: z.string().trim().min(1).max(254),
   password: z.string().min(1).max(1024),
 });
+
 /**
  * 회원 세션 서명 키. Auth.js의 AUTH_SECRET 대신 저장소가 쓰던 MFG_SESSION_SECRET을 그대로 쓴다(새 비밀값 없음).
  * 운영(Vercel)에서는 꼭 있어야 하고, 이 컴퓨터에서 띄운 빌드는 로컬 전용 값을 쓴다.
  */
-
 export function sessionSecret(): string {
   const value = process.env.MFG_SESSION_SECRET;
   if (value) return value;
   if (process.env.NODE_ENV === "production" && process.env.VERCEL) throw new Error("MFG_SESSION_SECRET이 필요합니다.");
   return "dev-only-session-secret";
 }
+
 /**
  * 이메일·비밀번호 확인. 비밀번호 대입 방지: 같은 이메일+IP로 10분에 5번, 한 IP에서 여러 계정으로 10분에 30번 틀리면 잠시 막는다.
  * 이메일만 보면 남의 이메일로 일부러 틀려 그 사람을 잠글 수 있어 IP를 함께 본다.
  * 비밀번호를 확인하기 전에 실패 자리를 먼저 잡는다(동시에 대입해도 한도를 넘지 못하게). 맞으면 그 자리를 지운다.
  */
-
 async function authorize(input: Partial<Record<string, unknown>>) {
   // 입력 모양이 틀리면 로그인 실패
   const parsed = credentialsSchema.safeParse(input);
@@ -113,8 +113,8 @@ async function authorize(input: Partial<Record<string, unknown>>) {
 async function secureCookie() {
   return (await headers()).get("x-forwarded-proto") === "https";
 }
-/** 요청마다 설정을 만든다(비밀값·DB 연결을 빌드할 때가 아니라 요청 시점에 읽음). */
 
+/** 요청마다 설정을 만든다(비밀값·DB 연결을 빌드할 때가 아니라 요청 시점에 읽음). */
 function config(): NextAuthConfig {
   return {
     // 서명 키
@@ -177,6 +177,6 @@ function config(): NextAuthConfig {
     },
   };
 }
-/** Auth.js 함수(세션 읽기, 로그인, 로그아웃)를 내보낸다. */
 
+/** Auth.js 함수(세션 읽기, 로그인, 로그아웃)를 내보낸다. */
 export const { auth, signIn, signOut } = NextAuth(config);

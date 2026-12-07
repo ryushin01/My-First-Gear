@@ -31,8 +31,8 @@ import type { OrderSummary, PlaceOrderRequest, Result } from "../model/types";
 
 /** DB가 없을 때의 안내 */
 const NO_DB = "지금은 주문 서버에 연결할 수 없습니다. 잠시 후 다시 시도해 주세요.";
-/** 모의 결제로 주문을 만든다. 금액과 재고는 서버가 다시 확인한다. */
 
+/** 모의 결제로 주문을 만든다. 금액과 재고는 서버가 다시 확인한다. */
 export async function placeOrderAction(request: PlaceOrderRequest): Promise<Result<OrderSummary>> {
   // 구매자 정보를 먼저 확인한다: 이름·주소·휴대폰 형식
   const { buyer } = request;
@@ -67,8 +67,8 @@ export async function placeOrderAction(request: PlaceOrderRequest): Promise<Resu
       // 제출 번호는 영문·숫자·하이픈 8~64자일 때만 받는다(같은 번호로 다시 보내면 주문이 두 번 생기지 않는다).
       submissionId: /^[A-Za-z0-9-]{8,64}$/.test(request.submissionId ?? "") ? request.submissionId : null,
     });
-    // 주문 규칙 위반(재고 부족 등)은 안내 문구를 그대로 보여 준다.
   } catch (error) {
+    // 주문 규칙 위반(재고 부족 등)은 안내 문구를 그대로 보여 준다.
     if (error instanceof OrderError) return { ok: false, message: error.message };
     // 그 밖의 오류는 로그를 남기고
     // 커밋 응답만 끊겼을 수도 있어(주문은 저장됨) 결과를 모른다고 알린다. 화면은 같은 제출 번호로 다시 보낸다.
@@ -79,11 +79,11 @@ export async function placeOrderAction(request: PlaceOrderRequest): Promise<Resu
   updateTag(MERCH_TAG);
   return { ok: true, data: { id: order.id, status: order.status, total: order.total, lines: [] } };
 }
+
 /**
  * 비회원 주문 조회. 주문 번호(하루 100만 개)를 차례로 넣어 남의 주문을 찾지 못하게,
  * 같은 IP에서 맞지 않는 조회가 10분에 10번이면 잠시 막는다.
  */
-
 export async function lookupOrderAction(id: string, name: string): Promise<Result<OrderSummary | null>> {
   if (!hasDatabase()) return { ok: false, message: NO_DB };
   const db = getDb();

@@ -5,8 +5,8 @@ export const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 /** 필드별 규칙: 필수 안내 문구와 형식 검사(정규식과 안내 문구) */
 export type Rules = Record<string, { required?: string; pattern?: [RegExp, string] }>;
-/** 규칙에 맞지 않는 필드만 { 필드: 메시지 }로 돌려준다. */
 
+/** 규칙에 맞지 않는 필드만 { 필드: 메시지 }로 돌려준다. */
 export function validate(values: Record<string, string>, rules: Rules): Record<string, string> {
   // 오류를 모을 객체
   const errors: Record<string, string> = {};

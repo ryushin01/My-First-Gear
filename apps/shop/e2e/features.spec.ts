@@ -175,8 +175,8 @@ test("공유받은 견적은 한 번만 적용하고, 고르던 견적으로 되
   await expect(page.getByText("공유받은 견적을 불러왔습니다")).toBeVisible();
   await expect(page).toHaveURL(/\/build$/);
   await expect(cpuSlot()).toContainText("9800X3D");
-  // 바꾼 뒤 새로 고쳐도 공유 견적으로 다시 덮어쓰지 않는다
 
+  // 바꾼 뒤 새로 고쳐도 공유 견적으로 다시 덮어쓰지 않는다
   await page.getByRole("button", { name: /빼기\s*:\s*CPU$/ }).click();
   await page.reload();
   await expect(cpuSlot()).toContainText("부품을 골라 주세요");
@@ -230,8 +230,8 @@ test("공유 주소는 메신저 미리보기에 그 구성의 제목·이미지
   expect(image.status()).toBe(200);
   expect(image.headers()["content-type"]).toContain("image/png");
   expect((await request.get("/api/og/setup?s=nothing")).status()).toBe(400);
-  // 사람이 열면 견적 화면으로 넘어가 그 견적을 불러온다
 
+  // 사람이 열면 견적 화면으로 넘어가 그 견적을 불러온다
   await page.goto(`/share/build?b=${buildValue}`);
   await expect(page).toHaveURL(/\/build$/);
   await expect(page.getByRole("listitem").filter({ hasText: "01 · CPU" })).toContainText("9800X3D");

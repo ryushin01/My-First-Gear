@@ -9,8 +9,8 @@ import { encodeSetup, setupSlots, type SetupSlotId, type SetupState } from "@mfg
 import { createLocalStore } from "@/shared/lib";
 // 공유 값 되돌리기 도구
 import { createShareUndo } from "@/shared/lib/share-undo";
-/** 칸 이름을 키로, 상품 id 문자열을 값으로 가진 객체만 받는다. */
 
+/** 칸 이름을 키로, 상품 id 문자열을 값으로 가진 객체만 받는다. */
 function isSetupState(value: unknown): value is SetupState {
   // 객체가 아니거나 배열이면 거절
   if (typeof value !== "object" || value === null || Array.isArray(value)) return false;
@@ -54,8 +54,8 @@ export function clearSetupItem(slot: SetupSlotId) {
     return next;
   });
 }
-/** 공유 주소의 셋업으로 바꾼다. 고르던 셋업이 다르면 되돌릴 수 있게 남겨 둔다. */
 
+/** 공유 주소의 셋업으로 바꾼다. 고르던 셋업이 다르면 되돌릴 수 있게 남겨 둔다. */
 export const applySharedSetup = share.apply;
 export const restorePreviousSetup = share.restore;
 export const dismissPreviousSetup = share.dismiss;

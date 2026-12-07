@@ -10,12 +10,12 @@ type SelectProps = SelectHTMLAttributes<HTMLSelectElement> & {
   // 감싼 요소의 클래스 (폼 칸처럼 너비를 채울 때 flex 등)
   wrapperClassName?: string;
 };
+
 /**
  * 셀렉트: 브라우저 기본 화살표는 위치를 맞출 수 없어 appearance: none으로 끄고 직접 그린다(전역 기준).
  * 화살표 오른쪽 끝과 칸 오른쪽 끝 사이 = 글자와 칸 왼쪽 끝 사이(테두리 1px + 안쪽 여백), 오른쪽 여백은 화살표 자리만큼 넓힌다.
  * 화살표는 꾸밈이라 보조기기에서 숨기고 클릭을 셀렉트로 흘려보낸다.
  */
-
 const INSET = {
   sm: { select: "pl-2 pr-[26px]", arrow: "right-[9px]" },
   md: { select: "pl-3 pr-[30px]", arrow: "right-[13px]" },

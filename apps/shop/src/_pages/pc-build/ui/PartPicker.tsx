@@ -19,8 +19,8 @@ type PartPickerProps = {
   onClose: () => void;
   onSelect: (productId: string) => void;
 };
-/** 부품 고르기 대화상자. 대화상자 틀은 위젯(PickerDialog)이 맡는다. */
 
+/** 부품 고르기 대화상자. 대화상자 틀은 위젯(PickerDialog)이 맡는다. */
 export function PartPicker({ part, label, build, open, onClose, onSelect }: PartPickerProps) {
   // 호환 안 되는 상품 숨김(기본 켜짐)
   const [hideIncompatible, setHideIncompatible] = useState(true);

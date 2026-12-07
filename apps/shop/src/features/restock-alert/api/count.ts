@@ -4,8 +4,8 @@ import "server-only";
 import { listRestockByUser, type Db } from "@mfg/db";
 // 상품 판매 정보(재고)를 읽는 서버 함수
 import { getSalesInfo } from "@/entities/product/index.server";
-/** 재입고 알림을 신청한 상품 중 다시 들어온(재고가 있고 판매 중인) 것의 수. 머리글에 알린다. */
 
+/** 재입고 알림을 신청한 상품 중 다시 들어온(재고가 있고 판매 중인) 것의 수. 머리글에 알린다. */
 export async function countRestocked(db: Db, userId: number): Promise<number> {
   // 신청 목록과 판매 정보를 동시에 읽는다.
   const [requested, sales] = await Promise.all([listRestockByUser(db, userId), getSalesInfo()]);

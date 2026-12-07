@@ -3,11 +3,11 @@
 
 // 온라인 여부와 서비스 워커 등록 훅
 import { useOnline, useServiceWorker } from "@/shared/lib";
+
 /**
  * 인터넷 연결이 끊기면 알린다(화면 전환 없이 바뀌므로 role="status"). 재방문 오프라인용 서비스 워커도 여기서 등록한다.
  * 안내 영역은 늘 두고 내용만 바꿔야 화면 읽기 프로그램이 바뀐 내용을 읽는다.
  */
-
 export function OfflineNotice() {
   // 지금 연결되어 있는지
   const online = useOnline();

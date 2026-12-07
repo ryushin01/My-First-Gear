@@ -4,8 +4,8 @@ import { defineConfig, devices } from "@playwright/test";
 
 /** 데모 서버 포트(환경 변수로 바꿀 수 있고 기본은 4310) */
 const PORT = Number(process.env.E2E_DEMO_PORT ?? 4310);
-// 정적 데모 빌드(Cloudflare Workers(정적 자산)용, 브라우저 DB)를 검사한다. 먼저 `node scripts/static-demo/build.mjs shop`으로 빌드한다.
 
+// 정적 데모 빌드(Cloudflare Workers(정적 자산)용, 브라우저 DB)를 검사한다. 먼저 `node scripts/static-demo/build.mjs shop`으로 빌드한다.
 export default defineConfig({
   // 데모 시험 폴더
   testDir: "./e2e-demo",

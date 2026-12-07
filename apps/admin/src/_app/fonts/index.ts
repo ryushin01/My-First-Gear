@@ -9,8 +9,8 @@ import "@fontsource/noto-sans-kr/500.css";
 import "@fontsource/noto-sans-kr/700.css";
 // 대체 글꼴 지표와 --ff-ko 변수
 import "./korean.css";
-/** 영문 라벨·버튼·숫자: 둥글고 넓은 Lexend(가변 글꼴 하나로 300·400·500·700을 모두 쓴다). Google Fonts의 라틴 조각과 같은 글자 범위에만 쓴다. */
 
+/** 영문 라벨·버튼·숫자: 둥글고 넓은 Lexend(가변 글꼴 하나로 300·400·500·700을 모두 쓴다). Google Fonts의 라틴 조각과 같은 글자 범위에만 쓴다. */
 const latin = localFont({
   // 설치한 패키지의 라틴 가변 글꼴 파일
   src: "../../../node_modules/@fontsource-variable/lexend/files/lexend-latin-wght-normal.woff2",
@@ -27,7 +27,7 @@ const latin = localFont({
     },
   ],
 });
-/** 한글 본문·제목은 Noto Sans KR(./korean.css의 --ff-ko). 조각 파일이라 화면에 쓰인 글자의 조각만 받으므로 미리 받지 않는다. */
 
+/** 한글 본문·제목은 Noto Sans KR(./korean.css의 --ff-ko). 조각 파일이라 화면에 쓰인 글자의 조각만 받으므로 미리 받지 않는다. */
 /** <html>에 붙일 글꼴 변수 클래스 이름 */
 export const fontVariables = latin.variable;

@@ -2,11 +2,11 @@
 import type { NextConfig } from "next";
 // 정적 데모 빌드 설정을 입히는 함수
 import { withStaticDemo } from "../../scripts/static-demo/withStaticDemo.mjs";
+
 /**
  * 모든 응답에 붙이는 보안 헤더. 다른 사이트가 화면을 iframe으로 겹쳐 누르게 하는 클릭재킹, MIME 추측, 주소 유출을 막는다.
  * Next의 인라인 스크립트 때문에 script-src까지 막는 전체 CSP는 넣지 않는다(nonce를 쓰면 모든 화면이 요청마다 렌더링된다).
  */
-
 const securityHeaders = [
   // 다른 사이트가 이 화면을 프레임에 넣지 못하게 하고, 기준 주소·객체·폼 제출 대상을 제한한다.
   { key: "Content-Security-Policy", value: "frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'self'" },
@@ -51,6 +51,6 @@ const nextConfig: NextConfig = {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
 };
-// MFG_STATIC_DEMO=1이면 서버 없이 Cloudflare Workers(정적 자산)에 올리는 브라우저 데모로 빌드한다(docs/deploy.md).
 
+// MFG_STATIC_DEMO=1이면 서버 없이 Cloudflare Workers(정적 자산)에 올리는 브라우저 데모로 빌드한다(docs/deploy.md).
 export default withStaticDemo(nextConfig);

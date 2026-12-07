@@ -11,11 +11,11 @@ function safeEqual(a: string, b: string) {
   const right = Buffer.from(b);
   return left.length === right.length && timingSafeEqual(left, right);
 }
+
 /**
  * 어드민과 데모 초기화 함수가 판매 정보를 바꾼 뒤 호출한다.
  * 헤더 x-revalidate-secret이 MFG_REVALIDATE_SECRET과 같아야 한다.
  */
-
 export async function POST(request: Request) {
   // 서버에 정한 비밀값과
   const secret = process.env.MFG_REVALIDATE_SECRET;

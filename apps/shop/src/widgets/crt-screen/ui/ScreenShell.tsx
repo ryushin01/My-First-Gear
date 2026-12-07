@@ -3,12 +3,12 @@
 
 // 고유 id와 이벤트 타입
 import { useId, type MouseEvent, type ReactNode } from "react";
+
 /**
  * 본문 바로가기와 본문 영역.
  * Cache Components는 이전 화면을 숨긴 채 DOM에 남기므로 main id를 화면마다 다르게 만들고,
  * 바로가기는 자기 화면의 main으로만 초점을 옮긴다.
  */
-
 export function ScreenShell({ header, footer, children }: { header: ReactNode; footer: ReactNode; children: ReactNode }) {
   // 화면마다 다른 main id(useId에서 id에 쓸 수 없는 글자를 뺀다)
   const mainId = `main${useId().replace(/[^a-zA-Z0-9_-]/g, "")}`;

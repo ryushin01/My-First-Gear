@@ -1,10 +1,10 @@
 import { expect, test, type Page } from "@playwright/test";
+
 /**
  * 재방문 오프라인: 서비스 워커(public/sw.js)가 한 번 본 화면과 정적 파일을 기기에 담아 두어,
  * 인터넷이 끊겨도 그 화면을 다시 열 수 있고 끊김 안내(role="status")를 보여 줍니다. 본 적 없는 화면은 오프라인 안내 화면입니다.
  * 서비스 워커가 화면을 맡을 때까지 기다린다.
  */
-
 async function waitForServiceWorker(page: Page) {
   await page.evaluate(async () => {
     await navigator.serviceWorker.ready;
@@ -30,8 +30,8 @@ test("한 번 본 화면은 인터넷이 끊겨도 다시 열리고, 끊김 안�
   await expect(page.locator("main:visible")).toContainText("원");
   const notice = page.getByRole("status").getByText(/인터넷 연결이 끊겼습니다/);
   await expect(notice).toBeVisible();
-  // 다시 연결되면 안내가 사라진다
 
+  // 다시 연결되면 안내가 사라진다
   await context.setOffline(false);
   await expect(notice).toHaveCount(0);
   expect(errors, "런타임 오류").toEqual([]);

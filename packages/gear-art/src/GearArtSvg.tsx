@@ -15,12 +15,12 @@ type GearArtSvgProps = Omit<SVGProps<SVGSVGElement>, "children"> & {
   // 그림 설명
   label?: string;
 };
+
 /**
  * 상품 그림을 SVG로 바로 그린다(서버 전용: 공유 이미지, 정적 그림 파일).
  * 실사풍 그림(model)이 있으면 실제 제품 색과 모양으로, 없으면 종류별 선 그림을 currentColor로 그린다.
  * 그림 코드는 크므로 브라우저 번들에 넣지 않는다. 브라우저는 GearArt로 미리 만든 그림 파일을 받는다.
  */
-
 export function GearArtSvg({ art, label, ...props }: GearArtSvgProps) {
   // 표에서 자기 속성만 읽는다("constructor" 같은 물려받은 이름에 걸리지 않게).
   const model = art.model && Object.hasOwn(models, art.model) ? models[art.model] : undefined;

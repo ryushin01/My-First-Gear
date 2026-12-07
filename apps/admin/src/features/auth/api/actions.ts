@@ -20,8 +20,8 @@ import { DEMO_PASSWORD_HINT, usesDemoPassword } from "../model/demo";
 export async function loginAction(_: ActionState, formData: FormData): Promise<ActionState> {
   return signIn(String(formData.get("password") ?? ""), formData);
 }
-/** "데모로 둘러보기": 데모 비밀번호를 쓰는 동안(MFG_ADMIN_PASSWORD가 없거나 데모 값)에만 비밀번호 없이 들어간다. */
 
+/** "데모로 둘러보기": 데모 비밀번호를 쓰는 동안(MFG_ADMIN_PASSWORD가 없거나 데모 값)에만 비밀번호 없이 들어간다. */
 export async function demoLoginAction(_: ActionState, formData: FormData): Promise<ActionState> {
   // 운영 비밀번호가 정해져 있으면 거절한다.
   if (!usesDemoPassword()) return { ok: false, message: "데모 입장을 쓸 수 없습니다. 비밀번호로 로그인해 주세요." };

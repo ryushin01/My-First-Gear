@@ -4,8 +4,8 @@ import { act, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 // 주문 요청 타입
 import type { PlaceOrderRequest } from "@/entities/order";
-// 주문 슬라이스의 공개 API는 서버 액션(회원 인증)도 내보내므로, 여기서 쓰는 결제 수단 목록만 둔다.
 
+// 주문 슬라이스의 공개 API는 서버 액션(회원 인증)도 내보내므로, 여기서 쓰는 결제 수단 목록만 둔다.
 // 주문 모듈을 결제 수단 목록만 가진 가짜로 바꾼다.
 vi.mock("@/entities/order", () => ({ paymentMethods: [{ value: "card" }, { value: "transfer" }, { value: "easy" }] }));
 

@@ -1,7 +1,7 @@
 // 브라우저에서 도는 클라이언트 컴포넌트
 "use client";
-// 정적 데모 빌드(Cloudflare Workers(정적 자산))의 안내: 서버 없이 이 브라우저 안의 DB(PGlite, IndexedDB)로 돈다는 것과 데이터 초기화.
 
+// 정적 데모 빌드(Cloudflare Workers(정적 자산))의 안내: 서버 없이 이 브라우저 안의 DB(PGlite, IndexedDB)로 돈다는 것과 데이터 초기화.
 // 초기화 중인지 상태를 위한 훅
 import { useState } from "react";
 // 브라우저 DB, 초기화 함수, 시작 데이터 넣기

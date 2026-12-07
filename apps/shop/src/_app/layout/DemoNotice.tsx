@@ -8,8 +8,8 @@ import { useEffect, useState } from "react";
 function isDemoStatus(body: unknown): body is { demo: boolean } {
   return typeof body === "object" && body !== null && "demo" in body && typeof body.demo === "boolean";
 }
-/** 서버가 임시 데모 DB를 쓰는 동안(.env 없음, DB 끊김) 바꾼 내용이 서버를 다시 켜면 처음 상태로 돌아간다고 알린다. */
 
+/** 서버가 임시 데모 DB를 쓰는 동안(.env 없음, DB 끊김) 바꾼 내용이 서버를 다시 켜면 처음 상태로 돌아간다고 알린다. */
 export function DemoNotice() {
   // 데모 DB를 쓰는지(처음에는 아니라고 본다)
   const [demoDb, setDemoDb] = useState(false);

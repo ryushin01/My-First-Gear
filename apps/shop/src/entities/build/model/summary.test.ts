@@ -26,8 +26,8 @@ describe("공유 견적 요약", () => {
     // 총액에 두 서비스 요금이 더해진다.
     const fees = (getService("svc-assembly")?.price ?? 0) + (getService("svc-os")?.price ?? 0);
     expect(withAssembly?.total).toBe(cpu.price + gpu.price + fees);
-    // 조립을 맡기지 않으면 다른 서비스도 더하지 않는다(견적 화면과 같다).
 
+    // 조립을 맡기지 않으면 다른 서비스도 더하지 않는다(견적 화면과 같다).
     // OS 서비스만 골랐을 때
     const partsOnly = summarizeBuild(encodeBuild({ parts, services: ["svc-os"] }), products);
     // 서비스가 비고

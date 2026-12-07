@@ -14,12 +14,12 @@ type TitledSectionProps = {
   className?: string;
   titleClassName?: string;
 };
+
 /**
  * 제목과 aria-labelledby를 연결한 구역.
  * Cache Components는 이전 화면을 숨긴 채 DOM에 남기므로, id는 화면마다 다른 값을 넘긴다.
  * (서버의 useId는 화면마다 같은 값부터 시작해 겹칠 수 있다)
  */
-
 export function TitledSection({ id, title, children, as = "section", level = 2, className, titleClassName }: TitledSectionProps) {
   // 구역 태그(기본 section)
   const Tag = as;
