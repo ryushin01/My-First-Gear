@@ -3,6 +3,12 @@ import type { ReleaseNote } from "./rss";
 
 export const releaseNotes: ReleaseNote[] = [
   {
+    version: "1.12.0",
+    date: "2026-12-08",
+    summary:
+      'React 19.3의 최신 API로 리팩터링했습니다. 디자인과 오프라인 동작은 그대로입니다. 추가: 상품 카드의 그림을 누르면 상세 화면의 큰 그림 자리로 이어져 커지는 화면 전환(<ViewTransition>, entities/product의 ArtTransition). 화면 전체는 지금처럼 바로 바뀌고, 하단 "효과" 끄기와 동작 줄이기에서는 움직이지 않음 수정: 홈 캐러셀에서 옆 테이프를 마우스로 눌러도 넘어가지 않던 문제. 옆 테이프 자체에 inert를 걸어 브라우저가 클릭을 보내지 않았…',
+  },
+  {
     version: "1.11.6",
     date: "2026-12-07",
     summary:
@@ -54,11 +60,5 @@ export const releaseNotes: ReleaseNote[] = [
     date: "2026-12-05",
     summary:
       "모바일 어드민 머리글 한 가지를 고칩니다. 데스크톱 화면과 다른 기능은 그대로입니다. 수정: 좁은 화면(767.9px 이하)에서 어드민 머리글이 position: sticky인데 top: 0 바로 뒤의 inset: auto가 이를 덮어써 위 간격이 auto가 되었고, 그래서 스크롤하면 머리글이 화면 위에 붙지 않고 함께 올라가 사라졌습니다. 위 간격만 0으로 두는 inset: 0 auto auto로 고쳐 머리글(Menu 버튼 포함)이 스크롤해도 화면 위에 붙습니다. 고치기 전에 실패하던 E2E(…",
-  },
-  {
-    version: "1.10.3",
-    date: "2026-12-05",
-    summary:
-      "개발 도구와 문서만 바뀝니다. 화면과 기능은 그대로입니다(어드민 CSS의 형식 정리는 아래 참고). 추가: 커밋 전 검사 — husky + lint-staged(lint-staged.config.mjs). 바뀐 파일에 Prettier, TS·JS 파일에는 소속 앱의 ESLint(--fix, 경고 0), CSS에는 Stylelint(--fix)를 돌립니다. prepare로 설치하며 CI·.git이 없는 곳에서도 실패하지 않습니다 추가: Stylelint(stylelint-config-standar…",
   },
 ];

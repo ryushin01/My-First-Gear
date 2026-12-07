@@ -1,4 +1,4 @@
-import type { OrderStatus } from "@mfg/db";
+import { orderStatuses, type OrderStatus } from "@mfg/db";
 
 export const orderStatusLabel: Record<OrderStatus, string> = {
   paid: "결제 완료",
@@ -18,7 +18,7 @@ export const orderStatusTag: Record<OrderStatus, string> = {
   cancelled: "is-light",
 };
 
-export const orderStatusOptions = (Object.keys(orderStatusLabel) as OrderStatus[]).map((value) => ({
+export const orderStatusOptions = orderStatuses.map((value) => ({
   value,
   label: orderStatusLabel[value],
 }));

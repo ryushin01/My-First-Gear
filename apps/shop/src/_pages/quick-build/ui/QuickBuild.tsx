@@ -3,10 +3,12 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
-import { budgets, buildSlots, formatPrice, purposes, recommendBuild, type Purpose, type Recommendation } from "@mfg/catalog";
+import { budgets, buildSlots, formatPrice, isOneOf, purposes, recommendBuild, type Purpose, type Recommendation } from "@mfg/catalog";
 import { GearArt } from "@mfg/gear-art";
 import { replaceBuild } from "@/entities/build";
 import { useCatalog } from "@/entities/product";
+
+const purposeValues = purposes.map((purpose) => purpose.value);
 
 /** 예산과 용도를 고르면 호환되는 구성을 추천하고, 그대로 PC 견적으로 가져간다. */
 export function QuickBuild() {
@@ -18,7 +20,9 @@ export function QuickBuild() {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
     const budget = Number(data.get("budget"));
-    const purpose = String(data.get("purpose")) as Purpose;
+    const picked = data.get("purpose");
+    // 라디오 값만 오지만, 바깥에서 온 값이므로 목록에 없으면 첫 용도로 본다.
+    const purpose = isOneOf(purposeValues, picked) ? picked : purposeValues[0];
     setResult({ rec: recommendBuild(budget, purpose, catalog), budget, purpose });
   }
 

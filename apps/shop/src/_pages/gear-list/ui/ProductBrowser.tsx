@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname, useSearchParams } from "next/navigation";
-import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { useEffect, useEffectEvent, useId, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { brandsOf, isSortKey, listProducts, sortOptions, type CategoryGroupId, type CategoryId } from "@mfg/catalog";
 import { ProductCard, useCatalog } from "@/entities/product";
 import { Select } from "@/shared/ui";
@@ -84,11 +84,9 @@ export function ProductBrowser({ categoryId, group }: ProductBrowserProps) {
     window.history.replaceState(null, "", query ? `${pathname}?${query}` : pathname);
   }
 
-  useEffect(() => {
-    sync();
-    // 마운트할 때 한 번만 맞춘다.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  // 마운트할 때 한 번만 맞춘다. 이펙트 이벤트로 감싸 최신 sync를 읽되, 다시 돌리지는 않는다.
+  const syncOnMount = useEffectEvent(sync);
+  useEffect(() => syncOnMount(), []);
 
   return (
     <div className="flex flex-col gap-6">

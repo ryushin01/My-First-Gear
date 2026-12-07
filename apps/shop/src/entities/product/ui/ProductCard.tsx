@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { getCategory, type Product } from "@mfg/catalog";
 import { GearArt } from "@mfg/gear-art";
+import { ArtTransition } from "./ArtTransition";
 import { PriceTag } from "./PriceTag";
 import { BrandName, EnglishName } from "./ProductNames";
 
@@ -13,7 +14,9 @@ export function ProductCard({ product, headingLevel = 3 }: { product: Product; h
   return (
     <article className="group relative flex h-full flex-col gap-3 border border-white/15 bg-ink-deep/80 p-4 transition-colors hover:border-cream">
       <div className="relative grid aspect-square place-items-center overflow-hidden bg-black/50 text-cream">
-        <GearArt slug={product.slug} className="h-4/5 w-4/5" />
+        <ArtTransition slug={product.slug}>
+          <GearArt slug={product.slug} className="h-4/5 w-4/5" />
+        </ArtTransition>
         <span className="hud-tag absolute left-2 top-2 text-[11px]">{category.code}</span>
         {soldOut && <span className="hud-tag absolute right-2 top-2 text-[11px]">품절</span>}
         {product.purchaseMode === "consult" && (

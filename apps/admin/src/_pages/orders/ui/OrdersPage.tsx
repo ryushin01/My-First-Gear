@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { getDb, listOrders, orderStatuses, type OrderStatus } from "@mfg/db";
+import { isOneOf } from "@mfg/catalog";
+import { getDb, listOrders, orderStatuses } from "@mfg/db";
 import { orderStatusLabel, OrderStatusForm } from "@/features/order-status";
 import { formatDateTime, formatWon } from "@/shared/lib";
 import { AdminShell } from "@/widgets/admin-shell";
@@ -8,7 +9,7 @@ type OrdersPageProps = { searchParams: Promise<{ status?: string }> };
 
 export async function OrdersPage({ searchParams }: OrdersPageProps) {
   const { status } = await searchParams;
-  const current = orderStatuses.includes(status as OrderStatus) ? (status as OrderStatus) : undefined;
+  const current = isOneOf(orderStatuses, status) ? status : undefined;
   const orders = await listOrders(getDb(), { status: current });
 
   return (

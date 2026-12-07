@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState, useTransition } from "react";
-import { notifyMemberChanged, useMemberName } from "@/entities/member";
+import { useState, useTransition } from "react";
+import { useMemberFlag, useMemberName } from "@/entities/member";
 import { callAction, useSubmitLock } from "@/shared/lib";
 import { getWishAction, toggleWishAction } from "../api/wishActions";
 
@@ -11,28 +11,10 @@ import { getWishAction, toggleWishAction } from "../api/wishActions";
 export function WishButton({ productId, productName }: { productId: string; productName: string }) {
   const name = useMemberName();
   const pathname = usePathname();
-  const [wished, setWished] = useState<boolean | null>(null);
+  const [wished, setWished] = useMemberFlag(name, productId, () => getWishAction(productId));
   const [message, setMessage] = useState("");
   const [pending, startTransition] = useTransition();
   const lock = useSubmitLock();
-
-  useEffect(() => {
-    if (!name) return;
-    let alive = true;
-    // 불러오지 못하면 버튼을 켜 둔 채(눌러서 다시 시도) 둔다.
-    void callAction(
-      () => getWishAction(productId),
-      () => false,
-    ).then((value) => {
-      if (!alive) return;
-      // 서버 세션이 없으면 서버가 쿠키를 지웠다. 로그인 안내로 바꾼다.
-      if (value === null) notifyMemberChanged();
-      setWished(value);
-    });
-    return () => {
-      alive = false;
-    };
-  }, [name, productId]);
 
   if (!name) {
     return (

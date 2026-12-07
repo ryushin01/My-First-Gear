@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState, useTransition } from "react";
-import { notifyMemberChanged, useMemberName } from "@/entities/member";
+import { useState, useTransition } from "react";
+import { useMemberFlag, useMemberName } from "@/entities/member";
 import { callAction, useSubmitLock } from "@/shared/lib";
 import { getRestockAction, toggleRestockAction } from "../api/actions";
 import { refreshRestockedCount } from "../model/refreshRestocked";
@@ -12,27 +12,10 @@ import { refreshRestockedCount } from "../model/refreshRestocked";
 export function RestockButton({ productId }: { productId: string }) {
   const name = useMemberName();
   const pathname = usePathname();
-  const [on, setOn] = useState<boolean | null>(null);
+  const [on, setOn] = useMemberFlag(name, productId, () => getRestockAction(productId));
   const [message, setMessage] = useState("");
   const [pending, startTransition] = useTransition();
   const lock = useSubmitLock();
-
-  useEffect(() => {
-    if (!name) return;
-    let alive = true;
-    void callAction(
-      () => getRestockAction(productId),
-      () => false,
-    ).then((value) => {
-      if (!alive) return;
-      // 서버 세션이 없으면 서버가 쿠키를 지웠다. 로그인 안내로 바꾼다.
-      if (value === null) notifyMemberChanged();
-      setOn(value);
-    });
-    return () => {
-      alive = false;
-    };
-  }, [name, productId]);
 
   if (!name) {
     return (
