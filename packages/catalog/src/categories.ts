@@ -1,5 +1,7 @@
+// 카테고리 목록과 찾기 도우미. 순서가 곧 메뉴 순서이자 채널 번호(CH 01, 02, ...)다.
 import type { Category, CategoryGroup, CategoryId } from "./types";
 
+/** 대분류 목록. 메뉴에 이 순서대로 나온다. */
 export const categoryGroups: CategoryGroup[] = [
   { id: "pc-parts", name: "PC 부품", code: "PC PARTS" },
   { id: "peripherals", name: "주변기기", code: "PERIPHERALS" },
@@ -14,6 +16,7 @@ export const categoryGroups: CategoryGroup[] = [
   { id: "outdoor", name: "아웃도어", code: "OUTDOOR" },
 ];
 
+/** 소분류 목록. 앞에서부터 채널 번호가 붙으므로, 새 카테고리는 끝에 붙인다. */
 export const categories: Category[] = [
   { id: "cpu", group: "pc-parts", name: "CPU", code: "CPU" },
   { id: "mainboard", group: "pc-parts", name: "메인보드", code: "MAINBOARD" },
@@ -53,19 +56,22 @@ export const categories: Category[] = [
   { id: "desk-accessory", group: "desk-setup", name: "데스크 소품", code: "ACCESSORY", aliases: ["소품", "accessory"] },
 ];
 
+/** id로 빨리 찾으려고 Map을 미리 만든다. */
 const byId = new Map(categories.map((category) => [category.id, category]));
 
+/** id로 카테고리를 찾는다. 타입상 있는 id만 받으므로 못 찾으면 코드 오류라 던진다. */
 export function getCategory(id: CategoryId): Category {
   const category = byId.get(id);
   if (!category) throw new Error(`Unknown category: ${id}`);
   return category;
 }
 
+/** 문자열이 카테고리 id인지 확인하는 타입 가드. 주소에서 온 값을 좁힐 때 쓴다. */
 export function isCategoryId(value: string): value is CategoryId {
   return categories.some((category) => category.id === value);
 }
 
-/** 채널 번호. 카테고리 순서대로 01부터 붙인다. */
+/** 채널 번호. 카테고리 순서대로 01부터 붙인다(padStart로 두 자리). */
 export function channelOf(id: CategoryId): string {
   return String(categories.findIndex((category) => category.id === id) + 1).padStart(2, "0");
 }

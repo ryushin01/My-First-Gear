@@ -1,10 +1,8 @@
+// 1.1.0에서 더한 고가 상품. 시리즈마다 값이 높은 모델 위주로 골랐다.
+// 상품명과 사양은 실제 모델을 따르고, 가격, 재고, 평점, 후기 수는 모두 지어낸 값이다.
 import type { ArtKind, CategoryId, PartCompat, Product, PurchaseMode, Spec } from "./types";
 
-/*
- * 1.1.0에서 더한 고가 상품. 시리즈마다 값이 높은 모델 위주로 골랐다.
- * 상품명과 사양은 실제 모델을 따르고, 가격, 재고, 평점, 후기 수는 모두 지어낸 값이다.
- */
-
+/** 한 줄 입력 모양(Row). Product보다 짧게 적으려고 그림 값(kind·accent·variant)을 펼쳐 두고, 사양은 [이름, 값] 짝으로 받는다. */
 type Row = {
   id: string;
   slug: string;
@@ -14,6 +12,7 @@ type Row = {
   price: number;
   listPrice?: number;
   stock: number;
+  // 기본값은 cart(장바구니). 자동차처럼 고가 상품만 consult로 적는다.
   purchaseMode?: PurchaseMode;
   kind: ArtKind;
   accent: string;
@@ -22,6 +21,7 @@ type Row = {
   description: string;
   specs: [string, string][];
   compat?: PartCompat;
+  // Product["footprint"]: Product 타입에서 그 속성의 타입만 꺼내 쓴다(인덱스 접근 타입).
   footprint?: Product["footprint"];
   rating: number;
   reviewCount: number;
@@ -29,11 +29,14 @@ type Row = {
   releasedAt: string;
 };
 
+/** Row를 Product로 바꾸는 함수. 매개변수에서 구조 분해하며 purchaseMode의 기본값을 정하고, 나머지는 row에 모은다. */
 const product = ({ kind, accent, variant, specs, purchaseMode = "cart", ...row }: Row): Product => ({
   ...row,
   purchaseMode,
+  // variant가 있을 때만 넣는다. 실사풍 그림 키는 상품 slug와 같다.
   // 실사풍 그림은 상품 slug를 키로 @mfg/gear-art에 있다(models/premium.tsx).
   art: { kind, accent, ...(variant ? { variant } : {}), model: row.slug },
+  // [이름, 값] 짝을 { label, value } 객체로 바꾼다.
   specs: specs.map(([label, value]): Spec => ({ label, value })),
 });
 

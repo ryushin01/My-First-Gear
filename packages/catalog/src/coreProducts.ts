@@ -1,24 +1,31 @@
+// 포트폴리오용 가상 상품 데이터(처음부터 있던 상품). PC 부품, 주변기기, 노트북·오디오·게임기·탈것·시계·캠핑까지.
+// 상품명은 실제 모델명이지만 가격, 재고, 평점, 후기 수는 모두 지어낸 값이다.
+// 각 상품은 Product 타입(types.ts)의 모양을 그대로 따른다. 첫 상품에 필드마다 설명을 달아 두었다.
 import type { Product } from "./types";
 
-/**
- * 포트폴리오용 가상 상품 데이터.
- * 상품명은 실제 모델명이지만 가격, 재고, 평점, 후기 수는 모두 지어낸 값이다.
- */
+/** Product[] 타입을 붙여 두면 필드 이름을 틀리거나 빠뜨렸을 때 바로 타입 오류가 난다. */
 export const coreProducts: Product[] = [
   // CPU
   {
+    // DB·장바구니가 쓰는 고유 id. 카테고리 약어와 번호로 짓는다.
     id: "p-cpu-001",
+    // 주소에 쓰는 이름(/product/amd-ryzen-7-9800x3d). 그림 파일 이름도 이것을 쓴다.
     slug: "amd-ryzen-7-9800x3d",
     name: "AMD 라이젠7 9800X3D",
     brand: "AMD",
     categoryId: "cpu",
+    // 판매가(원). 숫자의 _는 자릿수 구분일 뿐 값에는 영향이 없다.
     price: 689_000,
+    // 정가가 있으면 목록에 할인율이 나온다.
     listPrice: 729_000,
     stock: 34,
+    // cart는 장바구니로, consult는 상담 신청으로 판다.
     purchaseMode: "cart",
+    // 상품 그림 고르기: 종류(kind), 강조 색(accent), 모양 변형(variant), 실사풍 그림 키(model).
     art: { kind: "cpu", accent: "#ff3131", variant: "am5", model: "amd-ryzen-7-9800x3d" },
     tagline: "게임 프레임을 끌어올리는 3D V-Cache",
     description: "8코어 16스레드에 큰 L3 캐시를 쌓아 게임에서 특히 강한 AM5 프로세서입니다.",
+    // 상세 화면 사양 표의 줄들.
     specs: [
       { label: "소켓", value: "AM5" },
       { label: "코어/스레드", value: "8 / 16" },
@@ -27,11 +34,14 @@ export const coreProducts: Product[] = [
       { label: "TDP", value: "120W" },
       { label: "내장 그래픽", value: "있음" },
     ],
+    // PC 견적의 호환성 검사에 쓰는 값. part가 cpu이면 소켓·메모리 규격·TDP·내장 그래픽을 적는다.
     compat: { part: "cpu", socket: "AM5", memoryType: "DDR5", tdp: 120, integratedGraphics: true },
     rating: 4.9,
     reviewCount: 1284,
+    // 판매량 순위(작을수록 위).
     salesRank: 1,
     releasedAt: "2024-11-07",
+    // 홈 캐러셀에 싣는 추천 상품.
     featured: true,
   },
   {

@@ -1,10 +1,8 @@
+// 퓨처테리어 커뮤니티(셋업상담, 나만의 데스크셋업) 게시글에 자주 나온 데스크 셋업 장비.
+// 상품명은 실제 모델명이지만 가격, 재고, 평점, 후기 수는 모두 지어낸 값이다.
 import type { ArtKind, CategoryId, Product, Spec } from "./types";
 
-/*
- * 퓨처테리어 커뮤니티(셋업상담, 나만의 데스크셋업) 게시글에 자주 나온 데스크 셋업 장비.
- * 상품명은 실제 모델명이지만 가격, 재고, 평점, 후기 수는 모두 지어낸 값이다.
- */
-
+/** 한 줄 입력 모양(Row). 그림 값은 펼쳐 두고 사양은 [이름, 값] 짝으로 적어 데이터를 짧게 쓴다. */
 type Row = {
   id: string;
   slug: string;
@@ -26,6 +24,7 @@ type Row = {
   featured?: boolean;
 };
 
+/** Row를 Product로 바꾼다. 데스크 셋업 장비는 모두 장바구니로 팔고, 실사풍 그림 키는 slug다. */
 const product = ({ kind, accent, specs, ...row }: Row): Product => ({
   ...row,
   purchaseMode: "cart",
