@@ -1,16 +1,20 @@
+// README 화면 촬영(pnpm --dir apps/admin screenshots)
 import { expect, test, type Page } from "@playwright/test";
 
 /**
  * README 화면 촬영 (pnpm --dir apps/admin screenshots, 먼저 pnpm build). 결과: 저장소 루트의 docs/images/*.jpg
  * 쇼핑몰과 어드민을 같은 임시 DB로 띄워(serve-both) 데모 계정의 주문·견적·문의를 만든 뒤 찍습니다.
  * 회원·주문·문의는 모두 가상 데이터입니다. SCREENSHOTS=1일 때만 프로젝트가 생깁니다.
+ * 쇼핑몰 주소와 결과 폴더
  */
 const SHOP = `http://localhost:${process.env.E2E_SHOP_PORT ?? 3210}`;
 const OUT = "../../docs/images";
 
+// 앞 시험이 만든 데이터를 뒤 시험이 이어 쓰므로 차례대로 돌린다.
 test.describe.configure({ mode: "serial" });
 test.setTimeout(180_000);
 
+/** 화면이 잠잠해지고 글꼴이 준비된 뒤 JPEG로 저장한다. */
 async function shoot(page: Page, name: string) {
   await page.waitForLoadState("networkidle", { timeout: 10_000 }).catch(() => {});
   await page.evaluate(() => document.fonts.ready);
@@ -18,14 +22,15 @@ async function shoot(page: Page, name: string) {
   await page.screenshot({ path: `${OUT}/${name}.jpg`, type: "jpeg", quality: 82 });
 }
 
+/** 해당 구역이 화면 위쪽에 오도록 스크롤한다. */
 async function scrollToSection(page: Page, labelledby: string) {
   await page.locator(`section[aria-labelledby="${labelledby}"]`).evaluate((element) => {
     window.scrollTo({ top: element.getBoundingClientRect().top + window.scrollY - 24, behavior: "instant" });
   });
   await page.waitForTimeout(800);
 }
-
 /** 홈의 조립 연출(고정 화면) 진행도 ratio 위치로 옮깁니다. */
+
 async function assembly(page: Page, ratio: number) {
   await page.goto(SHOP);
   await page.locator('section[aria-labelledby="home-assembly"]').evaluate((element, at) => {
@@ -34,17 +39,18 @@ async function assembly(page: Page, ratio: number) {
   }, ratio);
   await page.waitForTimeout(3000);
 }
-
 /** 빠른 견적에서 PC 견적 화면(/build)으로 넘어가 편집기가 그려질 때까지 기다립니다. */
+
 async function openedBuildEditor(page: Page) {
   await page.waitForURL((url) => url.pathname === "/build");
-  await expect(page.getByRole("heading", { name: "PC 견적", level: 1 })).toBeVisible();
   // CPU 칸이 그려지고(고르기·바꾸기 중 하나), 추천 CPU가 들어가 있어 '바꾸기'인지 확인합니다.
+  await expect(page.getByRole("heading", { name: "PC 견적", level: 1 })).toBeVisible();
   await expect(page.getByRole("button", { name: /(고르기|바꾸기)\s*:\s*CPU$/ })).toHaveCount(1);
   await expect(page.getByRole("button", { name: /바꾸기\s*:\s*CPU$/ })).toHaveCount(1);
   await expect(page.getByRole("button", { name: /고르기\s*:\s*CPU$/ })).toHaveCount(0);
 }
 
+/** 쇼핑몰에 데모 계정으로 로그인한다. */
 async function loginShop(page: Page) {
   await page.goto(`${SHOP}/login?next=/my`);
   await page.getByRole("textbox", { name: "이메일", exact: true }).fill("demo@myfirstgear.dev");
@@ -53,6 +59,7 @@ async function loginShop(page: Page) {
   await expect(page.getByRole("heading", { name: "김기어님의 채널" })).toBeVisible();
 }
 
+/** 어드민에 로그인한다. */
 async function loginAdmin(page: Page) {
   await page.goto("/login");
   await page.getByLabel("비밀번호").fill("demo-admin");
@@ -60,9 +67,11 @@ async function loginAdmin(page: Page) {
   await page.waitForURL((url) => !url.pathname.startsWith("/login"));
 }
 
+// 쇼핑몰 데스크톱 화면
 test.describe("쇼핑몰", () => {
   test.use({ viewport: { width: 1440, height: 900 } });
 
+  // 홈, 모니터 구역, 빠른 견적, 견적, 상품 상세, 비교, 조립 연출을 찍는다.
   test("홈·견적·상세·비교·후기", async ({ page }) => {
     await page.goto(SHOP);
     await page.waitForTimeout(2500);
@@ -95,9 +104,10 @@ test.describe("쇼핑몰", () => {
     await shoot(page, "shop-assembly");
   });
 
+  // 회원 채널과 상품 후기·질문 화면
   test("회원 채널과 상품 후기·질문", async ({ page }) => {
-    await loginShop(page);
     // 견적 하나 저장, 주문 하나, 1:1 문의 하나(가상 데이터)
+    await loginShop(page);
     await page.goto(`${SHOP}/build/quick`);
     await page.getByRole("radio", { name: "200만 원 이하" }).check();
     await page.getByRole("radio", { name: /^게임/ }).check();
@@ -139,6 +149,7 @@ test.describe("쇼핑몰", () => {
   });
 });
 
+// 모바일 쇼핑몰: 홈과 조립 연출
 test.describe("모바일 쇼핑몰", () => {
   test.use({ viewport: { width: 360, height: 780 } });
 
@@ -152,6 +163,7 @@ test.describe("모바일 쇼핑몰", () => {
   });
 });
 
+// 어드민: 대시보드, 상품, 문의
 test.describe("어드민", () => {
   test.use({ viewport: { width: 1440, height: 900 } });
 
