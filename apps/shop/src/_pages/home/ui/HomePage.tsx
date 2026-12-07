@@ -1,26 +1,40 @@
+// 링크
 import Link from "next/link";
+// 분류 목록, 채널 번호, 추천 상품
 import { categories, channelOf, featuredProducts } from "@mfg/catalog";
+// 판매 정보를 반영한 카탈로그 읽기
 import { getCatalog } from "@/entities/product/index.server";
+// 상품 카드와 최근 본 상품
 import { ProductCard, RecentlyViewed } from "@/entities/product";
+// HUD 화면 틀
 import { CrtScreen } from "@/widgets/crt-screen";
+// 조립 장면
 import { AssemblySequence } from "./AssemblySequence";
+// 추천 캐러셀
 import { TapeCarousel } from "./TapeCarousel";
 
+/** 홈 화면(서버 컴포넌트) */
 export async function HomePage() {
-  const products = await getCatalog();
+  // 판매 정보를 반영한 카탈로그를 읽는다.
   // 판매량 순으로 한 줄(4개)만 싣고 나머지는 모니터 목록에서 본다.
+  const products = await getCatalog();
   const monitors = products
     .filter((p) => p.categoryId === "monitor")
     .sort((a, b) => a.salesRank - b.salesRank)
     .slice(0, 4);
   return (
+    // 화면 틀 이름은 "CH 01 · HOME"
     <CrtScreen source="CH 01 · HOME">
+      {/* 화면 제목(눈에는 보이지 않고 보조기기에 읽힌다). */}
       <h1 className="sr-only">My First Gear, 첫 장비를 고르는 기어 숍</h1>
       <div className="flex flex-col gap-20 py-6">
+        {/* 추천 상품 캐러셀 */}
         <TapeCarousel products={featuredProducts(products)} />
 
+        {/* 최근 본 상품(기록이 있을 때만 보임) */}
         <RecentlyViewed />
 
+        {/* 모니터가 있으면 게이밍 모니터 구역을 보인다. */}
         {monitors.length > 0 && (
           <section aria-labelledby="home-monitors" className="flex flex-col gap-6">
             <div className="flex flex-wrap items-end justify-between gap-4">
@@ -31,10 +45,12 @@ export async function HomePage() {
                 </h2>
                 <p className="text-mute-100">49인치 32:9 슈퍼 울트라와이드부터 27인치 4K까지, OLED 게이밍 모니터를 모았습니다.</p>
               </div>
+              {/* 모니터 전체 목록으로 가는 링크 */}
               <Link href="/gear/monitor" className="inline-flex min-h-8 items-center font-mono text-xs uppercase text-label hover:text-cream">
                 모니터 전체 보기 <span aria-hidden="true">→</span>
               </Link>
             </div>
+            {/* 모니터 카드 네 개 */}
             <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {monitors.map((product) => (
                 <li key={product.id}>
@@ -45,15 +61,18 @@ export async function HomePage() {
           </section>
         )}
 
+        {/* 채널(분류) 목록 구역 */}
         <section aria-labelledby="home-channels" className="flex flex-col gap-6">
           <div className="flex items-end justify-between gap-4">
             <h2 id="home-channels" className="font-display text-4xl md:text-6xl">
               채널 목록
             </h2>
+            {/* 전체 기어 링크 */}
             <Link href="/gear" className="inline-flex min-h-8 items-center font-mono text-xs uppercase text-label hover:text-cream">
               전체 기어 보기 <span aria-hidden="true">→</span>
             </Link>
           </div>
+          {/* 분류마다 채널 번호와 이름을 가진 링크 */}
           <ul className="grid grid-cols-2 border-l border-t border-white/15 sm:grid-cols-3 lg:grid-cols-7">
             {categories.map((category) => (
               <li key={category.id} className="border-b border-r border-white/15">
@@ -69,8 +88,10 @@ export async function HomePage() {
           </ul>
         </section>
 
+        {/* 스크롤로 부품이 모이는 조립 장면 */}
         <AssemblySequence />
 
+        {/* PC 견적·조립 안내 구역과 링크 네 개(견적, 빠른 견적, 조립, 데스크 셋업) */}
         <section aria-labelledby="home-build" className="grid gap-6 border-t border-white/10 pt-10 md:grid-cols-2">
           <div className="flex flex-col gap-3">
             <p className="mono-label">[PC Build · Assembly]</p>
