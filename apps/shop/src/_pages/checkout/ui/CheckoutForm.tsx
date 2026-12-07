@@ -1,15 +1,26 @@
+// 폼 상태를 쓰는 클라이언트 컴포넌트
 "use client";
 
+// 링크
 import Link from "next/link";
+// 상태·참조·고유 id 훅과 폼 이벤트 타입
 import { useId, useRef, useState, type FormEvent } from "react";
+// 가격 표시 형식
 import { formatPrice } from "@mfg/catalog";
+// 장바구니 비우기, 요약 계산, 요약 훅
 import { clearCart, summarizeCart, useCartSummary } from "@/entities/cart";
+// 주문 상태 이름, 결제 수단, 주문 서버 액션과 타입
 import { orderStatusLabel, paymentMethods, placeOrderAction, type OrderSummary, type PaymentMethod } from "@/entities/order";
+// 판매 정보가 반영된 카탈로그 읽기 훅
 import { useCatalog } from "@/entities/product";
+// 결과를 모르는 결제 요청 보관
 import { rememberPendingOrder, usePendingOrder } from "../model/pendingOrder";
+// 서버 액션 호출 도우미, 형식 검사, 중복 제출 잠금
 import { ACTION_FAILED_MESSAGE, callAction, EMAIL_PATTERN, PHONE_PATTERN, useSubmitLock, validate } from "@/shared/lib";
+// 오류 요약과 입력 칸
 import { ErrorSummary, TextAreaField, TextField } from "@/shared/ui";
 
+/** 검사 규칙: 이름·휴대폰·주소는 필수, 휴대폰·이메일은 형식을 맞춰야 한다. */
 const rules = {
   name: { required: "받는 분 이름을 입력해 주세요." },
   phone: {
@@ -19,37 +30,49 @@ const rules = {
   email: { pattern: [EMAIL_PATTERN, "이메일 주소 형식이 아닙니다. 예: gear@example.com"] as [RegExp, string] },
   address: { required: "배송 주소를 입력해 주세요." },
 };
-
 /** 결과를 모르는 실패 뒤 안내. 이미 접수됐을 수 있어 입력을 잠그고 처음 보낸 내용 그대로 다시 확인한다. */
+
 const UNCERTAIN_MESSAGE =
   "결제 결과를 확인하지 못했습니다. 이미 접수됐을 수 있어 입력을 잠갔습니다. 아래 버튼으로 같은 내용을 다시 보내면 결과를 확인합니다(주문은 한 번만 만들어집니다).";
-
 /** 결제 제출 번호. 응답이 끊겨 다시 결제할 때 같은 번호를 보내 서버가 주문을 두 번 만들지 않게 한다. */
+
 function newSubmissionId() {
+  // randomUUID가 있으면 쓰고, 없으면 시각과 무작위 글자로 만든다.
   return typeof crypto !== "undefined" && "randomUUID" in crypto
     ? crypto.randomUUID()
     : `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 12)}`;
 }
 
+/** 결제 폼 */
 export function CheckoutForm() {
+  // 지금 장바구니 요약
   const live = useCartSummary();
+  // 판매 정보가 반영된 카탈로그
   const catalog = useCatalog();
+  // 완료된 주문(없으면 null)
   const [done, setDone] = useState<OrderSummary | null>(null);
+  // 서버가 돌려준 오류 문구
   const [serverError, setServerError] = useState("");
+  // 칸별 오류
   const [errors, setErrors] = useState<Record<string, string>>({});
+  // 결제 처리 중인지
   const [submitting, setSubmitting] = useState(false);
+  // 선택한 결제 수단(처음은 카드)
   const [payment, setPayment] = useState<PaymentMethod>("card");
+  // 오류 요약으로 초점을 옮길 때 쓰는 영역 참조
   const summaryRef = useRef<HTMLDivElement>(null);
+  // 중복 제출 잠금
   const lock = useSubmitLock();
   // 결과를 모르는 결제 요청. 남아 있는 동안은 입력을 잠그고 이 요청(같은 제출 번호·같은 내용)을 그대로 다시 보낸다.
   // 다른 내용으로 다시 보내면 서버는 같은 번호의 이전 주문을 돌려주므로, 바뀐 내용이 접수된 것처럼 보일 수 있다.
   // 새로 고쳐도 이 탭에 남아 있다(sessionStorage).
   const pending = usePendingOrder();
-  const titleId = useId();
+  // 오류 요약 id(고정 id를 쓰지 않는다)
   // 결과를 모르는 요청이 남아 있으면(새로 고친 뒤 포함) 그 안내를 보여 준다.
+  const titleId = useId();
   const shownError = serverError || (pending ? UNCERTAIN_MESSAGE : "");
-
   // 결과를 모르는 동안은 다시 보낼 요청의 줄과 금액을 보여 준다(그사이 장바구니가 바뀌어도 화면과 보낼 내용이 같게).
+
   const { lines, shipping, total } = pending
     ? summarizeCart(
         pending.lines.map((line) => ({ productId: line.itemId, quantity: line.quantity })),
@@ -57,6 +80,7 @@ export function CheckoutForm() {
       )
     : live;
 
+  // 주문이 접수되면 주문 번호·상태·금액과 이동 링크를 보인다.
   if (done) {
     return (
       <div role="status" className="flex flex-col gap-6">
@@ -82,6 +106,7 @@ export function CheckoutForm() {
     );
   }
 
+  // 주문할 상품이 없으면 안내를 보인다(결제 중에는 보이지 않는다).
   if (lines.length === 0 && !submitting) {
     return (
       <p className="py-16 text-center text-mute-100">
@@ -93,19 +118,25 @@ export function CheckoutForm() {
     );
   }
 
+  // 결제하기를 누르면
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!lock.tryLock()) return; // 중복 제출 방지 (상태는 다음 렌더에야 바뀌므로 ref로 잠근다)
+    // 중복 제출 방지 (상태는 다음 렌더에야 바뀌므로 ref로 잠근다)
+    if (!lock.tryLock()) return;
+    // 결과를 모르는 요청이 있으면 그것을 다시 보낸다.
     let request = pending;
+    // 없으면 새로 만든다: 폼 값을 읽어 검사하고
     if (!request) {
       const data = Object.fromEntries(new FormData(event.currentTarget)) as Record<string, string>;
       const found = validate(data, rules);
       setErrors(found);
+      // 오류가 있으면 잠금을 풀고 오류 요약으로 초점을 옮긴다.
       if (Object.keys(found).length > 0) {
         lock.release();
         requestAnimationFrame(() => summaryRef.current?.querySelector<HTMLElement>(".error-summary")?.focus());
         return;
       }
+      // 검사를 통과하면 주문 요청(줄, 구매자, 결제 수단, 제출 번호)을 만든다.
       request = {
         lines: lines.map(({ id, quantity }) => ({ itemId: id, quantity })),
         buyer: {
@@ -120,23 +151,29 @@ export function CheckoutForm() {
       };
     }
 
+    // 결제 중으로 바꾸고
     setSubmitting(true);
     setServerError("");
-    const sent = request;
+    // 보낼 요청을 고정한다.
     // 네트워크가 끊기거나 서버가 던져도 실패로 받아 잠금을 푼다.
+    const sent = request;
     const result = await callAction(
       () => placeOrderAction(sent),
       () => ({ ok: false as const, message: ACTION_FAILED_MESSAGE, uncertain: true as const }),
     );
+    // 결제 처리가 끝나면
     setSubmitting(false);
+    // 실패했으면
     if (!result.ok) {
-      lock.release(); // 실패했을 때만 푼다. 성공하면 완료 화면으로 바뀐다.
+      // 실패했을 때만 푼다. 성공하면 완료 화면으로 바뀐다.
       // 서버가 분명히 거절했으면(재고 부족 등) 주문이 없으니 입력을 풀고, 다음 결제는 새 번호로 한다.
       // 결과를 모르면(응답이 끊김, 커밋 뒤 오류) 저장됐을 수도 있어 입력을 잠그고 같은 요청을 다시 보낸다(서버가 같은 주문을 돌려줌).
+      lock.release();
       rememberPendingOrder(result.uncertain ? sent : null);
       setServerError(result.uncertain ? UNCERTAIN_MESSAGE : result.message);
       return;
     }
+    // 성공하면 보관한 요청을 지우고 장바구니를 비우며 완료 화면으로 바꾸고 맨 위로 올린다.
     rememberPendingOrder(null);
     clearCart();
     setDone(result.data);
@@ -144,15 +181,20 @@ export function CheckoutForm() {
   }
 
   return (
+    // 브라우저 기본 검사 대신 직접 검사한 결과를 보여 준다(noValidate).
     <form noValidate onSubmit={onSubmit} className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_320px]">
       <div className="flex flex-col gap-6">
         <div ref={summaryRef}>
+          {/*
+            오류 요약과 서버 오류 영역
+            알림 영역은 처음부터 두고 문구만 바꾼다(그때 만들어 넣으면 화면 낭독기에 따라 읽히지 않음). 비어 있으면 높이가 없다.
+          */}
           <ErrorSummary errors={errors} titleId={titleId} />
-          {/* 알림 영역은 처음부터 두고 문구만 바꾼다(그때 만들어 넣으면 화면 낭독기에 따라 읽히지 않음). 비어 있으면 높이가 없다. */}
           <p role="alert" className={shownError ? "rounded-md border border-brand/60 p-4 text-brand" : undefined}>
             {shownError}
           </p>
         </div>
+        {/* 배송 정보 입력(결제 중이거나 결과를 모르는 동안은 잠근다). */}
         <fieldset disabled={submitting || pending !== null} className="flex flex-col gap-4 disabled:opacity-60">
           <legend className="mono-label mb-3">[Shipping]</legend>
           <TextField id="name" label="받는 분" autoComplete="name" required error={errors.name} />
@@ -170,6 +212,7 @@ export function CheckoutForm() {
           <TextField id="address" label="배송 주소" autoComplete="street-address" required error={errors.address} />
           <TextAreaField id="memo" label="배송 메모" maxLength={200} />
         </fieldset>
+        {/* 결제 수단 선택(실제 결제는 일어나지 않는다는 안내 포함) */}
         <fieldset disabled={submitting || pending !== null} className="flex flex-col gap-2 disabled:opacity-60">
           <legend className="mono-label mb-3">[Payment]</legend>
           {paymentMethods.map((method) => (
@@ -189,6 +232,7 @@ export function CheckoutForm() {
         </fieldset>
       </div>
 
+      {/* 주문 요약: 상품 줄, 배송비, 결제 금액 */}
       <aside className="flex flex-col gap-4 lg:sticky lg:top-40 lg:self-start" aria-label="주문 요약">
         <ul className="flex flex-col gap-1 text-sm">
           {lines.map((line) => (
@@ -206,6 +250,7 @@ export function CheckoutForm() {
           <dt>결제 금액</dt>
           <dd className="text-lg">{formatPrice(total)}</dd>
         </dl>
+        {/* 결제 버튼: 처리 중, 다시 결제(같은 내용), 결제하기 중 하나로 보인다. */}
         <button
           type="submit"
           disabled={submitting}
