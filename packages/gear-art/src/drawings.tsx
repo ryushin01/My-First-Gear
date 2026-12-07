@@ -414,7 +414,7 @@ const motorcycle: Drawing = (a) => (
     <circle cx="156" cy="136" r="12" strokeWidth="1.5" />
     {/* 차체(강조색) */}
     <path d="M46 136 L82 96 L124 92 L146 70 L170 76 L166 98 L156 136" fill={a} fillOpacity="0.22" stroke={a} strokeLinejoin="round" />
-    {/* 시트와 연료통 선 */}
+    {/* 시트 쪽 보조 선 */}
     <path d="M66 86 L104 74 L136 80" strokeWidth="3" />
     {/* 핸들 */}
     <path d="M146 70 L140 58 L160 60" />
