@@ -6,7 +6,7 @@ export const releaseNotes: ReleaseNote[] = [
     version: "1.13.0",
     date: "2026-12-08",
     summary:
-      '상품 그림에 생성 이미지 사진을 더했습니다. 사진이 있는 상품은 구도(옆면·뒷면)를 고를 수 있습니다. 추가: 사진 그림 49개 상품의 WebP 사진(apps/shop/public/art/, 구도마다 한 장). 구도 등록부 photoArtViews에 올리고, 등록된 상품은 SVG 대표 그림 대신 사진을 씀 추가: 카테고리 추천순에서 카테고리별 대표 상품(34개)이 맨 앞에 옴 변경: 피닉스 키보드의 이름을 "Phoenix Keyboard TKL"로 바꿈 변경: 상품 그림 정책을 바꿈(AGENTS…',
+      "상품 그림에 생성 이미지 사진을 더했습니다. 사진이 있는 상품은 구도(옆면·뒷면)를 고를 수 있습니다. 추가: 사진 그림 50개 상품의 WebP 사진(apps/shop/public/art/, 구도마다 한 장). 구도 등록부 photoArtViews에 올리고, 등록된 상품은 SVG 대표 그림 대신 사진을 씀 추가: 카테고리 추천순에서 카테고리별 대표 상품(35개)이 맨 앞에 옴 추가: 삼성전자 오디세이 OLED G9 G95SD (LS49DG952) 상품. 가격·평점·후기 수는 임시 값(기존 OLE…",
   },
   {
     version: "1.12.0",

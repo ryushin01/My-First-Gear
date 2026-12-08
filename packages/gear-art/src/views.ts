@@ -62,6 +62,20 @@ export function findArtView(model: string | undefined, viewId: string, registry:
  * 그림 파일은 `apps/shop/public/art/<slug>.webp`, 다른 구도는 `<slug>--<구도 id>.webp`다.
  */
 export const photoArtViews: Readonly<Record<string, ArtViewSet>> = {
+  "samsung-odyssey-oled-g9-g95sd": {
+    primaryLabel: "앞면",
+    views: [
+      { id: "2", label: "옆면" },
+      { id: "3", label: "뒷면" },
+    ],
+  },
+  "oframe-feno-1000": {
+    primaryLabel: "앞면",
+    views: [
+      { id: "2", label: "옆면" },
+      { id: "3", label: "뒷면" },
+    ],
+  },
   "apple-mac-studio-2025": {
     primaryLabel: "앞면",
     views: [
@@ -331,13 +345,6 @@ export const photoArtViews: Readonly<Record<string, ArtViewSet>> = {
     ],
   },
   "samsung-odyssey-neo-g9-57": {
-    primaryLabel: "앞면",
-    views: [
-      { id: "2", label: "옆면" },
-      { id: "3", label: "뒷면" },
-    ],
-  },
-  "samsung-odyssey-oled-g9": {
     primaryLabel: "앞면",
     views: [
       { id: "2", label: "옆면" },

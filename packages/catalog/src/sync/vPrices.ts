@@ -47,7 +47,7 @@ export const vPrices: Readonly<Record<string, number>> = {
   "rowmo-double-step": 69_000,
   "rowmo-dualrest-lc99": 79_000,
   "oframe-stilo-1000": 389_000,
-  "oframe-feno-1000": 349_000,
+  "oframe-feno-1000": 360_000,
   "maywood-prestige-shelf": 289_000,
   "ilian-modular-monitor-stand": 169_000,
   "1off-dual-monitor-shelf": 89_000,

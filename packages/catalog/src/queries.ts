@@ -37,10 +37,11 @@ export const representativeSlugs: ReadonlySet<string> = new Set([
   "asus-rog-strix-riser-cable", // 라이저 킷
   "microsoft-windows-11-pro", // OS
   "phoenix-keyboard", // 키보드
-  "samsung-odyssey-oled-g9", // 모니터
+  "samsung-odyssey-oled-g9-g95sd", // 모니터
   "logitech-g903-hero", // 마우스
   "herman-miller-aeron", // 의자
   "oframe-barco-1600", // 책상
+  "oframe-feno-1000", // 선반·가구
   "ergotron-hx", // 모니터암
   "benq-screenbar-halo-2", // 조명
   "hoverpen-2-interstellar", // 데스크 소품
