@@ -3,6 +3,12 @@ import type { ReleaseNote } from "./rss";
 
 export const releaseNotes: ReleaseNote[] = [
   {
+    version: "1.13.0",
+    date: "2026-12-08",
+    summary:
+      '상품 그림에 생성 이미지 사진을 더했습니다. 사진이 있는 상품은 구도(옆면·뒷면)를 고를 수 있습니다. 추가: 사진 그림 49개 상품의 WebP 사진(apps/shop/public/art/, 구도마다 한 장). 구도 등록부 photoArtViews에 올리고, 등록된 상품은 SVG 대표 그림 대신 사진을 씀 추가: 카테고리 추천순에서 카테고리별 대표 상품(34개)이 맨 앞에 옴 변경: 피닉스 키보드의 이름을 "Phoenix Keyboard TKL"로 바꿈 변경: 상품 그림 정책을 바꿈(AGENTS…',
+  },
+  {
     version: "1.12.0",
     date: "2026-12-08",
     summary:
@@ -54,11 +60,5 @@ export const releaseNotes: ReleaseNote[] = [
     date: "2026-12-05",
     summary:
       "개발 도구만 바뀝니다. 화면과 기능은 그대로입니다. 추가: 앱별 번들 분석 명령 pnpm --filter shop analyze·pnpm --filter admin analyze. Turbopack 빌드에는 @next/bundle-analyzer(webpack 전용)가 맞지 않아 Next.js 내장 next analyze를 씁니다. 빌드 결과와 번들은 바뀌지 않습니다",
-  },
-  {
-    version: "1.10.4",
-    date: "2026-12-05",
-    summary:
-      "모바일 어드민 머리글 한 가지를 고칩니다. 데스크톱 화면과 다른 기능은 그대로입니다. 수정: 좁은 화면(767.9px 이하)에서 어드민 머리글이 position: sticky인데 top: 0 바로 뒤의 inset: auto가 이를 덮어써 위 간격이 auto가 되었고, 그래서 스크롤하면 머리글이 화면 위에 붙지 않고 함께 올라가 사라졌습니다. 위 간격만 0으로 두는 inset: 0 auto auto로 고쳐 머리글(Menu 버튼 포함)이 스크롤해도 화면 위에 붙습니다. 고치기 전에 실패하던 E2E(…",
   },
 ];

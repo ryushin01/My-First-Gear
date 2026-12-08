@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 // 상품 목록
 import { products } from "@mfg/catalog";
 // 구도 등록부, 구분자, 모델 표와 타입
-import { artViews, VIEW_SEPARATOR, models, type ArtViewSet } from "@mfg/gear-art/server";
+import { artViews, isPhotoArtFile, VIEW_SEPARATOR, models, type ArtViewSet } from "@mfg/gear-art/server";
 // 그림 파일 라우트의 함수
 import { GET, generateStaticParams, productArtSvg } from "./artFile";
 
@@ -63,7 +63,9 @@ describe("상품 그림 파일", () => {
     // 구도가 하나 이상 있고
     expect(viewCount).toBeGreaterThan(0);
     // 파일 수 = 상품 수 + 구도 수이며
-    expect(files).toHaveLength(products.length + viewCount);
+    // 사진 그림 상품은 SVG 대표 파일을 만들지 않는다.
+    const photoCount = products.filter((p) => isPhotoArtFile(p.slug)).length;
+    expect(files).toHaveLength(products.length - photoCount + viewCount);
     // 겹치는 파일이 없다.
     expect(new Set(files).size).toBe(files.length);
   });

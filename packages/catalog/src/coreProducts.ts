@@ -619,7 +619,7 @@ export const coreProducts: Product[] = [
   {
     id: "p-kb-001",
     slug: "phoenix-keyboard",
-    name: "피닉스 키보드",
+    name: "Phoenix Keyboard TKL",
     brand: "Phoenix",
     categoryId: "keyboard",
     price: 239_000,

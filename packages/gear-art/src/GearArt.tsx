@@ -1,9 +1,11 @@
 // 상품 그림 컴포넌트. SVG를 코드로 그리지 않고 미리 만든 그림 파일을 <img>로 받는다.
 // <img>가 받는 속성 타입
 import type { ImgHTMLAttributes } from "react";
+// 사진 그림 파일인지 가리는 함수
+import { isPhotoArtFile } from "./views";
 
-/** 상품 그림 파일 주소. slug를 주소용으로 인코딩한다. */
-export const artFileUrl = (slug: string) => `/art/${encodeURIComponent(slug)}.svg`;
+/** 그림 파일 주소. 사진 그림은 WebP, 나머지는 코드로 그린 SVG다. */
+export const artFileUrl = (name: string) => `/art/${encodeURIComponent(name)}.${isPhotoArtFile(name) ? "webp" : "svg"}`;
 
 /** <img> 속성에서 직접 정하는 것(src, alt, children)을 뺀 속성에 아래 속성을 더한다. */
 type GearArtProps = Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "alt" | "children"> & {

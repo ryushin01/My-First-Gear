@@ -8,4 +8,4 @@ export { TORQUE_TOP_RADIATOR, TORQUE_TRAY, TorqueBack, TorqueFront } from "./mod
 // 구도 타입
 export type { ArtView, ArtViewSet } from "./views";
 // 구도 목록을 찾고 파일 이름을 만들고 나누는 함수
-export { artViewSetOf, DEFAULT_PRIMARY_LABEL, splitViewFileName, viewFileName } from "./views";
+export { artViewSetOf, DEFAULT_PRIMARY_LABEL, isPhotoArtFile, photoArtViews, splitViewFileName, viewFileName } from "./views";

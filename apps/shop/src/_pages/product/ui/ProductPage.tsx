@@ -13,7 +13,7 @@ import { NOT_FOUND_TITLE, SITE_URL } from "@/shared/config";
 // 판매 정보를 반영한 카탈로그 읽기
 import { getCatalog } from "@/entities/product/index.server";
 // 그림 구도 등록부 조회
-import { artViewSetOf } from "@mfg/gear-art";
+import { artViewSetOf, photoArtViews } from "@mfg/gear-art";
 // 그림 갤러리
 import { ArtViewer } from "./ArtViewer";
 // 브랜드·영문 이름, 가격, 최근 본 상품
@@ -76,7 +76,8 @@ async function ProductContent({ slug }: { slug: string }) {
   const channel = channelOf(product.categoryId);
   const next = nextInCategory(product, catalog);
   const soldOut = product.stock === 0;
-  const viewSet = artViewSetOf(product.art.model);
+  // 사진 그림이 있는 상품은 사진 구도를, 아니면 그림 모델의 구도를 쓴다.
+  const viewSet = artViewSetOf(product.slug, photoArtViews) ?? artViewSetOf(product.art.model);
 
   return (
     <>

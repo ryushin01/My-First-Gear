@@ -114,7 +114,7 @@ pnpm check demo           # 정적 데모 빌드(pnpm build:demo)와 데모 E2E(
 - DB 연결은 운영 환경에만 있습니다. 미리보기에서 DB가 필요하면 Neon 프리뷰 브랜치와 `MFG_MIGRATE_ON_PREVIEW=1`을 씁니다.
 - 보안 헤더(CSP `frame-ancestors` 등, `X-Frame-Options`, `nosniff`, `Referrer-Policy`, `Permissions-Policy`)는 두 앱의 `next.config.ts`에서 유지합니다(정적 데모 빌드가 같은 값을 `_headers`로 옮김). 어드민은 `noindex`입니다.
 - Sentry에는 사용자 정보·쿠키·헤더·쿼리 문자열을 보내지 않습니다. 문자·메일 발송처럼 비용이 드는 기능은 넣지 않습니다.
-- 상품 그림은 실제 제품을 보고 직접 그린 SVG이며 로고·상표 문양을 넣지 않습니다. 참고 사이트의 자료는 가져오지 않습니다.
+- 상품 그림은 코드로 그린 SVG와 사진 그림(생성 이미지를 WebP로 줄인 것, `apps/shop/public/art/`)을 함께 씁니다. 사진 그림은 `packages/gear-art/src/views.ts`의 `photoArtViews`에 구도를 등록하고, 등록된 상품은 SVG 대표 그림을 만들지 않습니다(2026-12-08 사용자 결정으로 정책 변경). 참고 사이트의 자료는 여전히 가져오지 않습니다.
 - V 피드(`packages/catalog/src/sync/vFeed.ts`)는 매일 동기화 워크플로가 고쳐 `main`에 올리는 파일입니다(Prettier에서도 뺌). 같은 파일을 고치는 PR은 동기화 커밋과 겹칠 수 있습니다.
 
 ## 9. 공통 규칙

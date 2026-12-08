@@ -193,7 +193,6 @@ export const productNamesEn: Readonly<Record<string, string>> = {
   "moog-one-16-voice": "Moog One 16-Voice",
 
   // 키보드·마우스
-  "phoenix-keyboard": "Phoenix Keyboard",
   "keycult-no-2-tkl": "Keycult No. 2/TKL",
   "geonworks-f1-8x-v2": "Geonworks F1-8X V2",
   "logitech-g-pro-x-tkl-rapid": "Logitech G PRO X TKL RAPID",
