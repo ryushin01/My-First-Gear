@@ -1,5 +1,16 @@
 # 버전 기록
 
+## 1.12.0 - 2026-12-08
+
+React 19.3의 최신 API로 리팩터링했습니다. 디자인과 오프라인 동작은 그대로입니다.
+
+- 추가: 상품 카드의 그림을 누르면 상세 화면의 큰 그림 자리로 이어져 커지는 화면 전환(`<ViewTransition>`, `entities/product`의 `ArtTransition`). 화면 전체는 지금처럼 바로 바뀌고, 하단 "효과" 끄기와 동작 줄이기에서는 움직이지 않음
+- 수정: 홈 캐러셀에서 옆 테이프를 마우스로 눌러도 넘어가지 않던 문제. 옆 테이프 자체에 `inert`를 걸어 브라우저가 클릭을 보내지 않았음. `inert`를 안쪽 링크로 옮기고 E2E로 고정
+- 변경: 검사 우회 주석(`eslint-disable`) 3곳을 없앰. 목록 필터의 첫 동기화는 `useEffectEvent`, 중복 제출 잠금은 렌더마다 같은 객체(`useState` 초기화), 캐러셀 지름길은 ref 콜백이 다는 네이티브 리스너(이벤트 위임)
+- 변경: 찜·재입고 알림 버튼이 각자 하던 "회원 값 불러오기"를 공용 훅 `useMemberFlag`로 묶음. 데모 화면 그리기 훅(`useClientRender`)은 렌더 뒤 ref 베끼기 대신 `useEffectEvent`
+- 변경: 폼·주소 값의 타입 단언(`as OrderStatus` 등 6곳)을 타입 가드 `isOneOf`(`@mfg/catalog`)로 바꿈. 빠른 견적은 목록에 없는 용도 값이면 첫 용도로 봄
+- 변경: 창 이벤트 리스너 해제를 `AbortController` 하나로(온라인 상태, 회원 표시, 저장소 변경, 모니터링, 어드민 메뉴 색). 상세 갤러리 썸네일 ref는 React 19의 정리 함수로 비움
+
 ## 1.11.6 - 2026-12-07
 
 - 변경: 의존성 갱신(Dependabot #66·#67 내용을 ryushin01 커밋으로 반영). turbo 2.11.13, vitest·@vitest/coverage-v8 5.1.1, @sentry/browser 11.17.0, @electric-sql/pglite 0.6.0, @testing-library/jest-dom 8.0.0(vitest 5 지원, 이 저장소는 이미 vitest 5) 외 4개

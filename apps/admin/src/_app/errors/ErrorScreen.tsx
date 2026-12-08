@@ -9,7 +9,7 @@ export function ErrorScreen({ error, retry }: { error: unknown; retry: () => voi
   useEffect(() => {
     console.error(error);
   }, [error]);
-  const digest = error instanceof Error && "digest" in error ? String((error as Error & { digest?: string }).digest ?? "") : "";
+  const digest = error instanceof Error && "digest" in error && typeof error.digest === "string" ? error.digest : "";
 
   return (
     <AdminShell title="화면을 그리지 못했습니다" label="Error">

@@ -29,12 +29,10 @@ export function initMonitoring() {
     };
     const onError = (event: ErrorEvent) => keep(event.error ?? event.message, "onerror");
     const onRejection = (event: PromiseRejectionEvent) => keep(event.reason, "onunhandledrejection");
-    window.addEventListener("error", onError);
-    window.addEventListener("unhandledrejection", onRejection);
-    const stopBuffering = () => {
-      window.removeEventListener("error", onError);
-      window.removeEventListener("unhandledrejection", onRejection);
-    };
+    const buffering = new AbortController();
+    window.addEventListener("error", onError, { signal: buffering.signal });
+    window.addEventListener("unhandledrejection", onRejection, { signal: buffering.signal });
+    const stopBuffering = () => buffering.abort();
 
     sentry = afterFirstPaint()
       .then(() => import("./sentry"))

@@ -24,12 +24,12 @@ export function SideTone() {
       if (!frame) frame = requestAnimationFrame(update);
     };
     update();
-    window.addEventListener("scroll", schedule, { passive: true });
-    window.addEventListener("resize", schedule);
+    const controller = new AbortController();
+    window.addEventListener("scroll", schedule, { passive: true, signal: controller.signal });
+    window.addEventListener("resize", schedule, { signal: controller.signal });
     return () => {
       cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", schedule);
-      window.removeEventListener("resize", schedule);
+      controller.abort();
     };
   }, []);
   return null;

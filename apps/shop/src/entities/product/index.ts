@@ -1,4 +1,5 @@
 export { useCatalog } from "./model/CatalogProvider";
+export { ArtTransition } from "./ui/ArtTransition";
 export { PriceTag } from "./ui/PriceTag";
 export { ProductCard } from "./ui/ProductCard";
 export { BrandName, EnglishName } from "./ui/ProductNames";

@@ -17,12 +17,10 @@ export function readMemberName(): string | null {
 }
 
 function subscribe(onChange: () => void) {
-  window.addEventListener(EVENT, onChange);
-  window.addEventListener("focus", onChange);
-  return () => {
-    window.removeEventListener(EVENT, onChange);
-    window.removeEventListener("focus", onChange);
-  };
+  const controller = new AbortController();
+  window.addEventListener(EVENT, onChange, { signal: controller.signal });
+  window.addEventListener("focus", onChange, { signal: controller.signal });
+  return () => controller.abort();
 }
 
 /** 로그인한 회원 이름. 로그인 전이거나 서버 렌더링 중이면 null */

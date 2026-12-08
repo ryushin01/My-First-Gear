@@ -1,6 +1,5 @@
 "use client";
-
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useEffectEvent, useState, type ReactNode } from "react";
 
 /** 정적 데모 빌드에서 데이터를 바꾼 액션이 보내는 이벤트(scripts/static-demo/shims/next-cache.js의 갱신 함수). */
 export const DEMO_CHANGE_EVENT = "mfg-demo-change";
@@ -15,25 +14,19 @@ type State = { node: ReactNode; error?: undefined } | { node?: undefined; error:
  */
 export function useClientRender(render: () => Promise<ReactNode>, key: string): ReactNode | undefined {
   const [state, setState] = useState<State>(null);
-  const latest = useRef(render);
-  useEffect(() => {
-    latest.current = render;
-  });
+  const renderLatest = useEffectEvent(() => render());
 
   useEffect(() => {
-    let live = true;
+    const controller = new AbortController();
     const run = () => {
-      latest.current().then(
-        (node) => live && setState({ node }),
-        (error: unknown) => live && setState({ error }),
+      renderLatest().then(
+        (node) => controller.signal.aborted || setState({ node }),
+        (error: unknown) => controller.signal.aborted || setState({ error }),
       );
     };
     run();
-    window.addEventListener(DEMO_CHANGE_EVENT, run);
-    return () => {
-      live = false;
-      window.removeEventListener(DEMO_CHANGE_EVENT, run);
-    };
+    window.addEventListener(DEMO_CHANGE_EVENT, run, { signal: controller.signal });
+    return () => controller.abort();
   }, [key]);
 
   if (state && "error" in state && state.error !== undefined) throw state.error;

@@ -62,7 +62,7 @@ export function getCategory(id: CategoryId): Category {
 }
 
 export function isCategoryId(value: string): value is CategoryId {
-  return byId.has(value as CategoryId);
+  return categories.some((category) => category.id === value);
 }
 
 /** 채널 번호. 카테고리 순서대로 01부터 붙인다. */

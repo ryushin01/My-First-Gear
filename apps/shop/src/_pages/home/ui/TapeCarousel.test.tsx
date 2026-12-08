@@ -28,4 +28,10 @@ describe("TapeCarousel", () => {
     const live = document.querySelector("[aria-live=polite]");
     expect(live).toHaveTextContent(products[1].tagline);
   });
+
+  it("옆 테이프를 누르면 그 테이프가 가운데로 온다(마우스 지름길)", async () => {
+    render(<TapeCarousel products={products} />);
+    await userEvent.click(screen.getByLabelText(`2 / ${products.length}`));
+    expect(screen.getByRole("link", { name: products[1].name })).toBeInTheDocument();
+  });
 });

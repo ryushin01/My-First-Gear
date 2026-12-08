@@ -14,6 +14,18 @@ test("캐러셀을 키보드로 넘기고 상세를 연다", async ({ page, isMo
   await expect(page).toHaveURL(/\/product\//);
 });
 
+test("캐러셀 옆 테이프를 마우스로 누르면 그 테이프가 가운데로 온다", async ({ page, isMobile }) => {
+  test.skip(isMobile, "옆 테이프가 보이는 데스크톱에서 검사");
+  await page.goto("/");
+  const carousel = page.getByRole("region", { name: "추천 기어" });
+  // 옆 테이프는 보조기기에서 숨긴 장식이라 역할로 찾을 수 없다. 화면에 보이는 오른쪽 끝을 누른다.
+  const box = await carousel.locator('[aria-label="2 / 14"]').boundingBox();
+  if (!box) throw new Error("옆 테이프가 보이지 않습니다");
+  await page.mouse.click(box.x + box.width * 0.85, box.y + box.height / 2);
+  await expect(carousel.getByText("02 / 14")).toBeVisible();
+  await expect(page).toHaveURL(/\/$/);
+});
+
 test("목록 필터와 정렬이 주소에 남는다", async ({ page }) => {
   await page.goto("/gear/gpu");
   // 필터는 비제어 입력이라 하이드레이션 전에 눌러도 상태가 되돌아가지 않는다.

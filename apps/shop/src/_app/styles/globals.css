@@ -150,6 +150,35 @@ html[data-fx="off"] .crt-overlay::after {
   }
 }
 
+/*
+ * 상품 그림 이어짐(<ViewTransition>, entities/product의 ArtTransition).
+ * 화면 전체(root)는 지금처럼 바로 바꾸고, 짝을 이룬 그림(.morph)만 움직인다.
+ */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+}
+
+::view-transition-group(.morph) {
+  animation-duration: 320ms;
+  animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* 효과 끄기 토글과 동작 줄이기: 그림도 움직이지 않고 바로 바뀐다 */
+html[data-fx="off"]::view-transition-group(*),
+html[data-fx="off"]::view-transition-old(*),
+html[data-fx="off"]::view-transition-new(*) {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none;
+  }
+}
+
 /* 고대비(강제 색) 모드에서는 바탕색이 지워지므로 ON/OFF 토글의 켜진 칸을 테두리로 알린다 */
 @media (forced-colors: active) {
   .switch-on {

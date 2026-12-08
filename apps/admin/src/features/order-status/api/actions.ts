@@ -1,7 +1,8 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { getDb, orderStatuses, updateOrderStatus, type OrderStatus } from "@mfg/db";
+import { isOneOf } from "@mfg/catalog";
+import { getDb, orderStatuses, updateOrderStatus } from "@mfg/db";
 import { revalidateShop } from "@/shared/api";
 import { ACTION_FAILED_MESSAGE } from "@/shared/lib";
 import { guardAction, isAdmin, NOT_ADMIN_MESSAGE } from "@/shared/lib/server";
@@ -16,8 +17,8 @@ const FAILURE = {
 export async function updateOrderStatusAction(_: ActionState, formData: FormData): Promise<ActionState> {
   if (!(await isAdmin())) return { ok: false, message: NOT_ADMIN_MESSAGE };
   const id = String(formData.get("orderId") ?? "");
-  const status = String(formData.get("status") ?? "") as OrderStatus;
-  if (!orderStatuses.includes(status)) return { ok: false, message: "알 수 없는 상태입니다." };
+  const status = formData.get("status");
+  if (!isOneOf(orderStatuses, status)) return { ok: false, message: "알 수 없는 상태입니다." };
   return guardAction<ActionState>(
     "order-status",
     async () => {

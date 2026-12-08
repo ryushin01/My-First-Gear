@@ -2,6 +2,7 @@
 
 import { useRef, useState, type KeyboardEvent } from "react";
 import { DEFAULT_PRIMARY_LABEL, GearArt, viewFileName, type ArtView } from "@mfg/gear-art";
+import { ArtTransition } from "@/entities/product";
 
 const THUMB = 40;
 
@@ -41,12 +42,14 @@ export function ArtViewer({
 
   return (
     <>
-      <GearArt
-        slug={fileOf(current.id)}
-        label={multiple ? `${name} ${current.label}` : `${name} 그림`}
-        className={multiple ? "h-[68%] w-[68%] -translate-y-4" : "h-4/5 w-4/5"}
-        priority
-      />
+      <ArtTransition slug={slug}>
+        <GearArt
+          slug={fileOf(current.id)}
+          label={multiple ? `${name} ${current.label}` : `${name} 그림`}
+          className={multiple ? "h-[68%] w-[68%] -translate-y-4" : "h-4/5 w-4/5"}
+          priority
+        />
+      </ArtTransition>
       {multiple && (
         <div role="group" aria-label="그림 구도" className="absolute right-4 bottom-10 left-4 flex justify-center gap-2 overflow-x-auto">
           {options.map((option, index) => (
@@ -54,6 +57,10 @@ export function ArtViewer({
               key={option.id ?? "primary"}
               ref={(el) => {
                 thumbs.current[index] = el;
+                // React 19: ref 콜백이 정리 함수를 돌려주면 버튼이 사라질 때 불러 준다.
+                return () => {
+                  thumbs.current[index] = null;
+                };
               }}
               type="button"
               aria-label={`${name} ${option.label} 보기`}

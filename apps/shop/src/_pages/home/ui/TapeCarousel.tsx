@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState, type KeyboardEvent } from "react";
+import { useCallback, useState } from "react";
 import { formatPrice, getCategory, type Product } from "@mfg/catalog";
 import { BrandName, TapeSleeve } from "@/entities/product";
 
@@ -18,20 +18,40 @@ export function TapeCarousel({ products }: { products: Product[] }) {
 
   const go = (delta: number) => setIndex((i) => (i + delta + count) % count);
 
-  function onKeyDown(event: KeyboardEvent<HTMLElement>) {
-    if (event.key === "ArrowLeft") {
-      event.preventDefault();
-      go(-1);
-    } else if (event.key === "ArrowRight") {
-      event.preventDefault();
-      go(1);
-    }
-  }
+  /**
+   * 마우스·키보드 지름길: 캐러셀 안 어디서나 ← →로 넘기고, 옆 테이프를 누르면 그 테이프로 옮긴다.
+   * 키보드로는 아래 이전·다음 버튼으로 같은 일을 하므로, 지름길은 섹션 하나에 네이티브 리스너로 단다(이벤트 위임).
+   */
+  const bindShortcuts = useCallback(
+    (section: HTMLElement) => {
+      const controller = new AbortController();
+      section.addEventListener(
+        "keydown",
+        (event) => {
+          const delta = event.key === "ArrowLeft" ? -1 : event.key === "ArrowRight" ? 1 : 0;
+          if (delta === 0) return;
+          event.preventDefault();
+          setIndex((i) => (i + delta + count) % count);
+        },
+        { signal: controller.signal },
+      );
+      section.addEventListener(
+        "click",
+        (event) => {
+          const slide = event.target instanceof Element ? event.target.closest<HTMLElement>("[data-slide]") : null;
+          if (!slide || slide.dataset.active === "true") return;
+          event.preventDefault();
+          setIndex(Number(slide.dataset.slide));
+        },
+        { signal: controller.signal },
+      );
+      return () => controller.abort();
+    },
+    [count],
+  );
 
   return (
-    // 화살표 키는 캐러셀 안 어디서나 쓰는 지름길이다. 키보드로는 아래 이전·다음 버튼으로도 넘긴다.
-    // eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions
-    <section aria-roledescription="carousel" aria-label="추천 기어" onKeyDown={onKeyDown} className="flex w-full min-w-0 flex-col items-center gap-4">
+    <section ref={bindShortcuts} aria-roledescription="carousel" aria-label="추천 기어" className="flex w-full min-w-0 flex-col items-center gap-4">
       <div className="relative h-[calc(clamp(180px,22vw,300px)*1.48)] w-full overflow-x-clip [perspective:1400px]">
         {products.map((product, i) => {
           let offset = i - index;
@@ -41,16 +61,14 @@ export function TapeCarousel({ products }: { products: Product[] }) {
           const active = offset === 0;
 
           return (
-            // 옆 테이프를 눌러 고르는 마우스 지름길이다. 키보드로는 이전·다음 버튼으로 같은 일을 한다.
-            // eslint-disable-next-line jsx-a11y/click-events-have-key-events
             <div
               key={product.id}
+              data-slide={i}
+              data-active={active}
               role="group"
               aria-roledescription="slide"
               aria-label={`${i + 1} / ${count}`}
               aria-hidden={!active}
-              inert={!active}
-              onClick={active ? undefined : () => setIndex(i)}
               className="absolute left-1/2 top-0 h-full w-[clamp(180px,22vw,300px)] transition-[transform,opacity,filter] duration-500 ease-out motion-reduce:transition-none"
               style={{
                 transform: `translateX(calc(-50% + ${offset * 105}%)) translateZ(${active ? 0 : -160}px) rotateY(${offset * -24}deg) rotateZ(${offset * 3}deg)`,
@@ -61,7 +79,7 @@ export function TapeCarousel({ products }: { products: Product[] }) {
                 visibility: hidden ? "hidden" : "visible",
               }}
             >
-              <Link href={`/product/${product.slug}`} className="block focus-visible:outline-offset-6">
+              <Link href={`/product/${product.slug}`} inert={!active} className="block focus-visible:outline-offset-6">
                 <TapeSleeve product={product} />
               </Link>
             </div>

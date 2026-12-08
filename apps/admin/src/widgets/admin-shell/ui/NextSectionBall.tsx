@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useRef } from "react";
+import { useId, type MouseEvent } from "react";
 
 /** 원 둘레 네 곳에 같은 글자를 고르게 놓는다. */
 const RING_OFFSETS = ["0%", "25%", "50%", "75%"];
@@ -10,11 +10,10 @@ const RING_OFFSETS = ["0%", "25%", "50%", "75%"];
  * 움직임 줄이기 설정에서는 글자가 멈추고 스크롤도 바로 이동한다.
  */
 export function NextSectionBall() {
-  const buttonRef = useRef<HTMLButtonElement>(null);
   const pathId = useId();
 
-  const goNext = () => {
-    const target = buttonRef.current?.closest(".sk-main")?.querySelector<HTMLElement>(".sk-content");
+  const goNext = (event: MouseEvent<HTMLButtonElement>) => {
+    const target = event.currentTarget.closest(".sk-main")?.querySelector<HTMLElement>(".sk-content");
     if (!target) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     target.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
@@ -22,7 +21,7 @@ export function NextSectionBall() {
   };
 
   return (
-    <button ref={buttonRef} type="button" className="sk-ball" onClick={goNext}>
+    <button type="button" className="sk-ball" onClick={goNext}>
       <span className="is-sr-only">CLICK HERE: 다음 섹션으로 이동</span>
       <svg className="sk-ball__svg" viewBox="-69 -69 138 138" width="138" height="138" aria-hidden="true" focusable="false">
         <circle r="46" className="sk-ball__outer" />

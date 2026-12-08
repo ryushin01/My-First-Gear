@@ -1,4 +1,5 @@
 export * from "./types";
+export * from "./guards";
 export * from "./categories";
 export * from "./products";
 export * from "./queries";

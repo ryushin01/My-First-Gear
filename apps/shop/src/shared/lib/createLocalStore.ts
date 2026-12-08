@@ -5,7 +5,7 @@
  * parse: 저장된 값을 검사해 쓸 수 있는 모양으로 정리한다. 쓸 수 없으면 null을 돌려주고, 그러면 초기값을 쓴다.
  * 손상되거나 예전 형식인 값을 그대로 쓰면 첫 렌더에서 던져 화면 전체가 열리지 않는다(머리글의 장바구니 수량 등).
  */
-export function createLocalStore<T>(key: string, initial: T, parse?: (value: unknown) => T | null) {
+export function createLocalStore<T>(key: string, initial: T, parse: (value: unknown) => T | null) {
   let value: T = initial;
   let loaded = false;
   const listeners = new Set<() => void>();
@@ -18,7 +18,7 @@ export function createLocalStore<T>(key: string, initial: T, parse?: (value: unk
       const raw = window.localStorage.getItem(key);
       if (raw) {
         const parsed: unknown = JSON.parse(raw);
-        value = parse ? (parse(parsed) ?? initial) : (parsed as T);
+        value = parse(parsed) ?? initial;
       }
     } catch {
       // 읽지 못하면 초기값을 쓴다.
@@ -50,10 +50,11 @@ export function createLocalStore<T>(key: string, initial: T, parse?: (value: unk
         loaded = false;
         listener();
       };
-      window.addEventListener("storage", onStorage);
+      const controller = new AbortController();
+      window.addEventListener("storage", onStorage, { signal: controller.signal });
       return () => {
         listeners.delete(listener);
-        window.removeEventListener("storage", onStorage);
+        controller.abort();
       };
     },
   };
