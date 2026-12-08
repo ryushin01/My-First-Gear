@@ -63,341 +63,341 @@ export function findArtView(model: string | undefined, viewId: string, registry:
  */
 export const photoArtViews: Readonly<Record<string, ArtViewSet>> = {
   "samsung-odyssey-oled-g9-g95sd": {
-    primaryLabel: "앞면",
+    primaryLabel: "1",
     views: [
-      { id: "2", label: "옆면" },
-      { id: "3", label: "뒷면" },
+      { id: "2", label: "2" },
+      { id: "3", label: "3" },
     ],
   },
   "oframe-feno-1000": {
-    primaryLabel: "앞면",
+    primaryLabel: "1",
     views: [
-      { id: "2", label: "옆면" },
-      { id: "3", label: "뒷면" },
+      { id: "2", label: "2" },
+      { id: "3", label: "3" },
     ],
   },
   "apple-mac-studio-2025": {
-    primaryLabel: "앞면",
+    primaryLabel: "1",
     views: [
-      { id: "2", label: "옆면" },
-      { id: "3", label: "뒷면" },
+      { id: "2", label: "2" },
+      { id: "3", label: "3" },
     ],
   },
   "apple-macbook-pro-14": {
-    primaryLabel: "앞면",
+    primaryLabel: "1",
     views: [
-      { id: "2", label: "옆면" },
-      { id: "3", label: "뒷면" },
+      { id: "2", label: "2" },
+      { id: "3", label: "3" },
     ],
   },
   "apple-macbook-pro-16": {
-    primaryLabel: "앞면",
+    primaryLabel: "1",
     views: [
-      { id: "2", label: "옆면" },
-      { id: "3", label: "뒷면" },
+      { id: "2", label: "2" },
+      { id: "3", label: "3" },
     ],
   },
   "astell-kern-ak120": {
-    primaryLabel: "앞면",
+    primaryLabel: "1",
     views: [
-      { id: "2", label: "옆면" },
-      { id: "3", label: "뒷면" },
+      { id: "2", label: "2" },
+      { id: "3", label: "3" },
     ],
   },
   "astell-kern-sp3000": {
-    primaryLabel: "앞면",
+    primaryLabel: "1",
     views: [
-      { id: "2", label: "옆면" },
-      { id: "3", label: "뒷면" },
+      { id: "2", label: "2" },
+      { id: "3", label: "3" },
     ],
   },
   "astell-kern-zero1": {
-    primaryLabel: "앞면",
+    primaryLabel: "1",
     views: [
-      { id: "2", label: "옆면" },
-      { id: "3", label: "뒷면" },
+      { id: "2", label: "2" },
+      { id: "3", label: "3" },
     ],
   },
   "asus-rog-astral-rtx-5090-o32g-gaming": {
-    primaryLabel: "앞면",
+    primaryLabel: "1",
     views: [
-      { id: "2", label: "옆면" },
-      { id: "3", label: "뒷면" },
+      { id: "2", label: "2" },
+      { id: "3", label: "3" },
     ],
   },
-  "asus-rog-maximus-z690-extreme": { primaryLabel: "앞면", views: [{ id: "2", label: "옆면" }] },
+  "asus-rog-maximus-z690-extreme": { primaryLabel: "1", views: [{ id: "2", label: "2" }] },
   "asus-rog-strix-riser-cable": {
-    primaryLabel: "앞면",
+    primaryLabel: "1",
     views: [
-      { id: "2", label: "옆면" },
-      { id: "3", label: "뒷면" },
+      { id: "2", label: "2" },
+      { id: "3", label: "3" },
     ],
   },
   "asus-rog-strix-rtx-3090-o24g-gaming": {
-    primaryLabel: "앞면",
+    primaryLabel: "1",
     views: [
-      { id: "2", label: "옆면" },
-      { id: "3", label: "뒷면" },
+      { id: "2", label: "2" },
+      { id: "3", label: "3" },
     ],
   },
   "asus-rog-thor-1200w-platinum-ii": {
-    primaryLabel: "앞면",
+    primaryLabel: "1",
     views: [
-      { id: "2", label: "옆면" },
-      { id: "3", label: "뒷면" },
+      { id: "2", label: "2" },
+      { id: "3", label: "3" },
     ],
   },
   "bang-olufsen-a8": {
-    primaryLabel: "앞면",
+    primaryLabel: "1",
     views: [
-      { id: "2", label: "옆면" },
-      { id: "3", label: "뒷면" },
+      { id: "2", label: "2" },
+      { id: "3", label: "3" },
     ],
   },
   "benq-screenbar-halo-2": {
-    primaryLabel: "앞면",
+    primaryLabel: "1",
     views: [
-      { id: "2", label: "옆면" },
-      { id: "3", label: "뒷면" },
+      { id: "2", label: "2" },
+      { id: "3", label: "3" },
     ],
   },
   "corsair-dominator-titanium-rgb-ddr5-6600-96gb": {
-    primaryLabel: "앞면",
+    primaryLabel: "1",
     views: [
-      { id: "2", label: "옆면" },
-      { id: "3", label: "뒷면" },
+      { id: "2", label: "2" },
+      { id: "3", label: "3" },
     ],
   },
   "cougar-conquer": {
-    primaryLabel: "앞면",
+    primaryLabel: "1",
     views: [
-      { id: "2", label: "옆면" },
-      { id: "3", label: "뒷면" },
+      { id: "2", label: "2" },
+      { id: "3", label: "3" },
     ],
   },
   "ducati-panigale-v4-s": {
-    primaryLabel: "앞면",
+    primaryLabel: "1",
     views: [
-      { id: "2", label: "옆면" },
-      { id: "3", label: "뒷면" },
+      { id: "2", label: "2" },
+      { id: "3", label: "3" },
     ],
   },
   "ergotron-hx": {
-    primaryLabel: "앞면",
+    primaryLabel: "1",
     views: [
-      { id: "2", label: "옆면" },
-      { id: "3", label: "뒷면" },
+      { id: "2", label: "2" },
+      { id: "3", label: "3" },
     ],
   },
   "genelec-8020d": {
-    primaryLabel: "앞면",
+    primaryLabel: "1",
     views: [
-      { id: "2", label: "옆면" },
-      { id: "3", label: "뒷면" },
+      { id: "2", label: "2" },
+      { id: "3", label: "3" },
     ],
   },
   "genesis-g80": {
-    primaryLabel: "앞면",
+    primaryLabel: "1",
     views: [
-      { id: "2", label: "옆면" },
-      { id: "3", label: "뒷면" },
+      { id: "2", label: "2" },
+      { id: "3", label: "3" },
     ],
   },
   "gigabyte-rtx-4090-aero-oc-24g": {
-    primaryLabel: "앞면",
+    primaryLabel: "1",
     views: [
-      { id: "2", label: "옆면" },
-      { id: "3", label: "뒷면" },
+      { id: "2", label: "2" },
+      { id: "3", label: "3" },
     ],
   },
   "gskill-trident-z5-rgb-ddr5-6400-96gb": {
-    primaryLabel: "앞면",
+    primaryLabel: "1",
     views: [
-      { id: "2", label: "옆면" },
-      { id: "3", label: "뒷면" },
+      { id: "2", label: "2" },
+      { id: "3", label: "3" },
     ],
   },
   "gskill-zeta-r5-neo-ddr5-6400-128gb-rdimm": {
-    primaryLabel: "앞면",
+    primaryLabel: "1",
     views: [
-      { id: "2", label: "옆면" },
-      { id: "3", label: "뒷면" },
+      { id: "2", label: "2" },
+      { id: "3", label: "3" },
     ],
   },
   "herman-miller-aeron": {
-    primaryLabel: "앞면",
+    primaryLabel: "1",
     views: [
-      { id: "2", label: "옆면" },
-      { id: "3", label: "뒷면" },
+      { id: "2", label: "2" },
+      { id: "3", label: "3" },
     ],
   },
   "hoverpen-2-interstellar": {
-    primaryLabel: "앞면",
+    primaryLabel: "1",
     views: [
-      { id: "2", label: "옆면" },
-      { id: "3", label: "뒷면" },
+      { id: "2", label: "2" },
+      { id: "3", label: "3" },
     ],
   },
   "ifi-xdsd-gryphon": {
-    primaryLabel: "앞면",
+    primaryLabel: "1",
     views: [
-      { id: "2", label: "옆면" },
-      { id: "3", label: "뒷면" },
+      { id: "2", label: "2" },
+      { id: "3", label: "3" },
     ],
   },
-  "intel-core-i9-12900k": { primaryLabel: "앞면", views: [{ id: "2", label: "옆면" }] },
+  "intel-core-i9-12900k": { primaryLabel: "1", views: [{ id: "2", label: "2" }] },
   "jds-labs-element-iii": {
-    primaryLabel: "앞면",
+    primaryLabel: "1",
     views: [
-      { id: "2", label: "옆면" },
-      { id: "3", label: "뒷면" },
+      { id: "2", label: "2" },
+      { id: "3", label: "3" },
     ],
   },
   "lamborghini-aventador": {
-    primaryLabel: "앞면",
+    primaryLabel: "1",
     views: [
-      { id: "2", label: "옆면" },
-      { id: "3", label: "뒷면" },
+      { id: "2", label: "2" },
+      { id: "3", label: "3" },
     ],
   },
   "lenovo-legion-y700": {
-    primaryLabel: "앞면",
+    primaryLabel: "1",
     views: [
-      { id: "2", label: "옆면" },
-      { id: "3", label: "뒷면" },
+      { id: "2", label: "2" },
+      { id: "3", label: "3" },
     ],
   },
   "lg-ultragear-oled-45gx950a": {
-    primaryLabel: "앞면",
+    primaryLabel: "1",
     views: [
-      { id: "2", label: "옆면" },
-      { id: "3", label: "뒷면" },
+      { id: "2", label: "2" },
+      { id: "3", label: "3" },
     ],
   },
   "logitech-g903-hero": {
-    primaryLabel: "앞면",
+    primaryLabel: "1",
     views: [
-      { id: "2", label: "옆면" },
-      { id: "3", label: "뒷면" },
+      { id: "2", label: "2" },
+      { id: "3", label: "3" },
     ],
   },
   "microsoft-windows-11-pro": {
-    primaryLabel: "앞면",
+    primaryLabel: "1",
     views: [
-      { id: "2", label: "옆면" },
-      { id: "3", label: "뒷면" },
+      { id: "2", label: "2" },
+      { id: "3", label: "3" },
     ],
   },
   "nordisk-asgard-12-6": {
-    primaryLabel: "앞면",
+    primaryLabel: "1",
     views: [
-      { id: "2", label: "옆면" },
-      { id: "3", label: "뒷면" },
+      { id: "2", label: "2" },
+      { id: "3", label: "3" },
     ],
   },
   "nzxt-kraken-z73": {
-    primaryLabel: "앞면",
+    primaryLabel: "1",
     views: [
-      { id: "2", label: "옆면" },
-      { id: "3", label: "뒷면" },
+      { id: "2", label: "2" },
+      { id: "3", label: "3" },
     ],
   },
   "oframe-barco-1600": {
-    primaryLabel: "앞면",
+    primaryLabel: "1",
     views: [
-      { id: "2", label: "옆면" },
-      { id: "3", label: "뒷면" },
+      { id: "2", label: "2" },
+      { id: "3", label: "3" },
     ],
   },
   "phoenix-keyboard": {
-    primaryLabel: "앞면",
+    primaryLabel: "1",
     views: [
-      { id: "2", label: "옆면" },
-      { id: "3", label: "뒷면" },
+      { id: "2", label: "2" },
+      { id: "3", label: "3" },
     ],
   },
   "playstation-5-pro": {
-    primaryLabel: "앞면",
+    primaryLabel: "1",
     views: [
-      { id: "2", label: "옆면" },
-      { id: "3", label: "뒷면" },
+      { id: "2", label: "2" },
+      { id: "3", label: "3" },
     ],
   },
   "roland-fantom-08": {
-    primaryLabel: "앞면",
+    primaryLabel: "1",
     views: [
-      { id: "2", label: "옆면" },
-      { id: "3", label: "뒷면" },
+      { id: "2", label: "2" },
+      { id: "3", label: "3" },
     ],
   },
   "samsung-notebook-odyssey": {
-    primaryLabel: "앞면",
+    primaryLabel: "1",
     views: [
-      { id: "2", label: "옆면" },
-      { id: "3", label: "뒷면" },
+      { id: "2", label: "2" },
+      { id: "3", label: "3" },
     ],
   },
   "samsung-odyssey-ark-55-g97nc": {
-    primaryLabel: "앞면",
+    primaryLabel: "1",
     views: [
-      { id: "2", label: "옆면" },
-      { id: "3", label: "뒷면" },
+      { id: "2", label: "2" },
+      { id: "3", label: "3" },
     ],
   },
   "samsung-odyssey-neo-g9-57": {
-    primaryLabel: "앞면",
+    primaryLabel: "1",
     views: [
-      { id: "2", label: "옆면" },
-      { id: "3", label: "뒷면" },
+      { id: "2", label: "2" },
+      { id: "3", label: "3" },
     ],
   },
   "shure-se846": {
-    primaryLabel: "앞면",
+    primaryLabel: "1",
     views: [
-      { id: "2", label: "옆면" },
-      { id: "3", label: "뒷면" },
+      { id: "2", label: "2" },
+      { id: "3", label: "3" },
     ],
   },
   "shure-sm7db": {
-    primaryLabel: "앞면",
+    primaryLabel: "1",
     views: [
-      { id: "2", label: "옆면" },
-      { id: "3", label: "뒷면" },
+      { id: "2", label: "2" },
+      { id: "3", label: "3" },
     ],
   },
   "sinn-556-i": {
-    primaryLabel: "앞면",
+    primaryLabel: "1",
     views: [
-      { id: "2", label: "옆면" },
-      { id: "3", label: "뒷면" },
+      { id: "2", label: "2" },
+      { id: "3", label: "3" },
     ],
   },
   "sk-hynix-platinum-p51-2tb": {
-    primaryLabel: "앞면",
+    primaryLabel: "1",
     views: [
-      { id: "2", label: "옆면" },
-      { id: "3", label: "뒷면" },
+      { id: "2", label: "2" },
+      { id: "3", label: "3" },
     ],
   },
   "sony-mdr-1a": {
-    primaryLabel: "앞면",
+    primaryLabel: "1",
     views: [
-      { id: "2", label: "옆면" },
-      { id: "3", label: "뒷면" },
+      { id: "2", label: "2" },
+      { id: "3", label: "3" },
     ],
   },
   "sony-nw-wm1zm2": {
-    primaryLabel: "앞면",
+    primaryLabel: "1",
     views: [
-      { id: "2", label: "옆면" },
-      { id: "3", label: "뒷면" },
+      { id: "2", label: "2" },
+      { id: "3", label: "3" },
     ],
   },
   "strida-lt": {
-    primaryLabel: "앞면",
+    primaryLabel: "1",
     views: [
-      { id: "2", label: "옆면" },
-      { id: "3", label: "뒷면" },
+      { id: "2", label: "2" },
+      { id: "3", label: "3" },
     ],
   },
 };
