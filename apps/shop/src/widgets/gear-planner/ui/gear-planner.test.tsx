@@ -9,6 +9,7 @@ import { ProductOption } from "./ProductOption";
 /** 시험용 상품(사양 네 개) */
 const product = {
   id: "p1",
+  slug: "test-keyboard",
   brand: "MFG",
   name: "테스트 키보드",
   price: 129000,

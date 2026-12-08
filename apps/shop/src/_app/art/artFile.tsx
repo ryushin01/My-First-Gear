@@ -1,7 +1,7 @@
 // 상품 조회와 상품 목록
 import { getProductBySlug, products } from "@mfg/catalog";
 // 그림 구도 등록부와 파일 이름 함수
-import { artViewSetOf, findArtView, splitViewFileName, viewFileName, viewModelKey } from "@mfg/gear-art/server";
+import { artViewSetOf, findArtView, isPhotoArtFile, splitViewFileName, viewFileName, viewModelKey } from "@mfg/gear-art/server";
 // 상품 그림을 SVG 글자로 만드는 함수
 import { artSvg } from "@/shared/lib/art";
 
@@ -11,8 +11,8 @@ import { artSvg } from "@/shared/lib/art";
  */
 export function generateStaticParams() {
   return products.flatMap((product) => [
-    // 상품마다 대표 그림 파일 하나와
-    { file: `${product.slug}.svg` },
+    // 사진 그림 상품은 public/art의 WebP를 쓰므로 SVG를 미리 만들지 않는다. 그 밖의 상품마다 대표 그림 파일 하나와
+    ...(isPhotoArtFile(product.slug) ? [] : [{ file: `${product.slug}.svg` }]),
     // 구도가 등록된 상품은 구도마다 파일을 미리 만든다.
     ...(artViewSetOf(product.art.model)?.views ?? []).map((view) => ({ file: `${viewFileName(product.slug, view.id)}.svg` })),
   ]);

@@ -13,37 +13,37 @@ const detail = { id: "close-up", label: "세부" };
 describe("상품 그림 갤러리(여러 구도)", () => {
   // 구도가 대표 하나뿐이면(구도 수 0) 큰 그림만 있고 썸네일 줄이 없다.
   it("구도가 대표 하나뿐이면(구도 수 0) 큰 그림만 있고 썸네일 줄이 없다", () => {
-    render(<ArtViewer slug="bang-olufsen-a8" name="뱅앤올룹슨 A8" />);
+    render(<ArtViewer slug="test-kb" name="시험 키보드" />);
     // 버튼·묶음·알림이 없고
     expect(screen.queryByRole("button")).toBeNull();
     expect(screen.queryByRole("group")).toBeNull();
     expect(screen.queryByRole("status")).toBeNull();
     // 그림은 하나이며 설명과 파일 주소가 대표 그림이다.
     expect(screen.getAllByRole("img")).toHaveLength(1);
-    expect(screen.getByRole("img", { name: "뱅앤올룹슨 A8 그림" })).toHaveAttribute("src", "/art/bang-olufsen-a8.svg");
+    expect(screen.getByRole("img", { name: "시험 키보드 그림" })).toHaveAttribute("src", "/art/test-kb.svg");
   });
 
   // 더 있는 구도가 빈 목록이어도 썸네일 줄이 없다.
   it("더 있는 구도가 빈 목록이어도 썸네일 줄이 없다", () => {
-    render(<ArtViewer slug="bang-olufsen-a8" name="뱅앤올룹슨 A8" views={[]} primaryLabel="앞면" />);
+    render(<ArtViewer slug="test-kb" name="시험 키보드" views={[]} primaryLabel="앞면" />);
     expect(screen.queryByRole("button")).toBeNull();
   });
 
   // 구도가 2개면 구도마다 썸네일 버튼이 있고 대표가 먼저 선택돼 있다.
   it("구도가 2개면 구도마다 썸네일 버튼이 있고 대표가 먼저 선택돼 있다", async () => {
     const user = userEvent.setup();
-    render(<ArtViewer slug="phoenix-keyboard" name="피닉스 키보드" views={[rear]} primaryLabel="앞면" />);
+    render(<ArtViewer slug="test-kb" name="시험 키보드" views={[rear]} primaryLabel="앞면" />);
     // 이름을 가진 구도 묶음 안에서
     const group = screen.getByRole("group", { name: "그림 구도" });
-    const front = within(group).getByRole("button", { name: "피닉스 키보드 앞면 보기" });
-    const back = within(group).getByRole("button", { name: "피닉스 키보드 후면 보기" });
+    const front = within(group).getByRole("button", { name: "시험 키보드 앞면 보기" });
+    const back = within(group).getByRole("button", { name: "시험 키보드 후면 보기" });
     // 대표 버튼이 눌림 상태이고 후면은 아니다.
     expect(front).toHaveAttribute("aria-pressed", "true");
     // 큰 그림 하나 + 썸네일 2개(썸네일은 그 구도의 실제 그림 파일을 지연 로딩, 고정 크기)
     expect(back).toHaveAttribute("aria-pressed", "false");
-    expect(screen.getByRole("img", { name: "피닉스 키보드 앞면" })).toHaveAttribute("src", "/art/phoenix-keyboard.svg");
+    expect(screen.getByRole("img", { name: "시험 키보드 앞면" })).toHaveAttribute("src", "/art/test-kb.svg");
     const thumbs = group.querySelectorAll("img");
-    expect([...thumbs].map((img) => img.getAttribute("src"))).toEqual(["/art/phoenix-keyboard.svg", "/art/phoenix-keyboard--rear.svg"]);
+    expect([...thumbs].map((img) => img.getAttribute("src"))).toEqual(["/art/test-kb.svg", "/art/test-kb--rear.svg"]);
     for (const img of thumbs) {
       expect(img).toHaveAttribute("loading", "lazy");
       expect(img).toHaveAttribute("width");
@@ -55,7 +55,7 @@ describe("상품 그림 갤러리(여러 구도)", () => {
     await user.click(back);
     expect(back).toHaveAttribute("aria-pressed", "true");
     expect(front).toHaveAttribute("aria-pressed", "false");
-    expect(screen.getByRole("img", { name: "피닉스 키보드 후면" })).toHaveAttribute("src", "/art/phoenix-keyboard--rear.svg");
+    expect(screen.getByRole("img", { name: "시험 키보드 후면" })).toHaveAttribute("src", "/art/test-kb--rear.svg");
     expect(screen.getByRole("status")).toHaveTextContent("후면 그림을 보여 줍니다.");
 
     // 다시 앞면을 누르면 되돌아온다.

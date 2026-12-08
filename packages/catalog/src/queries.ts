@@ -22,12 +22,57 @@ export function isSortKey(value: string | undefined): value is SortKey {
 }
 
 /**
+ * 카테고리별 대표 상품. 카테고리 목록의 추천순에서 같은 카테고리 안 맨 앞에 온다.
+ * 대표 상품 하나가 한 카테고리에만 속하므로 카테고리마다 하나씩 앞에 선다.
+ */
+export const representativeSlugs: ReadonlySet<string> = new Set([
+  "intel-core-i9-12900k", // CPU
+  "asus-rog-maximus-z690-extreme", // 메인보드
+  "gskill-trident-z5-rgb-ddr5-6400-96gb", // 메모리
+  "gigabyte-rtx-4090-aero-oc-24g", // 그래픽카드
+  "sk-hynix-platinum-p51-2tb", // SSD
+  "asus-rog-thor-1200w-platinum-ii", // 파워
+  "cougar-conquer", // 케이스
+  "nzxt-kraken-z73", // 쿨러
+  "asus-rog-strix-riser-cable", // 라이저 킷
+  "microsoft-windows-11-pro", // OS
+  "phoenix-keyboard", // 키보드
+  "samsung-odyssey-oled-g9-g95sd", // 모니터
+  "logitech-g903-hero", // 마우스
+  "herman-miller-aeron", // 의자
+  "oframe-barco-1600", // 책상
+  "oframe-feno-1000", // 선반·가구
+  "ergotron-hx", // 모니터암
+  "benq-screenbar-halo-2", // 조명
+  "hoverpen-2-interstellar", // 데스크 소품
+  "apple-macbook-pro-14", // 노트북
+  "apple-mac-studio-2025", // 데스크톱
+  "lenovo-legion-y700", // 전자제품
+  "astell-kern-ak120", // DAP
+  "bang-olufsen-a8", // 이어폰
+  "sony-mdr-1a", // 헤드폰
+  "genelec-8020d", // 스피커
+  "shure-sm7db", // 마이크
+  "ifi-xdsd-gryphon", // DAC·앰프
+  "roland-fantom-08", // 악기
+  "playstation-5-pro", // 게임기
+  "strida-lt", // 자전거
+  "ducati-panigale-v4-s", // 모터사이클
+  "genesis-g80", // 자동차
+  "sinn-556-i", // 시계
+  "nordisk-asgard-12-6", // 캠핑
+]);
+
+/**
  * 정렬 기준별 비교 함수. Record<SortKey, ...>라 기준을 하나 더하면 여기도 채워야 타입 검사가 통과한다.
  * 비교 함수는 a가 앞이면 음수, 뒤면 양수를 돌려준다.
  */
 const comparators: Record<SortKey, (a: Product, b: Product) => number> = {
-  // 추천순: 추천 상품을 먼저(true → 1), 같으면 평점이 높은 순. ||는 앞이 0(같음)일 때만 뒤를 쓴다.
-  recommended: (a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured)) || b.rating - a.rating,
+  // 추천순: 카테고리 대표 상품을 먼저, 그다음 추천 상품, 같으면 평점이 높은 순. ||는 앞이 0(같음)일 때만 뒤를 쓴다.
+  recommended: (a, b) =>
+    Number(representativeSlugs.has(b.slug)) - Number(representativeSlugs.has(a.slug)) ||
+    Number(Boolean(b.featured)) - Number(Boolean(a.featured)) ||
+    b.rating - a.rating,
   sales: (a, b) => a.salesRank - b.salesRank,
   "price-asc": (a, b) => a.price - b.price,
   "price-desc": (a, b) => b.price - a.price,

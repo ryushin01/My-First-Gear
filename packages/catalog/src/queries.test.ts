@@ -50,9 +50,10 @@ describe("상품 목록 조회", () => {
 
   it("추천순은 추천 상품이 먼저이고, 최신순은 출시일을 모르는 상품을 뒤로 보낸다", () => {
     // 앞의 세 상품을 고쳐 추천·출시일 조건을 만든다(첫 상품은 출시일 없음, 셋째는 추천).
+    // 대표 상품 목록에 없는 임시 slug를 붙여, 추천 조건만 보게 한다.
     const source: Product[] = gpus()
       .slice(0, 3)
-      .map((p, i) => ({ ...p, featured: i === 2, releasedAt: i === 0 ? undefined : `2026-0${i}-01` }));
+      .map((p, i) => ({ ...p, slug: `sort-test-${i}`, featured: i === 2, releasedAt: i === 0 ? undefined : `2026-0${i}-01` }));
     expect(listProducts({}, source)[0].featured).toBe(true);
     // 출시일 모르는 상품이 맨 뒤에 와야 한다.
     expect(listProducts({ sort: "newest" }, source).map((p) => p.releasedAt)).toEqual(["2026-02-01", "2026-01-01", undefined]);
@@ -126,5 +127,10 @@ describe("조립 서비스와 배송비", () => {
     expect(shippingFee(0)).toBe(0);
     expect(shippingFee(FREE_SHIPPING_FROM - 1)).toBe(SHIPPING_FEE);
     expect(shippingFee(FREE_SHIPPING_FROM)).toBe(0);
+  });
+  it("추천순에서는 카테고리 대표 상품이 맨 앞에 온다", () => {
+    // 대표 상품은 GPU 카테고리의 RTX 4090이다(다른 상품보다 평점이 낮아도 앞에 온다).
+    const first = listProducts({ categoryId: "gpu" })[0];
+    expect(first.slug).toBe("gigabyte-rtx-4090-aero-oc-24g");
   });
 });

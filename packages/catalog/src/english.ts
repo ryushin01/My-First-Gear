@@ -84,6 +84,7 @@ export const productNamesEn: Readonly<Record<string, string>> = {
 
   // 모니터·TV
   "samsung-odyssey-oled-g9": "Samsung Odyssey OLED G9",
+  "samsung-odyssey-oled-g9-g95sd": "Samsung Odyssey OLED G9 G95SD (LS49DG952)",
   "samsung-odyssey-oled-g8-g80sd": "Samsung Odyssey OLED G8 (G80SD)",
   "samsung-odyssey-neo-g7-43": "Samsung Odyssey Neo G7 43",
   "samsung-odyssey-neo-g9-57": "Samsung Odyssey Neo G9 57 (G95NC)",
@@ -193,7 +194,6 @@ export const productNamesEn: Readonly<Record<string, string>> = {
   "moog-one-16-voice": "Moog One 16-Voice",
 
   // 키보드·마우스
-  "phoenix-keyboard": "Phoenix Keyboard",
   "keycult-no-2-tkl": "Keycult No. 2/TKL",
   "geonworks-f1-8x-v2": "Geonworks F1-8X V2",
   "logitech-g-pro-x-tkl-rapid": "Logitech G PRO X TKL RAPID",
