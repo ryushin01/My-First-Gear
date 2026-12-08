@@ -1,9 +1,16 @@
+// 서버에서만 쓰이게 하는 표시
 import "server-only";
+// 표식 서명용 HMAC
 import { createHmac } from "node:crypto";
+// 요청 쿠키
 import { cookies } from "next/headers";
+// 요청 때마다 실행되게 하는 Next 함수
 import { connection } from "next/server";
+// DB 연결과 세션 회원 질의
 import { getDb, getSessionMember, hasDatabase, type PublicUser } from "@mfg/db";
+// 회원 이름 쿠키 이름
 import { MEMBER_COOKIE } from "../model/cookie";
+// Auth.js 함수(세션 읽기, 로그인, 로그아웃, 서명 비밀값)
 import { auth, sessionSecret, signIn, signOut } from "./auth";
 
 /** Auth.js 세션 쿠키 이름(https에서는 __Secure- 접두사). 서버 세션이 끝났을 때 지우는 데 쓴다. */
@@ -15,6 +22,7 @@ const SECURE_AUTH_COOKIE = `__Secure-${AUTH_COOKIE}`;
  * 회원 번호(가입 순서)를 드러내지 않고, 서명 키가 없으면 만들 수 없다.
  */
 export function memberTag(userId: number): string {
+  // 세션 비밀값으로 서명한 값의 앞 22자
   return createHmac("sha256", sessionSecret()).update(`member:${userId}`).digest("base64url").slice(0, 22);
 }
 
@@ -23,13 +31,18 @@ export function memberTag(userId: number): string {
  * 행이 없으면(로그아웃·데모 초기화·만료) 쿠키가 남아 있어도 null이다. 쿠키를 읽으므로 부르는 곳은 동적으로 렌더링된다.
  */
 export async function getSessionUser(): Promise<PublicUser | null> {
-  await connection(); // 요청 시점에만 실행한다 (정적 셸 생성 때 실행하지 않음)
+  // 요청 시점에만 실행한다 (정적 셸 생성 때 실행하지 않음)
+  await connection();
+  // DB가 없으면 로그인한 회원도 없다.
   if (!hasDatabase()) return null;
+  // Auth.js 세션에서 토큰을 읽고
   const session = await auth();
   if (!session?.sessionToken) return null;
+  // 토큰으로 세션 행과 회원을 읽는다.
   return getSessionMember(getDb(), session.sessionToken);
 }
 
+/** 로그인한 회원 번호(없으면 null) */
 export async function getSessionUserId(): Promise<number | null> {
   return (await getSessionUser())?.id ?? null;
 }
@@ -41,12 +54,16 @@ export async function getSessionUserId(): Promise<number | null> {
  */
 export async function getActionUserId(): Promise<number | null> {
   const id = await getSessionUserId();
+  // 서버 세션이 없는데 DB가 있으면
   if (id === null && hasDatabase()) {
     const jar = await cookies();
+    // 남은 쿠키가 하나라도 있을 때
     if (jar.has(AUTH_COOKIE) || jar.has(SECURE_AUTH_COOKIE) || jar.has(MEMBER_COOKIE)) {
-      jar.delete(AUTH_COOKIE);
+      // Auth.js 세션 쿠키를 지운다.
       // __Secure- 쿠키는 Secure 속성을 붙여야 브라우저가 지운다.
+      jar.delete(AUTH_COOKIE);
       if (jar.has(SECURE_AUTH_COOKIE)) jar.set(SECURE_AUTH_COOKIE, "", { secure: true, httpOnly: true, sameSite: "lax", path: "/", maxAge: 0 });
+      // 회원 표시 쿠키도 지운다.
       jar.delete(MEMBER_COOKIE);
     }
   }
@@ -68,11 +85,13 @@ export async function signInWithPassword(email: string, password: string): Promi
   } catch (error) {
     // Auth.js의 CredentialsSignin(authorize가 null을 돌려주거나 LoginLockedError 등을 던짐)만 로그인 실패로 본다.
     if (error instanceof Error && "type" in error && error.type === "CredentialsSignin") {
+      // 실패 이유(code)에 따라 잠김·연결 없음·잘못됨으로 나눈다.
       const code = "code" in error ? error.code : undefined;
       if (code === "locked") return { ok: false, reason: "locked" };
       if (code === "offline") return { ok: false, reason: "offline" };
       return { ok: false, reason: "invalid" };
     }
+    // 그 밖의 오류는 그대로 던진다.
     throw error;
   }
 }

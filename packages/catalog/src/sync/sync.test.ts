@@ -1,3 +1,4 @@
+// V 카탈로그 동기화 테스트: 가져오기·묶기·건너뛰기·별칭·쇼핑몰 피드.
 import { describe, expect, it } from "vitest";
 import { categories } from "../categories";
 import { nativeProducts, products } from "../products";
@@ -7,7 +8,9 @@ import { linkToV, productsFromV } from "./fromV";
 import { shopFeed } from "./shopFeed";
 import { vFeed } from "./vFeed";
 
+/** 테스트용 피드를 만드는 도우미. */
 const feed = (items: PlannerFeedItem[]): PlannerFeed => ({ version: 1, source: "v", items });
+/** 테스트용 V 모델 하나. over로 필요한 값만 바꾼다(나머지는 기본값). */
 const model = (id: string, over: Partial<PlannerFeedItem> = {}): PlannerFeedItem => ({
   id,
   name: `모델 ${id}`,
@@ -23,6 +26,7 @@ const model = (id: string, over: Partial<PlannerFeedItem> = {}): PlannerFeedItem
 });
 
 describe("V 카탈로그 동기화", () => {
+  // 직접 올린 상품과 가져온 상품의 id·slug가 겹치면 주소·장바구니가 꼬인다.
   it("상품 id와 slug가 겹치지 않는다", () => {
     expect(new Set(products.map((p) => p.id)).size).toBe(products.length);
     expect(new Set(products.map((p) => p.slug)).size).toBe(products.length);
@@ -39,6 +43,7 @@ describe("V 카탈로그 동기화", () => {
     }
   });
 
+  // 별칭 표가 낡으면(slug를 바꿨거나 V 모델이 사라짐) 같은 제품이 두 번 나올 수 있다.
   it("별칭 표의 slug와 V 모델 id는 실제로 있고, 그 모델은 다시 가져오지 않는다", () => {
     const slugs = new Set(nativeProducts.map((p) => p.slug));
     const vIds = new Set(vFeed.items.map((item) => item.id));
@@ -52,6 +57,7 @@ describe("V 카탈로그 동기화", () => {
     }
   });
 
+  // 짝 스피커(액티브·패시브)와 사운드바·서브우퍼 묶음.
   it("스피커 한 쌍과 사운드바·서브우퍼를 한 상품으로 묶는다", () => {
     const list = productsFromV(
       feed([
@@ -60,6 +66,7 @@ describe("V 카탈로그 동기화", () => {
         model("acme-bar", { name: "바 사운드바", kind: "soundbar", watts: 40 }),
         model("acme-bar-sub", { name: "바 서브우퍼", kind: "subwoofer", watts: 20 }),
       ]),
+      // 직접 올린 상품은 없다고 보고 가져온다.
       [],
     );
     expect(list.map((p) => [p.slug, p.name])).toEqual([
@@ -67,15 +74,18 @@ describe("V 카탈로그 동기화", () => {
       ["acme-bar", "Brand 바 사운드바 (서브우퍼 포함)"],
     ]);
     expect(list[0].vModelId).toBe("acme-x-active");
+    // 사운드바 40W + 서브우퍼 20W를 합쳐 보여 준다.
     expect(list[1].specs.find((s) => s.label === "소비 전력")?.value).toBe("60W");
   });
 
   it("이미 파는 제품(slug나 별칭이 같은 것)과 쇼핑몰에 없는 종류는 건너뛴다", () => {
+    // 별칭으로 이미 파는 에디파이어 QR65와, 쇼핑몰에 없는 종류(window)를 넣는다.
     const native = nativeProducts.filter((p) => p.slug === "edifier-qr65");
     const list = productsFromV(feed([model("edifier-qr65-active"), model("edifier-qr65-passive"), model("acme-window", { kind: "window" })]), native);
     expect(list).toEqual([]);
   });
 
+  // "constructor" 같은 이름은 보통 객체에서 물려받은 속성이라, 표를 잘못 읽으면 함수가 튀어나온다.
   it("객체가 물려받은 이름(constructor 등)이 와도 카탈로그를 멈추지 않고 건너뛴다", () => {
     const list = productsFromV(
       feed([
@@ -85,11 +95,13 @@ describe("V 카탈로그 동기화", () => {
       [],
     );
     expect(list.map((p) => p.slug)).toEqual(["acme-desk"]);
+    // 책상 카테고리 기본 판매가.
     expect(list[0].price).toBe(690_000);
     expect(list[0].specs.find((s) => s.label === "소비 전력")?.value).toBe("10W");
   });
 
   it("같은 모델에는 늘 같은 가격·재고·평점을 준다", () => {
+    // 해시로 만든 값이라 두 번 만들어도 같아야 한다.
     expect(productsFromV(vFeed, nativeProducts)).toEqual(productsFromV(vFeed, nativeProducts));
   });
 
@@ -101,6 +113,7 @@ describe("V 카탈로그 동기화", () => {
   });
 });
 
+// V로 내보내는 쇼핑몰 피드.
 describe("쇼핑몰 피드", () => {
   it("직접 올린 상품만 싣고 V 별칭과 놓는 자리를 함께 보낸다", () => {
     const items = shopFeed().items;

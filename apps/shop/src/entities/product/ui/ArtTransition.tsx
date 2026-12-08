@@ -1,3 +1,4 @@
+// 화면 전환 컴포넌트(React 19.3)
 import { ViewTransition, type ReactNode } from "react";
 
 /**
@@ -9,6 +10,7 @@ import { ViewTransition, type ReactNode } from "react";
  */
 export function ArtTransition({ slug, children }: { slug: string; children: ReactNode }) {
   return (
+    // 상품 slug로 만든 이름이 같은 두 그림이 짝이 된다.
     <ViewTransition name={`gear-art-${slug}`} share="morph" default="none">
       {children}
     </ViewTransition>

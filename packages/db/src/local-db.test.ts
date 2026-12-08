@@ -1,7 +1,9 @@
+// 로컬 DB가 다른 PostgreSQL 버전으로 만든 폴더를 만나면 할 일을 알려 주는지 확인한다.
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { expect, it } from "vitest";
+// 이 파일은 JS 모듈이라 타입이 없어 타입 오류를 일부러 허용한다.
 // @ts-expect-error 로컬 DB 스크립트는 JS 모듈이다
 import { startLocalDb } from "../scripts/local-db.mjs";
 
@@ -12,6 +14,7 @@ it("다른 PostgreSQL 주 버전으로 만든 폴더는 그 버전과 할 일을
     writeFileSync(join(directory, "PG_VERSION"), "10\n");
     await expect(startLocalDb({ directory })).rejects.toThrow(/PostgreSQL 10에서 만든 폴더.*폴더를 지우고 다시 실행/);
   } finally {
+    // 끝나면 임시 폴더를 반드시 지운다.
     rmSync(directory, { recursive: true, force: true });
   }
-}, 60_000);
+}, 60_000); // DB 기동이 느릴 수 있어 제한 시간을 60초로 늘린다.

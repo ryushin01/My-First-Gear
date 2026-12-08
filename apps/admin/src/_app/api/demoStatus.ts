@@ -1,4 +1,7 @@
+// 데모 상태 확인 API의 처리 함수(app/api/demo-status/route.dynamic.ts가 다시 내보낸다).
+// 요청 때마다 실행되게 하는 Next 함수
 import { connection } from "next/server";
+// DB 모드 확인과 데모 DB 미리 띄우기
 import { databaseMode, warmDemoDb } from "@mfg/db";
 
 /**
@@ -6,7 +9,10 @@ import { databaseMode, warmDemoDb } from "@mfg/db";
  * 데모 DB가 뜰 때까지 기다린 뒤 답하므로 서버 준비 확인에도 쓴다(E2E).
  */
 export async function GET() {
+  // 빌드 때 미리 만들지 않고 요청 때 실행하게 한다.
   await connection();
+  // 데모 DB가 뜰 때까지 기다린다. 실패해도 모드 확인은 계속한다.
   await warmDemoDb().catch(() => {});
+  // 데모 모드인지 JSON으로 답하고, 캐시되지 않게 한다.
   return Response.json({ demo: databaseMode() === "demo" }, { headers: { "cache-control": "no-store" } });
 }

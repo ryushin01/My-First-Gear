@@ -1,6 +1,9 @@
+// CSS 변수를 넘기는 타입
 import type { CSSProperties } from "react";
+// 조립 장면 그림
 import { AssemblyRig } from "./AssemblyRig";
 
+/** 조립 단계 네 개: 번호, 제목, 설명 */
 const STEPS = [
   { label: "01", title: "메인보드와 CPU", body: "ROG MAXIMUS Z690 EXTREME의 LGA1700 소켓에 i9-12900K를 꽂습니다." },
   { label: "02", title: "메모리와 SSD", body: "DDR5 16GB 네 개로 64GB를 채우고, 980 PRO NVMe 세 개를 M.2 슬롯에 꽂은 뒤 방열판을 덮습니다." },
@@ -15,17 +18,22 @@ const STEPS = [
  */
 export function AssemblySequence() {
   return (
+    // 제목과 연결한 구역
     <section aria-labelledby="home-assembly" className="assembly-seq">
+      {/* 스크롤 동안 고정되는 무대 */}
       <div className="assembly-stage">
+        {/* 왼쪽 글: 라벨, 제목, 단계 목록 */}
         <div className="assembly-copy flex flex-col gap-4">
-          <p className="mono-label">[Assembly Sequence]</p>
           {/* 제목은 스크롤 연출에서 1.12배로 커졌다가 줄어든다(아래 기준). 커진 만큼 위 라벨과 닿지 않게 띄운다 */}
+          <p className="mono-label">[Assembly Sequence]</p>
           <h2 id="home-assembly" className="assembly-title mt-6 font-display text-4xl leading-[1.1] md:text-6xl">
             흩어진 부품이
             <br />한 대의 PC가 되기까지
           </h2>
+          {/* 단계 목록(순서가 있다) */}
           <ol className="assembly-steps">
             {STEPS.map((step, i) => (
+              // 단계마다 번호(--i)를 주어 CSS가 순서대로 나타나게 한다.
               <li key={step.label} className="assembly-step" style={{ "--i": i } as CSSProperties}>
                 <span className="font-mono text-xs text-brand">{step.label}</span>
                 <span className="text-lg text-cream">{step.title}</span>
@@ -34,8 +42,11 @@ export function AssemblySequence() {
             ))}
           </ol>
         </div>
+        {/* 오른쪽 그림: 장식이라 보조기기에서 숨긴다. */}
         <div className="assembly-figure" aria-hidden="true">
+          {/* 부품이 모이는 그림 */}
           <AssemblyRig className="assembly-rig" />
+          {/* 진행 막대 */}
           <span className="assembly-progress" />
         </div>
       </div>

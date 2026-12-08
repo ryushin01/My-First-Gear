@@ -1,5 +1,7 @@
+/* UnoCSS가 쓰인 유틸리티 클래스를 CSS로 만들어 넣는 자리 */
 @unocss;
 
+/* 전체에서 쓰는 색·여백 변수(--edge는 화면 가장자리 여백) */
 :root {
   --edge: 16px;
   --ink: #0a0a0a;
@@ -23,16 +25,19 @@
   color-scheme: dark;
 }
 
+/* 좁은 화면(700px 이하)에서는 가장자리 여백을 줄인다. */
 @media (width <= 700px) {
   :root {
     --edge: 8px;
   }
 }
 
+/* 문서 바탕은 가장 어두운 색 */
 html {
   background: var(--ink-deep);
 }
 
+/* 본문: 어두운 바탕에 밝은 글자, 한글은 단어 단위로 줄바꿈, 글꼴은 영문 → 한글 → 시스템 순서 */
 body {
   min-height: 100dvh;
   background: var(--ink-deep);
@@ -43,6 +48,7 @@ body {
   overflow-wrap: anywhere;
 }
 
+/* 키보드 초점 표시: 빨간 2px 외곽선(지우지 않는다) */
 :focus-visible {
   outline: 2px solid var(--brand);
   outline-offset: 3px;
@@ -239,6 +245,7 @@ html[data-fx="off"]::view-transition-new(*) {
 }
 
 /*
+ * 홈 조립 장면의 구역
  * 홈 조립 장면 (애플 제품 페이지식 고정 스크롤).
  * 기본은 다 조립된 정지 화면이고, 스크롤 타임라인을 지원하면서 효과를 켠 경우에만 화면을 고정해 움직인다.
  */
@@ -246,6 +253,7 @@ html[data-fx="off"]::view-transition-new(*) {
   position: relative;
 }
 
+/* 무대: 넓은 화면에서는 글과 그림 두 칸 */
 .assembly-stage {
   display: grid;
   gap: 2.5rem;
@@ -258,6 +266,7 @@ html[data-fx="off"]::view-transition-new(*) {
   }
 }
 
+/* 단계 목록: 왼쪽에 가는 선 */
 .assembly-steps {
   display: flex;
   flex-direction: column;
@@ -266,6 +275,7 @@ html[data-fx="off"]::view-transition-new(*) {
   padding-left: 1.25rem;
 }
 
+/* 단계 하나 */
 .assembly-step {
   display: grid;
   gap: 0.25rem;
@@ -273,23 +283,27 @@ html[data-fx="off"]::view-transition-new(*) {
   padding-left: 1.25rem;
 }
 
+/* 그림 영역(가운데 정렬) */
 .assembly-figure {
   position: relative;
   width: min(100%, 34rem);
   justify-self: center;
 }
 
+/* 조립 그림(SVG)은 폭에 맞춘다. */
 .assembly-rig {
   display: block;
   width: 100%;
   height: auto;
 }
 
+/* 부품은 자기 중심을 기준으로 움직인다. */
 .assembly-part {
   transform-box: fill-box;
   transform-origin: center;
 }
 
+/* 아래쪽 진행 막대(빨강) */
 .assembly-progress {
   position: absolute;
   left: 10%;
@@ -301,6 +315,7 @@ html[data-fx="off"]::view-transition-new(*) {
   transform: scaleX(1);
 }
 
+/* 부품이 떨어진 곳에서 제자리로 날아드는 움직임 */
 @keyframes assembly-part-in {
   0% {
     transform: translate(var(--dx), var(--dy)) rotate(var(--rot)) scale(1.3);

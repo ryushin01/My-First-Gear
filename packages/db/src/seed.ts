@@ -1,7 +1,5 @@
-/**
- * 데모 시드: 공개 데모 회원과 몇 개의 후기·질문.
- * 데모 회원 비밀번호는 demo1234 (scrypt, 고정 salt로 미리 계산한 해시)
- */
+// 데모 시드: 공개 데모 회원과 몇 개의 후기·질문.
+// 데모 회원 비밀번호는 demo1234 (scrypt, 고정 salt로 미리 계산한 해시)
 export const DEMO_MEMBER = {
   id: 1,
   email: "demo@myfirstgear.dev",

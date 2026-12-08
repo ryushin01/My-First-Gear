@@ -1,9 +1,10 @@
+// 영어 병기 표: 한글 브랜드의 영문 표기와, 이름에 한글이 있는 상품의 영문 이름.
+// 화면은 한글 이름 옆에 이 영문 표기를 lang="en"으로 함께 보여 주고, 검색도 영문으로 찾을 수 있게 한다.
 import type { Product } from "./types";
 
 /**
- * 한글 브랜드의 영문 표기(영어 병기).
- * 판매처·회사 자료에서 영문 표기를 찾은 곳은 그대로 적고,
- * 찾지 못한 국내 소형 브랜드는 V 모델 id의 표기나 로마자로 적었다("// 로마자" 표시).
+ * 한글 브랜드 → 영문 표기. 판매처·회사 자료에서 영문 표기를 찾은 곳은 그대로 적었다.
+ * 키에 따옴표가 없어도 되는 것은 한글도 식별자 글자로 쓸 수 있기 때문이다(×처럼 특수 문자가 있으면 따옴표가 필요).
  */
 export const brandNamesEn: Readonly<Record<string, string>> = {
   삼성전자: "Samsung Electronics",
@@ -20,22 +21,23 @@ export const brandNamesEn: Readonly<Record<string, string>> = {
   레니프: "Lenif",
   로우모: "Roumo",
   오아: "OA",
-  죠셉공방: "Joseph Gongbang", // 로마자
-  제로썬: "Zerosun", // 로마자
-  브리드: "Breed", // 로마자
-  일리안: "Ilian", // 로마자
-  큐데스크: "Qdesk", // 로마자
-  브레스밋: "Breathmit", // 로마자
-  버니언스: "Bunyans", // 로마자
-  "브레스밋×버니언스": "Breathmit × Bunyans", // 로마자
-  브릭사: "Brixa", // 로마자
-  오롯이제작소: "Orosi Jejakso", // 로마자
-  덱스탑: "Dextop", // 로마자
-  디올트: "Diolt", // 로마자
-  예니즈: "Yeniz", // 로마자
-  헤리어스: "Heriers", // 로마자
-  울티: "Ulti", // 로마자
-  쏘쓰: "Sosse", // 로마자
+  // 여기부터 쏘쓰까지는 공식 영문 표기를 찾지 못한 국내 소형 브랜드라, V 모델 id의 표기나 로마자로 적었다.
+  죠셉공방: "Joseph Gongbang",
+  제로썬: "Zerosun",
+  브리드: "Breed",
+  일리안: "Ilian",
+  큐데스크: "Qdesk",
+  브레스밋: "Breathmit",
+  버니언스: "Bunyans",
+  "브레스밋×버니언스": "Breathmit × Bunyans",
+  브릭사: "Brixa",
+  오롯이제작소: "Orosi Jejakso",
+  덱스탑: "Dextop",
+  디올트: "Diolt",
+  예니즈: "Yeniz",
+  헤리어스: "Heriers",
+  울티: "Ulti",
+  쏘쓰: "Sosse",
 };
 
 /** 상품 영문 이름(slug → 이름). 이름에 한글이 있는 상품만 적는다. 제조사의 영문 제품명을 따른다. */
@@ -329,6 +331,8 @@ const own = (table: Readonly<Record<string, string>>, key: string): string | und
 export function withEnglish(product: Product): Product {
   const nameEn = own(productNamesEn, product.slug);
   const brandEn = own(brandNamesEn, product.brand);
+  // 둘 다 없으면 원래 객체를 그대로 돌려준다(새 객체를 만들 필요가 없다).
   if (!nameEn && !brandEn) return product;
+  // 있는 것만 펼쳐 붙인다. 원본 상품 객체는 바꾸지 않는다.
   return { ...product, ...(nameEn ? { nameEn } : {}), ...(brandEn ? { brandEn } : {}) };
 }

@@ -3,6 +3,7 @@ import { expect, test, type Page } from "@playwright/test";
 /**
  * 재방문 오프라인: 서비스 워커(public/sw.js)가 한 번 본 화면과 정적 파일을 기기에 담아 두어,
  * 인터넷이 끊겨도 그 화면을 다시 열 수 있고 끊김 안내(role="status")를 보여 줍니다. 본 적 없는 화면은 오프라인 안내 화면입니다.
+ * 서비스 워커가 화면을 맡을 때까지 기다린다.
  */
 async function waitForServiceWorker(page: Page) {
   await page.evaluate(async () => {
@@ -12,14 +13,17 @@ async function waitForServiceWorker(page: Page) {
   });
 }
 
+// 한 번 본 화면은 인터넷이 끊겨도 다시 열리고, 끊김 안내를 보여 준다.
 test("한 번 본 화면은 인터넷이 끊겨도 다시 열리고, 끊김 안내를 보여 준다", async ({ page, context }) => {
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
+  // 홈을 열어 서비스 워커를 준비하고 분류 화면을 한 번 본다.
   await page.goto("/");
   await waitForServiceWorker(page);
   await page.goto("/gear/gpu");
   await expect(page.getByRole("heading", { level: 1 }).first()).toBeVisible();
 
+  // 인터넷을 끊고 새로 고치면 담아 둔 화면이 열리고 가격이 보이며 끊김 안내가 나온다.
   await context.setOffline(true);
   await page.reload();
   await expect(page.getByRole("heading", { level: 1 }).first()).toBeVisible();
@@ -33,6 +37,7 @@ test("한 번 본 화면은 인터넷이 끊겨도 다시 열리고, 끊김 안�
   expect(errors, "런타임 오류").toEqual([]);
 });
 
+// 본 적 없는 화면을 인터넷 없이 열면 오프라인 안내 화면과 홈 링크를 보여 준다.
 test("본 적 없는 화면을 인터넷 없이 열면 오프라인 안내 화면과 홈 링크를 보여 준다", async ({ page, context }) => {
   await page.goto("/");
   await waitForServiceWorker(page);
@@ -45,14 +50,17 @@ test("본 적 없는 화면을 인터넷 없이 열면 오프라인 안내 화�
   await expect(page).toHaveURL(/\/$/);
 });
 
+// 한 번 본 피닉스 키보드 상세는 인터넷이 끊겨도 앞면·후면 그림이 뜬다.
 test("한 번 본 피닉스 키보드 상세는 인터넷이 끊겨도 앞면·후면 그림이 뜬다", async ({ page, context }) => {
   await page.goto("/");
   await waitForServiceWorker(page);
   await page.goto("/product/phoenix-keyboard");
   const group = page.getByRole("group", { name: "그림 구도" });
+  // 후면 그림을 한 번 불러 두고
   await group.getByRole("button", { name: "피닉스 키보드 후면 보기" }).click();
   await expect(page.getByRole("img", { name: "피닉스 키보드 후면" })).toHaveJSProperty("complete", true);
 
+  // 인터넷을 끊고 새로 고쳐도 같은 그림 파일이 담아 둔 것으로 열린다.
   await context.setOffline(true);
   await page.reload();
   await expect(group.getByRole("button", { name: "피닉스 키보드 후면 보기" })).toBeVisible();

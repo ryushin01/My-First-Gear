@@ -1,9 +1,8 @@
+// V에서 가져온 상품의 판매가(원). V에는 가격이 없어서 쇼핑몰이 정한다.
+// 다른 상품처럼 지어낸 값이고, 짝으로 파는 스피커는 한 쌍 값이다. 표에 없는 새 모델은 카테고리 기본값을 쓴다.
 import type { CategoryId } from "../types";
 
-/**
- * V에서 가져온 상품의 판매가 (원). V에는 가격이 없어서 쇼핑몰이 정한다.
- * 다른 상품처럼 지어낸 값이고, 짝으로 파는 스피커는 한 쌍 값이다. 표에 없는 새 모델은 카테고리 기본값을 쓴다.
- */
+/** V 모델 id → 판매가. */
 export const vPrices: Readonly<Record<string, number>> = {
   // 화면
   "lg-ultragear-45gr95qe": 1_590_000,
@@ -34,8 +33,8 @@ export const vPrices: Readonly<Record<string, number>> = {
   "lenovo-legion-y700": 549_000,
   "samsung-galaxy-tab-s7-fe": 649_000,
   "samsung-galaxy-s23": 1_155_000,
-  // 가구
   "ikea-uppspel-180": 599_000,
+  // 가구
   "secretlab-magnus-pro-xl": 1_390_000,
   "bestpiece-mattz-1800": 690_000,
   "oframe-barco-1600": 890_000,
@@ -84,8 +83,8 @@ export const vPrices: Readonly<Record<string, number>> = {
   "logitech-lift": 99_000,
   "razer-deathadder-v2-pro": 159_000,
   "kensington-pro-fit-ergo-vertical": 129_000,
-  // 데스크 소품
   "joseph-palm-rest-fc980c": 59_000,
+  // 데스크 소품
   "deltahub-carpio-g2": 29_000,
   "zerosun-mouse-palm-rest": 15_000,
   "ororot-dumaru-wrist-rest-360": 49_000,
@@ -170,7 +169,7 @@ export const vPrices: Readonly<Record<string, number>> = {
   "creative-aurvana-air": 79_000,
 };
 
-/** 표에 없는 새 모델의 기본 판매가 */
+/** 표에 없는 새 모델의 기본 판매가(카테고리별). Partial이라 모든 카테고리를 적지 않아도 된다. */
 export const fallbackPrices: Partial<Record<CategoryId, number>> = {
   monitor: 690_000,
   electronics: 390_000,

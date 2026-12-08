@@ -1,3 +1,4 @@
+// Auth.js 어댑터 연결.
 import { DrizzleAdapter } from "@auth/drizzle-adapter";
 import { pgTable, text, timestamp } from "drizzle-orm/pg-core";
 import type { Db } from "./client";

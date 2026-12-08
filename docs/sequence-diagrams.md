@@ -83,3 +83,55 @@ sequenceDiagram
         Note over 캐시: 다음 쇼핑몰 요청부터 바뀐 가격·재고
     end
 ```
+
+## 4. 회원 장바구니·견적 동기화
+
+```mermaid
+sequenceDiagram
+    actor 회원
+    participant 동기화 as MemberSync<br/>(widgets/crt-screen)
+    participant 저장소 as 브라우저 저장소<br/>(장바구니·견적·기기 주인)
+    participant 액션 as loadMemberStateAction<br/>saveMemberCartAction 외
+    participant DB as PostgreSQL<br/>(member_states)
+
+    회원->>동기화: 로그인한 채 화면 열기 (회원 표시 쿠키)
+    동기화->>액션: loadMemberStateAction
+    액션->>DB: 회원 상태 읽기
+    액션-->>동기화: 서버 값 (또는 signed-out, DB 없음)
+    alt 서버 세션이 끝남
+        동기화->>저장소: 이 회원의 값 지우기 (그사이 다른 회원이 로그인했으면 건너뜀)
+    else 정상
+        동기화->>저장소: 기기 주인이 다른 회원이면 값을 버림
+        동기화->>저장소: 장바구니·견적을 합쳐 바꿈 (mergeCart, mergeBuild)
+    end
+    회원->>저장소: 장바구니·견적 변경
+    저장소-->>동기화: 변경 알림
+    동기화->>액션: saveMemberCartAction, saveMemberBuildAction (바뀐 뒤 0.8초 모아서)
+    액션->>DB: 저장
+    동기화->>액션: checkMemberSessionAction (1분에 한 번)
+    액션-->>동기화: 세션이 남아 있는지
+```
+
+## 5. V 카탈로그 동기화와 배포
+
+```mermaid
+sequenceDiagram
+    participant 크론 as gear-sync.yml<br/>(매일 03:40 KST)
+    participant V as V 피드<br/>(/feed/gear.json)
+    participant 저장소 as main 브랜치<br/>(vFeed.ts)
+    participant 배포 as deploy.yml
+    participant 운영 as Cloudflare Workers<br/>(정적 데모 두 곳)
+
+    크론->>V: 제품 목록 받기
+    V-->>크론: JSON
+    크론->>크론: vFeed.ts 다시 만들기
+    alt 바뀐 것이 없음
+        크론-->>크론: 끝
+    else 바뀜
+        크론->>크론: 타입 검사, 카탈로그·DB 시험
+        크론->>저장소: ryushin01 이름으로 바로 올림
+        크론->>배포: 배포 워크플로 호출
+        배포->>운영: pnpm build:demo, pnpm deploy:demo
+        운영-->>V: /feed/gear.json (쇼핑몰 제품 목록도 정적 파일로)
+    end
+```

@@ -3,10 +3,7 @@
 import { startPgliteServer } from "../src/localServer.ts";
 import { MIGRATIONS_DIR } from "./migrate.mjs";
 
-/**
- * 로컬 DB를 띄우고 마이그레이션을 적용한다.
- * directory를 주면 파일로 남기고, 없으면 메모리에서만 쓴다.
- */
+/** 로컬 DB를 띄우고 마이그레이션을 적용한다. directory를 주면 파일로 남기고, 없으면 메모리에서만 쓴다. */
 export function startLocalDb({ directory } = {}) {
   return startPgliteServer({ directory, migrationsFolder: MIGRATIONS_DIR });
 }
