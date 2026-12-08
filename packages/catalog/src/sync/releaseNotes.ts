@@ -3,6 +3,11 @@ import type { ReleaseNote } from "./rss";
 
 export const releaseNotes: ReleaseNote[] = [
   {
+    version: "1.13.1",
+    date: "2026-12-08",
+    summary: '사진 그림의 구도 이름을 바꿨습니다. 변경: 상세 화면 구도 버튼 이름을 "앞면·옆면·뒷면"에서 "1·2·3"으로 바꿈',
+  },
+  {
     version: "1.13.0",
     date: "2026-12-08",
     summary:
@@ -54,11 +59,5 @@ export const releaseNotes: ReleaseNote[] = [
     date: "2026-12-06",
     summary:
       "공개 데모를 Vercel에서 Cloudflare Workers(정적 자산)의 브라우저 데모로 옮깁니다. 2026-12-06 Vercel 팀(Hobby)이 무료 사용량(Fluid Active CPU) 초과로 2027-01-05까지 일시 중지되어 모든 주소가 402를 내기 때문입니다. Cloudflare Workers 무료 요금제(요청당 CPU 10ms, 비밀값 없이)로는 서버 DB를 쓸 수 없어(서버 안 데모 DB PGlite는 시작과 질의 한 번에 CPU 약 2.6초, Neon은 비밀값 필요),…",
-  },
-  {
-    version: "1.10.5",
-    date: "2026-12-05",
-    summary:
-      "개발 도구만 바뀝니다. 화면과 기능은 그대로입니다. 추가: 앱별 번들 분석 명령 pnpm --filter shop analyze·pnpm --filter admin analyze. Turbopack 빌드에는 @next/bundle-analyzer(webpack 전용)가 맞지 않아 Next.js 내장 next analyze를 씁니다. 빌드 결과와 번들은 바뀌지 않습니다",
   },
 ];
