@@ -3,6 +3,12 @@ import type { ReleaseNote } from "./rss";
 
 export const releaseNotes: ReleaseNote[] = [
   {
+    version: "1.13.2",
+    date: "2026-12-08",
+    summary:
+      '브라우저 데모 DB가 깨졌을 때 화면이 멈추던 문제를 고쳤습니다. 수정: 브라우저 데모 DB(PGlite)가 시작하지 못하면 "화면을 그리지 못했습니다"가 계속 뜨던 문제. 이제 깨진 저장소는 그대로 두고 새 세대 이름(idb://mfg-demo-<세대>)으로 다시 열어, 다음 요청부터 정상으로 돌아옴',
+  },
+  {
     version: "1.13.1",
     date: "2026-12-08",
     summary: '사진 그림의 구도 이름을 바꿨습니다. 변경: 상세 화면 구도 버튼 이름을 "앞면·옆면·뒷면"에서 "1·2·3"으로 바꿈',
@@ -53,11 +59,5 @@ export const releaseNotes: ReleaseNote[] = [
     date: "2026-12-06",
     summary:
       'V 배치도가 Cloudflare Pages로 옮겨 가 주소가 바뀌었습니다. 수정: 매일 동기화(gear-sync.yml → packages/catalog/scripts/sync-v-feed.mjs)가 받는 V 제품 피드와 상품 화면의 "V에서 배치해 보기" 링크(V_PLANNER_URL)를 새 주소 https://v-ryushin01.pages.dev로 바꿈(옛 v-setup-planner-ryushin01.vercel.app은 402). 문서(INTEGRATION·deploy)도 맞춤',
-  },
-  {
-    version: "1.11.0",
-    date: "2026-12-06",
-    summary:
-      "공개 데모를 Vercel에서 Cloudflare Workers(정적 자산)의 브라우저 데모로 옮깁니다. 2026-12-06 Vercel 팀(Hobby)이 무료 사용량(Fluid Active CPU) 초과로 2027-01-05까지 일시 중지되어 모든 주소가 402를 내기 때문입니다. Cloudflare Workers 무료 요금제(요청당 CPU 10ms, 비밀값 없이)로는 서버 DB를 쓸 수 없어(서버 안 데모 DB PGlite는 시작과 질의 한 번에 CPU 약 2.6초, Neon은 비밀값 필요),…",
   },
 ];

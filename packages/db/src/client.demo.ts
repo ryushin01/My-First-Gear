@@ -15,8 +15,25 @@ import * as schema from "./schema";
 // 운영 client.ts와 같은 이름·타입을 내보내 호출하는 쪽이 바꿔 끼운 줄 모르게 한다.
 export type { DatabaseMode, Db } from "./client";
 
-/** 데이터를 저장할 IndexedDB 이름 */
-const DATA_DIR = "idb://mfg-demo";
+/** 세대 번호를 적어 두는 localStorage 키 */
+const GENERATION_KEY = "mfg-demo-generation";
+
+/** 세대 번호로 IndexedDB 이름을 만든다. 0세대는 예전 이름을 그대로 쓴다. */
+export function demoDataDir(generation: number): string {
+  return generation === 0 ? "idb://mfg-demo" : `idb://mfg-demo-${generation}`;
+}
+
+/** 저장소 세대를 한 칸 올려 저장하고 새 세대 번호를 돌려준다(깨진 저장소를 버리고 새 이름으로 열 때 쓴다). */
+export function nextGeneration(store: { getItem(key: string): string | null; setItem(key: string, value: string): void }): number {
+  const next = (Number(store.getItem(GENERATION_KEY)) || 0) + 1;
+  store.setItem(GENERATION_KEY, String(next));
+  return next;
+}
+
+/** 지금 세대 번호(저장된 값이 없거나 깨졌으면 0) */
+function currentGeneration(): number {
+  return Number(globalThis.localStorage?.getItem(GENERATION_KEY)) || 0;
+}
 /** 데모 주문·상담 시드를 이미 넣었는지 적어 두는 표시(마이그레이션 기록 표에 같이 남긴다). */
 const DEMO_ORDERS_TAG = "browser-demo-orders";
 
@@ -53,17 +70,34 @@ async function loadMigrations(): Promise<{ tag: string; sql: string }[]> {
 class DemoPGlite extends PGlite {
   // 마이그레이션이 끝나면 풀리는 약속
   readonly #migrated: Promise<void>;
+  // 저장소를 여는 데 실패했는지(실패하면 이 연결은 버리고 새 세대로 연다)
+  #failed = false;
   // 시작 중 내부 질의가 몇 개 도는지 센다. 0이 아니면 마이그레이션을 기다리지 않는다.
   #internal = 0;
 
-  constructor() {
+  constructor(dataDir: string) {
     // 쓰기마다 IndexedDB에 바로 남긴다(relaxedDurability를 쓰면 로그인 직후 화면을 새로 열 때 세션이 사라질 수 있다).
-    super(DATA_DIR);
+    super(dataDir);
     // 마이그레이션을 바로 시작하고 약속을 보관한다.
     this.#migrated = this.#migrate();
   }
 
+  /** 저장소를 여는 데 실패했는지 */
+  get failed(): boolean {
+    return this.#failed;
+  }
+
   async #migrate() {
+    try {
+      await this.#applyMigrations();
+    } catch (error) {
+      // 저장소가 깨졌으면 표시해 두어, 다음 요청부터 새 세대 저장소로 바꾼다.
+      this.#failed = true;
+      throw error;
+    }
+  }
+
+  async #applyMigrations() {
     // 어디까지 적용했는지 적을 기록 표를 만든다.
     await super.exec("create table if not exists demo_migrations (tag text primary key)");
     // 이미 적용한 마이그레이션 태그를 읽는다.
@@ -121,6 +155,8 @@ class DemoPGlite extends PGlite {
 
 /** 한 번 만든 DB 연결을 다시 쓴다. */
 let cached: Db | null = null;
+/** 위 연결을 만든 PGlite(깨졌는지 확인하려고 따로 든다) */
+let cachedClient: DemoPGlite | null = null;
 
 /** 운영 client.ts와 모양을 맞추려는 자리. 브라우저 데모에는 연결 문자열이 없다. */
 export function resolveConnectionString(): string | null {
@@ -148,7 +184,17 @@ export async function warmDemoDb(): Promise<void> {}
 /** 브라우저에서 처음 부를 때 DB 연결을 만들고 이후에는 같은 것을 돌려준다. */
 export function getDb(): Db {
   if (!hasDatabase()) throw new Error("브라우저 데모 DB는 브라우저에서만 쓸 수 있습니다.");
-  cached ??= drizzle({ client: new DemoPGlite(), schema });
+  // 저장소가 깨졌으면 연결을 버리고 새 세대 이름으로 연다(예전 저장소는 건드리지 않고 남겨 둔다).
+  if (cachedClient?.failed && globalThis.localStorage) {
+    void cachedClient.close().catch(() => undefined);
+    nextGeneration(globalThis.localStorage);
+    cached = null;
+    cachedClient = null;
+  }
+  if (!cached) {
+    cachedClient = new DemoPGlite(demoDataDir(currentGeneration()));
+    cached = drizzle({ client: cachedClient, schema });
+  }
   return cached;
 }
 
