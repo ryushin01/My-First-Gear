@@ -3,6 +3,11 @@ import type { ReleaseNote } from "./rss";
 
 export const releaseNotes: ReleaseNote[] = [
   {
+    version: "1.13.3",
+    date: "2026-12-08",
+    summary: "안텍 토크 상품 그림을 사진으로 바꿨습니다. 홈의 조립 장면은 그대로입니다. 변경: 안텍 토크 목록·상세 그림을 사진 2장(1·2)으로 바꿈",
+  },
+  {
     version: "1.13.2",
     date: "2026-12-08",
     summary:
@@ -53,11 +58,5 @@ export const releaseNotes: ReleaseNote[] = [
     date: "2026-12-06",
     summary:
       "배포를 자동으로 바꿨습니다. main에 병합되면 .github/workflows/deploy.yml이 pnpm build:demo && pnpm deploy:demo로 두 정적 데모 Worker에 올립니다. 저장소 시크릿 CLOUDFLARE_API_TOKEN(Workers 편집 권한)·CLOUDFLARE_ACCOUNT_ID를 쓰고, 없으면 건너뜁니다 매일 V 카탈로그 동기화(gear-sync.yml)가 바뀐 것을 main에 올리면 배포 워크플로를 바로 부릅니다(그동안은 동기화돼도 운영에 다시 올…",
-  },
-  {
-    version: "1.11.1",
-    date: "2026-12-06",
-    summary:
-      'V 배치도가 Cloudflare Pages로 옮겨 가 주소가 바뀌었습니다. 수정: 매일 동기화(gear-sync.yml → packages/catalog/scripts/sync-v-feed.mjs)가 받는 V 제품 피드와 상품 화면의 "V에서 배치해 보기" 링크(V_PLANNER_URL)를 새 주소 https://v-ryushin01.pages.dev로 바꿈(옛 v-setup-planner-ryushin01.vercel.app은 402). 문서(INTEGRATION·deploy)도 맞춤',
   },
 ];

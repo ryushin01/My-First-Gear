@@ -125,6 +125,7 @@ export const photoArtViews: Readonly<Record<string, ArtViewSet>> = {
       { id: "3", label: "3" },
     ],
   },
+  "antec-torque": { primaryLabel: "1", views: [{ id: "2", label: "2" }] },
   "asus-rog-maximus-z690-extreme": { primaryLabel: "1", views: [{ id: "2", label: "2" }] },
   "asus-rog-strix-riser-cable": {
     primaryLabel: "1",
