@@ -249,9 +249,9 @@ test("브라우저에 저장된 값이 깨져 있어도 화면이 열린다", as
 test("피닉스 키보드 상세 갤러리에서 썸네일로 구도 1·2를 바꿔 볼 수 있다", async ({ page }) => {
   await page.goto("/product/phoenix-keyboard");
   const group = page.getByRole("group", { name: "그림 구도" });
-  await expect(page.getByRole("img", { name: "피닉스 키보드 1" })).toHaveAttribute("src", "/art/phoenix-keyboard.webp");
-  const first = group.getByRole("button", { name: "피닉스 키보드 1 보기" });
-  const second = group.getByRole("button", { name: "피닉스 키보드 2 보기" });
+  await expect(page.getByRole("img", { name: "Phoenix Keyboard TKL 1" })).toHaveAttribute("src", "/art/phoenix-keyboard.webp");
+  const first = group.getByRole("button", { name: "Phoenix Keyboard TKL 1 보기" });
+  const second = group.getByRole("button", { name: "Phoenix Keyboard TKL 2 보기" });
   // 처음에는 대표 구도(1)가 눌린 상태다.
   await expect(first).toHaveAttribute("aria-pressed", "true");
   // 썸네일은 실제로 그려진다(깨진 이미지가 아님).
@@ -262,11 +262,11 @@ test("피닉스 키보드 상세 갤러리에서 썸네일로 구도 1·2를 바
   await expect(second).toBeFocused();
   await page.keyboard.press("Enter");
   await expect(second).toHaveAttribute("aria-pressed", "true");
-  await expect(page.getByRole("img", { name: "피닉스 키보드 2" })).toHaveAttribute("src", "/art/phoenix-keyboard--2.webp");
+  await expect(page.getByRole("img", { name: "Phoenix Keyboard TKL 2" })).toHaveAttribute("src", "/art/phoenix-keyboard--2.webp");
   await expect(page.getByText("2 그림을 보여 줍니다.")).toBeAttached();
   // 마우스로 다시 구도 1
   await first.click();
-  await expect(page.getByRole("img", { name: "피닉스 키보드 1" })).toBeVisible();
+  await expect(page.getByRole("img", { name: "Phoenix Keyboard TKL 1" })).toBeVisible();
   // 그림 파일이 실제로 WebP로 내려온다.
   const res = await page.request.get("/art/phoenix-keyboard--2.webp");
   expect(res.status()).toBe(200);

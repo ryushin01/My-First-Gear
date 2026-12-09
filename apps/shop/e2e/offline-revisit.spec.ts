@@ -57,15 +57,15 @@ test("한 번 본 피닉스 키보드 상세는 인터넷이 끊겨도 구도 2 
   await page.goto("/product/phoenix-keyboard");
   const group = page.getByRole("group", { name: "그림 구도" });
   // 구도 2 그림을 한 번 불러 두고
-  await group.getByRole("button", { name: "피닉스 키보드 2 보기" }).click();
-  await expect(page.getByRole("img", { name: "피닉스 키보드 2" })).toHaveJSProperty("complete", true);
+  await group.getByRole("button", { name: "Phoenix Keyboard TKL 2 보기" }).click();
+  await expect(page.getByRole("img", { name: "Phoenix Keyboard TKL 2" })).toHaveJSProperty("complete", true);
 
   // 인터넷을 끊고 새로 고쳐도 같은 그림 파일이 담아 둔 것으로 열린다.
   await context.setOffline(true);
   await page.reload();
-  await expect(group.getByRole("button", { name: "피닉스 키보드 2 보기" })).toBeVisible();
-  await group.getByRole("button", { name: "피닉스 키보드 2 보기" }).click();
-  const second = page.getByRole("img", { name: "피닉스 키보드 2" });
+  await expect(group.getByRole("button", { name: "Phoenix Keyboard TKL 2 보기" })).toBeVisible();
+  await group.getByRole("button", { name: "Phoenix Keyboard TKL 2 보기" }).click();
+  const second = page.getByRole("img", { name: "Phoenix Keyboard TKL 2" });
   await expect(second).toHaveAttribute("src", "/art/phoenix-keyboard--2.webp");
   await expect.poll(() => second.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true);
 });
