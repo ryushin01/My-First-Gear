@@ -10,7 +10,7 @@
 | `apps/admin`        | 어드민(Next.js 16, Bulma 1 + 자체 테마 `admin.css`), 요청마다 DB를 읽는 동적 화면      |
 | `packages/catalog`  | 상품·카테고리 콘텐츠, 정렬·필터 쿼리, PC 호환성 검사, 조립 서비스 요금, V 피드·RSS     |
 | `packages/db`       | Drizzle 스키마·마이그레이션·쿼리, 로컬 DB(PGlite) 실행 스크립트, 데모 DB               |
-| `packages/gear-art` | 상품 SVG 그림(그림 코드는 `@mfg/gear-art/server` 서버 전용)                            |
+| `packages/gear-art` | 상품 SVG 그림(그림 코드는 `@mfg/gear-art/server` 서버 전용)과 사진 그림의 구도 등록부   |
 | `packages/hooks`    | 중복 제출 잠금(`useSubmitLock`, `useActionFormLock`)과 `callAction`                    |
 
 ## 요청 흐름
