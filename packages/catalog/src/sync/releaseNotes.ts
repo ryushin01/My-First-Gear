@@ -3,6 +3,12 @@ import type { ReleaseNote } from "./rss";
 
 export const releaseNotes: ReleaseNote[] = [
   {
+    version: "1.14.0",
+    date: "2026-12-10",
+    summary:
+      "사진 상품 그림의 흰 배경을 지워 투명하게 바꿨습니다. 어두운 HUD 화면 위에 흰 사각형 없이 제품만 보입니다. 변경: 사진 그림이 있는 49개 상품의 그림 150장(apps/shop/public/art/.webp)을 배경 없는 투명 WebP로 바꿈. 파일 이름·형식·구도 등록(photoArtViews)은 그대로라 코드는 바뀌지 않음. 바닥 그림자도 배경으로 보고 함께 지워짐 변경: 흰색 제품이 배경으로 오인된 3장(기가바이트 4090 Aero 2번, PS5 Pro 대표, 삼성 Neo G9 5…",
+  },
+  {
     version: "1.13.3",
     date: "2026-12-08",
     summary: "안텍 토크 상품 그림을 사진으로 바꿨습니다. 홈의 조립 장면은 그대로입니다. 변경: 안텍 토크 목록·상세 그림을 사진 2장(1·2)으로 바꿈",
@@ -52,11 +58,5 @@ export const releaseNotes: ReleaseNote[] = [
     version: "1.11.3",
     date: "2026-12-06",
     summary: "보안: 오버라이드로 minimatch 11.0.10(공유 패턴 캐시의 프로토타입 키 우회, 2026-12-05 경고)으로 올림(개발 도구 경로)",
-  },
-  {
-    version: "1.11.2",
-    date: "2026-12-06",
-    summary:
-      "배포를 자동으로 바꿨습니다. main에 병합되면 .github/workflows/deploy.yml이 pnpm build:demo && pnpm deploy:demo로 두 정적 데모 Worker에 올립니다. 저장소 시크릿 CLOUDFLARE_API_TOKEN(Workers 편집 권한)·CLOUDFLARE_ACCOUNT_ID를 쓰고, 없으면 건너뜁니다 매일 V 카탈로그 동기화(gear-sync.yml)가 바뀐 것을 main에 올리면 배포 워크플로를 바로 부릅니다(그동안은 동기화돼도 운영에 다시 올…",
   },
 ];

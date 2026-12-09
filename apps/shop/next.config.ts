@@ -32,6 +32,8 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   // X-Powered-By 헤더를 보내지 않는다.
   poweredByHeader: false,
+  // 작은 청크를 덜 합친다(기본 50000). 기본값에서는 같은 모듈이 라우트별 청크 여러 곳에 복제되어 번들 합계가 411kB였고, 10000으로 낮추면 328kB(gzip)다.
+  experimental: { turbopackChunking: { minChunkSize: 10000 } },
   // 공유 패키지(TS 소스)를 앱 빌드에 함께 변환한다.
   // 데모 DB(PGlite, WASM)는 번들에 넣지 않고 설치한 패키지를 그대로 읽는다(번들하면 WASM 파일 경로가 깨진다).
   transpilePackages: ["@mfg/catalog", "@mfg/gear-art", "@mfg/db", "@mfg/hooks"],

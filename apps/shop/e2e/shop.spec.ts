@@ -133,7 +133,8 @@ test("데스크 셋업에서 모니터암·책상 조합을 확인하고 한 번
     await expect(dialog).toBeHidden();
   };
 
-  await pick("모니터", "오디세이 OLED G9");
+  // "삼성전자 오디세이 OLED G9 G95SD"와 겹치지 않게 "삼성 오디세이"로 고른다.
+  await pick("모니터", "삼성 오디세이 OLED G9");
   await pick("모니터암", "펠로우즈");
   await expect(page.getByText(/모니터암은 32인치까지 받칩니다/).first()).toBeVisible();
   await expect(page.getByRole("button", { name: "셋업 전체 장바구니 담기" })).toBeDisabled();
@@ -244,31 +245,33 @@ test("브라우저에 저장된 값이 깨져 있어도 화면이 열린다", as
   await expect(page.getByText("장바구니가 비어 있습니다.")).toBeVisible();
 });
 
-// 피닉스 키보드 상세 갤러리에서 썸네일로 앞면과 후면 그림을 바꿔 볼 수 있다.
-test("피닉스 키보드 상세 갤러리에서 썸네일로 앞면과 후면 그림을 바꿔 볼 수 있다", async ({ page }) => {
+// 피닉스 키보드(사진 그림 3구도) 상세 갤러리에서 썸네일로 구도를 바꿔 볼 수 있다.
+test("피닉스 키보드 상세 갤러리에서 썸네일로 구도 1·2를 바꿔 볼 수 있다", async ({ page }) => {
   await page.goto("/product/phoenix-keyboard");
   const group = page.getByRole("group", { name: "그림 구도" });
-  await expect(page.getByRole("img", { name: "피닉스 키보드 앞면" })).toHaveAttribute("src", "/art/phoenix-keyboard.svg");
-  const front = group.getByRole("button", { name: "피닉스 키보드 앞면 보기" });
-  const rear = group.getByRole("button", { name: "피닉스 키보드 후면 보기" });
-  // 썸네일은 실제로 그려진다(깨진 이미지가 아님)
-  await expect(front).toHaveAttribute("aria-pressed", "true");
-  // 키보드로: 앞면 썸네일에서 오른쪽 화살표로 후면 썸네일에 가서 Enter
-  await expect(rear.locator("img")).toHaveJSProperty("complete", true);
-  await front.focus();
+  await expect(page.getByRole("img", { name: "Phoenix Keyboard TKL 1" })).toHaveAttribute("src", "/art/phoenix-keyboard.webp");
+  const first = group.getByRole("button", { name: "Phoenix Keyboard TKL 1 보기" });
+  const second = group.getByRole("button", { name: "Phoenix Keyboard TKL 2 보기" });
+  // 처음에는 대표 구도(1)가 눌린 상태다.
+  await expect(first).toHaveAttribute("aria-pressed", "true");
+  // 썸네일은 실제로 그려진다(깨진 이미지가 아님).
+  await expect(second.locator("img")).toHaveJSProperty("complete", true);
+  // 키보드로: 구도 1 썸네일에서 오른쪽 화살표로 구도 2 썸네일에 가서 Enter
+  await first.focus();
   await page.keyboard.press("ArrowRight");
-  await expect(rear).toBeFocused();
+  await expect(second).toBeFocused();
   await page.keyboard.press("Enter");
-  await expect(rear).toHaveAttribute("aria-pressed", "true");
-  await expect(page.getByRole("img", { name: "피닉스 키보드 후면" })).toHaveAttribute("src", "/art/phoenix-keyboard--rear.svg");
-  // 마우스로 다시 앞면
-  await expect(page.getByText("후면 그림을 보여 줍니다.")).toBeAttached();
-  await front.click();
-  // 그림 파일이 실제로 SVG로 내려온다
-  await expect(page.getByRole("img", { name: "피닉스 키보드 앞면" })).toBeVisible();
-  const res = await page.request.get("/art/phoenix-keyboard--rear.svg");
-  // 구도가 하나뿐인 상품에는 썸네일 줄이 없다
+  await expect(second).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByRole("img", { name: "Phoenix Keyboard TKL 2" })).toHaveAttribute("src", "/art/phoenix-keyboard--2.webp");
+  await expect(page.getByText("2 그림을 보여 줍니다.")).toBeAttached();
+  // 마우스로 다시 구도 1
+  await first.click();
+  await expect(page.getByRole("img", { name: "Phoenix Keyboard TKL 1" })).toBeVisible();
+  // 그림 파일이 실제로 WebP로 내려온다.
+  const res = await page.request.get("/art/phoenix-keyboard--2.webp");
   expect(res.status()).toBe(200);
+  expect(res.headers()["content-type"]).toContain("image/webp");
+  // 구도가 하나뿐인 상품에는 썸네일 줄이 없다.
   await page.goto("/product/samsung-990-pro-2tb");
   await expect(page.getByRole("group", { name: "그림 구도" })).toHaveCount(0);
 });
