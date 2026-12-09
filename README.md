@@ -10,7 +10,7 @@
 
 > **공개 데모는 브라우저 데모입니다(1.11.0부터).** Cloudflare Workers(정적 자산)에 정적 파일로 올라가 서버 없이, 방문한 브라우저 안의 데모 DB(PGlite, IndexedDB)에서 회원 가입·로그인, 주문·조회·취소, 후기·질문, 찜, 어드민 주문 처리·판매 정보 변경이 모두 동작합니다. 바꾼 내용은 그 브라우저에만 남고, 화면 위 **데모 데이터 처음 상태로** 버튼으로 되돌립니다. 쇼핑몰과 어드민은 데이터를 나누지 않으며(어드민에는 처리해 볼 시작 주문이 있음), 견적·셋업 공유 미리보기 이미지는 서버가 필요해 빠집니다. 서버 배포(Next 서버 + Postgres)는 그대로 남아 있습니다([배포](docs/deploy.md)).
 
-> **프로젝트 상태:** 실제로 판매하지 않는 **포트폴리오 프로젝트**입니다. 상품명은 실제 모델명이지만 가격, 재고, 평점, 주문은 모두 가상 데이터이고, 결제는 모의 결제입니다. 상품 이미지는 사진 대신 실제 제품을 보고 로고 없이 직접 그린 SVG입니다.
+> **프로젝트 상태:** 실제로 판매하지 않는 **포트폴리오 프로젝트**입니다. 상품명은 실제 모델명이지만 가격, 재고, 평점, 주문은 모두 가상 데이터이고, 결제는 모의 결제입니다. 상품 이미지는 실제 제품을 보고 로고 없이 직접 그린 SVG와, 일부 상품(49개)의 생성 사진(배경을 지운 투명 WebP)을 함께 씁니다.
 
 ## 목차
 
@@ -27,7 +27,7 @@
 
 | 홈 (상품 캐러셀) | 게이밍 모니터 존 |
 |---|---|
-| ![네 모서리에 조준선을 단 검은 화면, 십자 격자 위로 AMD 라이젠 7 9800X3D 신호 카드가 가운데 놓이고 양옆에 KEF 스피커, 그래픽카드, 안텍 토크 카드가 비스듬히 보이는 캐러셀](docs/images/shop-home.jpg) | ![49인치 곡면 오디세이 OLED G9, 평면 32인치, 삼각대 받침 27인치, 곡면 34인치 모니터 그림이 놓인 상품 카드 네 장](docs/images/shop-monitors.jpg) |
+| ![네 모서리에 조준선을 단 검은 화면, 십자 격자 위로 AMD 라이젠 7 9800X3D 신호 카드가 가운데 놓이고 양옆에 로지텍 마우스, KEF 스피커, 그래픽카드, 안텍 토크 카드가 비스듬히 보이는 캐러셀](docs/images/shop-home.jpg) | ![은하 그림이 뜬 49인치 곡면 오디세이 OLED G9, 같은 모델의 사진, LG 32인치, ASUS 27인치 모니터 그림이 어두운 배경 위에 놓인 상품 카드 네 장](docs/images/shop-monitors.jpg) |
 
 | PC 견적 | 예산별 빠른 견적 |
 |---|---|
@@ -35,7 +35,7 @@
 
 | 상품 상세 | 상품 비교 |
 |---|---|
-| ![대괄호 라벨, 큰 세리프 상품명, 십자 격자 위 조준선 틀 속 흰색 곡면 오디세이 OLED G9 그림과 사양 표](docs/images/shop-detail.jpg) | ![게이밍 모니터 세 대의 가격, 평점, 크기, 해상도, 패널, 주사율을 나란히 놓은 비교 표](docs/images/shop-compare.jpg) |
+| ![대괄호 라벨, 큰 세리프 상품명, 십자 격자 위 조준선 틀 속 은하 그림이 뜬 곡면 오디세이 OLED G9 그림과 사양 표](docs/images/shop-detail.jpg) | ![게이밍 모니터 세 대의 가격, 평점, 크기, 해상도, 패널, 주사율을 나란히 놓은 비교 표](docs/images/shop-compare.jpg) |
 
 | 마이페이지 | 상품 후기·Q&A |
 |---|---|
@@ -104,7 +104,7 @@ pnpm install
 pnpm dev     # 로컬 Postgres(PGlite) 하나 + 쇼핑몰 http://localhost:3000 + 어드민 http://localhost:3001 (비밀번호 demo-admin)
 ```
 
-`.env` 없이 `pnpm dev`, `pnpm build` → `pnpm start`가 바로 시드 데이터(상품·데모 회원)로 돕니다. DB 연결 문자열이 없으면 로컬 Postgres(PGlite, `apps/shop/.local-db`)를 띄워 두 앱이 같은 DB를 쓰고, 어드민에서 바꾼 가격·노출이 쇼핑몰에 바로 반영됩니다. 상품 그림(SVG)·글꼴·카탈로그는 저장소와 설치한 패키지 안에 있어 빌드와 화면 모두 인터넷이 필요 없습니다(`apps/admin/e2e/offline.spec.ts`가 localhost 밖 요청을 막고 확인). 인터넷이 필요한 것은 처음 설치(`pnpm install`)뿐입니다.
+`.env` 없이 `pnpm dev`, `pnpm build` → `pnpm start`가 바로 시드 데이터(상품·데모 회원)로 돕니다. DB 연결 문자열이 없으면 로컬 Postgres(PGlite, `apps/shop/.local-db`)를 띄워 두 앱이 같은 DB를 쓰고, 어드민에서 바꾼 가격·노출이 쇼핑몰에 바로 반영됩니다. 상품 그림(SVG·WebP)·글꼴·카탈로그는 저장소와 설치한 패키지 안에 있어 빌드와 화면 모두 인터넷이 필요 없습니다(`apps/admin/e2e/offline.spec.ts`가 localhost 밖 요청을 막고 확인). 인터넷이 필요한 것은 처음 설치(`pnpm install`)뿐입니다.
 
 ### 오프라인·로컬 데모
 
@@ -154,7 +154,7 @@ apps/
 scripts/static-demo/  정적 데모 빌드(Cloudflare Workers(정적 자산)): 서버 코드를 브라우저용으로 바꿔 끼우는 설정·대역 모듈, 로컬 정적 서버
 packages/
 ├─ catalog/         상품·카테고리·호환성 검사·데스크 셋업 조합·검색·예산 추천, V 피드 동기화(src/sync) (순수 TS)
-├─ gear-art/        실제 제품을 보고 그린 상품 SVG와 종류별 선 그림 35종
+├─ gear-art/        실제 제품을 보고 그린 상품 SVG, 사진 그림의 구도 등록부, 종류별 선 그림 35종
 ├─ hooks/           쇼핑몰·어드민이 함께 쓰는 React 훅(중복 제출 잠금)과 서버 액션 호출 도우미
 └─ db/              Drizzle 스키마·쿼리·마이그레이션, 로컬 DB(PGlite) 실행 스크립트
 ```
@@ -193,4 +193,4 @@ packages/
 | Nanum Gothic Coding (한글 라벨) | Sandoll Communication (네이버 나눔글꼴) | SIL OFL 1.1 | [Google Fonts](https://fonts.google.com/specimen/Nanum+Gothic+Coding) |
 | Pretendard Bold (공유 이미지) | 길형진 (orioncactus) | SIL OFL 1.1 | [GitHub](https://github.com/orioncactus/pretendard) |
 
-상품 그림 SVG는 모두 실제 제품을 보고 직접 그렸고, 로고와 상표 문양은 넣지 않았습니다. 1.2.0의 HUD 화면(검은 노이즈 바탕, 십자 격자, 모서리 조준선, 뒤집은 라벨)은 The Digital Panda의 [The Spark](https://www.cssdesignawards.com/sites/the-spark/48435/)를, 그 전의 브라운관·VHS 콘셉트는 [arc marumo](https://www.arcmarumo.com/)를 참고했으며 두 사이트의 자료는 가져오지 않았습니다.
+상품 그림 SVG는 모두 실제 제품을 보고 직접 그렸고, 로고와 상표 문양은 넣지 않았습니다. 사진 그림은 생성 이미지에서 배경을 지워 투명 WebP로 줄인 것입니다. 1.2.0의 HUD 화면(검은 노이즈 바탕, 십자 격자, 모서리 조준선, 뒤집은 라벨)은 The Digital Panda의 [The Spark](https://www.cssdesignawards.com/sites/the-spark/48435/)를, 그 전의 브라운관·VHS 콘셉트는 [arc marumo](https://www.arcmarumo.com/)를 참고했으며 두 사이트의 자료는 가져오지 않았습니다.
