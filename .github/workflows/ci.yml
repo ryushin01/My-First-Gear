@@ -4,10 +4,17 @@ on:
   push:
     branches: [main]
   pull_request:
+  # V 카탈로그 동기화(gear-sync.yml)가 동기화 브랜치를 main에 올리기 전에 같은 검사를 부른다.
+  workflow_call:
+    inputs:
+      ref:
+        description: 검사할 브랜치
+        type: string
+        required: true
 
 # 같은 PR에 새로 푸시하면 이전 실행을 취소한다(main은 끝까지 돌린다).
 concurrency:
-  group: ci-${{ github.ref }}
+  group: ci-${{ inputs.ref || github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 # 각 단계는 로컬과 같은 `pnpm check <단계>`(scripts/check.mjs)를 부른다.
@@ -20,6 +27,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
+          ref: ${{ inputs.ref }}
           fetch-depth: 0
       # 문서(docs/, *.md)만 바뀌었으면 빌드·E2E·예산 검사를 건너뛰고 정적 검사만 한다.
       - id: diff
@@ -37,6 +45,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.ref }}
       - uses: pnpm/action-setup@v6
       - uses: actions/setup-node@v7
         with:
@@ -53,6 +63,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.ref }}
       - uses: pnpm/action-setup@v6
       - uses: actions/setup-node@v7
         with:
@@ -87,6 +99,8 @@ jobs:
         shard: [1/2, 2/2]
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.ref }}
       - uses: pnpm/action-setup@v6
       - uses: actions/setup-node@v7
         with:
@@ -125,6 +139,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.ref }}
       - uses: pnpm/action-setup@v6
       - uses: actions/setup-node@v7
         with:
@@ -153,6 +169,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.ref }}
       - uses: pnpm/action-setup@v6
       - uses: actions/setup-node@v7
         with:

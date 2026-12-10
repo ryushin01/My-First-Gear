@@ -3,3 +3,7 @@ packages/db/migrations/meta
 # 표 칸을 맞추느라 원문이 너무 넓어지므로 마크다운은 손으로 정리한다
 *.md
 packages/catalog/src/sync/vFeed.ts
+
+# 이 Mac의 도구가 만드는 캐시(git에는 .git/info/exclude로만 빠져 있음)
+.impeccable
+.playwright-mcp

@@ -1,7 +1,9 @@
 name: V 카탈로그 동기화
 
 # V 셋업 배치도의 실제 모델 목록(/feed/gear.json)을 매일 받아, 쇼핑몰에 없는 제품을 상품으로 들인다.
-# 바뀐 게 있으면 카탈로그·DB 시험을 돌린 뒤 main에 바로 올리고, 배포 워크플로(deploy.yml)를 불러 운영에 올린다.
+# 바뀐 게 있으면 sync/v-catalog 브랜치에 커밋하고 CI 전체(ci.yml)로 검사한 뒤, 통과한 커밋을 main에 fast-forward로 올리고
+# 배포 워크플로(deploy.yml)를 불러 운영에 올린다. main 보호 규칙의 필수 검사 check는 봇 커밋에서 돌지 않으므로,
+# 검사를 통과한 커밋에 같은 이름의 성공 상태를 남긴다(개인 저장소라 규칙 예외에 GitHub Actions를 넣을 수 없음).
 on:
   schedule:
     - cron: "40 18 * * *" # 매일 03:40 (KST)
@@ -9,6 +11,7 @@ on:
 
 permissions:
   contents: write
+  statuses: write
 
 concurrency:
   group: gear-sync
@@ -19,6 +22,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       changed: ${{ steps.diff.outputs.changed }}
+      sha: ${{ steps.commit.outputs.sha }}
     steps:
       # 다른 브랜치에서 수동으로 돌려도 그 브랜치 커밋이 main에 섞이지 않게 늘 main을 받는다.
       - uses: actions/checkout@v7
@@ -49,17 +53,52 @@ jobs:
           pnpm typecheck
           pnpm --filter @mfg/catalog test
           pnpm --filter @mfg/db test
-      - name: main에 반영
+      - name: 동기화 브랜치에 커밋
+        id: commit
         if: steps.diff.outputs.changed == 'true'
         run: |
           git config user.name "ryushin0"
           git config user.email "141554987+ryushin01@users.noreply.github.com"
           git commit -am "chore: V 카탈로그 동기화"
-          git push origin HEAD:main
+          git push --force origin HEAD:refs/heads/sync/v-catalog
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+  # 쇼핑몰·어드민 CI 전체로 동기화 커밋을 검사한다.
+  verify:
+    needs: sync
+    if: needs.sync.outputs.changed == 'true'
+    uses: ./.github/workflows/ci.yml
+    with:
+      ref: sync/v-catalog
+
+  # 검사를 통과한 커밋 그대로 main에 올린다(그 사이 main이 바뀌었으면 멈추고 다음 동기화가 다시 만든다).
+  merge:
+    needs: [sync, verify]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - env:
+          SHA: ${{ needs.sync.outputs.sha }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git fetch origin main sync/v-catalog
+          if [ "$(git rev-parse origin/sync/v-catalog)" != "$SHA" ]; then
+            echo "검사한 뒤 sync/v-catalog가 바뀌어 멈춥니다."; exit 1
+          fi
+          if ! git merge-base --is-ancestor origin/main "$SHA"; then
+            echo "그 사이 main이 바뀌어 fast-forward할 수 없어 멈춥니다. 다음 동기화가 다시 만듭니다."; exit 1
+          fi
+          # 필수 검사 check를 이 커밋에 남긴다(verify가 통과해야 이 잡이 돈다).
+          gh api -X POST "repos/${GITHUB_REPOSITORY}/statuses/$SHA" \
+            -f state=success -f context=check -f description="V 카탈로그 동기화의 CI 전체 검사 통과" \
+            -f target_url="${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+          git push origin "$SHA:refs/heads/main"
+          git push origin --delete sync/v-catalog
 
   # GITHUB_TOKEN으로 올린 커밋은 push 이벤트를 만들지 않아 배포를 직접 부른다.
   deploy:
-    needs: sync
-    if: needs.sync.outputs.changed == 'true'
+    needs: merge
     uses: ./.github/workflows/deploy.yml
     secrets: inherit
