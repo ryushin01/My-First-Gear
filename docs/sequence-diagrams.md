@@ -129,7 +129,8 @@ sequenceDiagram
         크론-->>크론: 끝
     else 바뀜
         크론->>크론: 타입 검사, 카탈로그·DB 시험
-        크론->>저장소: ryushin01 이름으로 바로 올림
+        크론->>크론: sync/v-catalog에 커밋, CI 전체(ci.yml) 검사
+        크론->>저장소: 통과하면 필수 검사 check 성공 상태를 남기고 fast-forward로 올림
         크론->>배포: 배포 워크플로 호출
         배포->>운영: pnpm build:demo, pnpm deploy:demo
         운영-->>V: /feed/gear.json (쇼핑몰 제품 목록도 정적 파일로)

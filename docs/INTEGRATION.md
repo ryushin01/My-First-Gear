@@ -13,7 +13,7 @@
 
 ## V 연동
 
-- 매일 03:40(KST) `.github/workflows/gear-sync.yml`이 V의 `https://v-ryushin01.pages.dev/feed/gear.json`을 받아 `packages/catalog/src/sync/vFeed.ts`를 고칩니다. 바뀌었으면 타입 검사와 카탈로그·DB 시험 뒤 ryushin01 이름으로 `main`에 바로 올립니다
+- 매일 03:40(KST) `.github/workflows/gear-sync.yml`이 V의 `https://v-ryushin01.pages.dev/feed/gear.json`을 받아 `packages/catalog/src/sync/vFeed.ts`를 고칩니다. 바뀌었으면 타입 검사와 카탈로그·DB 시험 뒤 ryushin01 이름으로 `sync/v-catalog`에 커밋하고, CI 전체(`ci.yml`)를 통과하면 그 커밋을 `main`에 fast-forward로 올립니다
 - 쇼핑몰은 자기 제품을 `/feed/gear.json`으로 내보냅니다(`shopFeed()`, 정적 생성. 운영 주소 https://my-first-gear-ryushin01.ryushin01.workers.dev/feed/gear.json, V는 `SHOP_FEED_URL`로 받음). 슬러그나 별칭 표(`packages/catalog/src/sync/aliases.ts`)로 이미 파는 제품을 뺀 나머지만 상품으로 만듭니다(`productsFromV`)
 
 ## 어드민 → 쇼핑몰 캐시 갱신

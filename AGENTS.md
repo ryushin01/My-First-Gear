@@ -84,7 +84,7 @@ pnpm check demo           # 정적 데모 빌드(pnpm build:demo)와 데모 E2E(
 
 ## 6. Git·PR
 
-- 흐름은 **GitHub Flow**입니다. `main`에 직접 커밋·푸시하지 않고, 최신 `main`에서 브랜치를 만들어 PR로만 병합합니다. 예외로 `.github/workflows/gear-sync.yml`이 매일 V 카탈로그 동기화(`chore: V 카탈로그 동기화`)를 `main`에 바로 올립니다.
+- 흐름은 **GitHub Flow**입니다. `main`에 직접 커밋·푸시하지 않고, 최신 `main`에서 브랜치를 만들어 PR로만 병합합니다. 예외로 `.github/workflows/gear-sync.yml`이 매일 V 카탈로그 동기화(`chore: V 카탈로그 동기화`)를 `sync/v-catalog`에서 CI 전체로 검사한 뒤 `main`에 fast-forward로 올립니다. `main`의 필수 검사는 `check`이고, 봇 커밋에서는 CI가 돌지 않으므로 동기화가 통과한 커밋에 같은 이름의 성공 상태를 남깁니다(개인 저장소라 규칙 예외에 GitHub Actions를 넣을 수 없음).
 - 브랜치 이름: `feat/…`, `fix/…`, `refactor/…`, `docs/…`, `test/…`, `chore/…`, `release/…`. 기능 브랜치는 `feat/v1.5.0-premium-art`처럼 버전을 넣어 왔습니다.
 - 커밋 메시지는 **Conventional Commits**(`<타입>: <한국어 요약>`)입니다. 타입은 `feat`, `fix`, `refactor`, `perf`, `docs`, `test`, `style`, `chore`, `ci`, `build`입니다. 실제 예: `feat: 브랜드와 상품 이름에 영어를 함께 적음(영어 병기), 1.4.0`, `fix: 리뷰 반영 — 고대비 모드에서도 ON/OFF 토글의 켜진 칸이 보이게`. 이 저장소는 버전을 `, 1.4.0`처럼 쉼표 뒤에 붙이고, PR 제목은 `1.5.0: 고가 상품 44개 실사풍 그림`처럼 버전을 앞에 적어 왔습니다(표준의 끝 `(x.y.z)`와 다른 점).
 - **기여자는 ryushin01만 남깁니다.** 커밋 작성자는 항상 ryushin01(`ryushin0 <141554987+ryushin01@users.noreply.github.com>`)입니다. 이 저장소는 백엔드 코드가 있는 저장소라 공동 작성자 줄은 `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>` 하나만 넣습니다.
