@@ -1,6 +1,6 @@
 # My First Gear — 에이전트 작업 안내
 
-이 저장소에서 일하는 에이전트(Codex, Claude Code 등)를 위한 규칙입니다. 자세한 설명은 [개발 가이드](docs/development.md), [배포](docs/deploy.md), [접근성 점검표](docs/accessibility.md), [시퀀스 다이어그램](docs/sequence-diagrams.md), [아키텍처](docs/ARCHITECTURE.md), [API](docs/API.md), [외부 연동](docs/INTEGRATION.md), [런북](docs/RUNBOOK.md), [ADR](docs/adr/001-fsd-cache-components-monorepo.md), [로드맵](ROADMAP.md), [보안](SECURITY.md)에 있습니다. `next dev`가 넣던 영어 안내 블록은 각 앱의 `next.config.ts`의 `agentRules: false`로 꺼 두었으므로 이 파일은 손으로 관리합니다. 그 블록의 내용은 이렇습니다: 이 저장소의 Next.js 16은 학습 데이터와 API·규칙·파일 구조가 다를 수 있으니, 코드를 쓰기 전에 앱 폴더의 `node_modules/next/dist/docs/`에서 해당 안내를 읽고 지원 중단(deprecation) 안내를 따릅니다.
+이 저장소에서 일하는 에이전트(Codex, Claude Code 등)를 위한 규칙입니다. 자세한 설명은 [개발 가이드](docs/DEVELOPMENT.md), [배포](docs/deploy.md), [접근성 점검표](docs/accessibility.md), [시퀀스 다이어그램](docs/sequence-diagrams.md), [아키텍처](docs/ARCHITECTURE.md), [API](docs/API.md), [외부 연동](docs/INTEGRATION.md), [런북](docs/RUNBOOK.md), [ADR](docs/adr/001-fsd-cache-components-monorepo.md), [로드맵](ROADMAP.md), [보안](SECURITY.md)에 있습니다. `next dev`가 넣던 영어 안내 블록은 각 앱의 `next.config.ts`의 `agentRules: false`로 꺼 두었으므로 이 파일은 손으로 관리합니다. 그 블록의 내용은 이렇습니다: 이 저장소의 Next.js 16은 학습 데이터와 API·규칙·파일 구조가 다를 수 있으니, 코드를 쓰기 전에 앱 폴더의 `node_modules/next/dist/docs/`에서 해당 안내를 읽고 지원 중단(deprecation) 안내를 따릅니다.
 
 ## 1. 프로젝트 개요
 
@@ -74,7 +74,7 @@ pnpm check demo           # 정적 데모 빌드(pnpm build:demo)와 데모 E2E(
 - 코드 모양은 **Prettier**(`.prettierrc.json`의 `printWidth: 150`)를 따릅니다. 마크다운·`pnpm-lock.yaml`·마이그레이션 스냅숏·`vFeed.ts`는 Prettier에서 뺍니다. ESLint에는 서식 규칙이 없습니다. CSS는 Stylelint(`stylelint.config.mjs`, `stylelint-config-standard`, 클래스는 BEM 소문자)를 지킵니다. Biome은 쓰지 않습니다.
 - 고정 id를 쓰지 않습니다(Cache Components가 이전 화면을 숨긴 채 남겨 id가 겹침). 클라이언트는 `useId`, 서버 컴포넌트는 화면마다 다른 접두사를 씁니다.
 - 중복 제출은 `useSubmitLock`/`useActionFormLock`(`packages/hooks`)의 `useRef` 잠금으로 막습니다.
-- 디자인(1.2.0부터 HUD 화면, 글꼴 조합)은 [개발 가이드](docs/development.md#디자인-기준-쇼핑몰)를 따릅니다. 로고는 바꾸지 않습니다.
+- 디자인(1.2.0부터 HUD 화면, 글꼴 조합)은 [개발 가이드](docs/DEVELOPMENT.md#디자인-기준-쇼핑몰)를 따릅니다. 로고는 바꾸지 않습니다.
 - 접근성은 **WCAG 2.2와 KWCAG 2.2**를 따르고([접근성 점검표](docs/accessibility.md)), 자동 검사는 eslint-plugin-jsx-a11y(recommended 전체)와 axe(Vitest·Playwright)로 합니다:
   - 네이티브 요소를 먼저 씁니다(`<button type="button">`, `<a href>`, `<dialog>`).
   - 텍스트 대비 4.5:1 이상(어드민은 1.7.0부터 사용자 지시로 레퍼런스 색을 써서 예외, axe `color-contrast`만 끔), 모든 기능은 키보드로 되고 초점 표시를 지우지 않습니다.

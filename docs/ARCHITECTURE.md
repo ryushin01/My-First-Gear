@@ -1,6 +1,6 @@
 # 아키텍처
 
-결정 배경은 `docs/adr/001-fsd-cache-components-monorepo.md`, 코드 구조·데이터 흐름의 자세한 설명은 `docs/development.md`, 배포는 `docs/deploy.md`에 있습니다.
+결정 배경은 `docs/adr/001-fsd-cache-components-monorepo.md`, 코드 구조·데이터 흐름의 자세한 설명은 `docs/DEVELOPMENT.md`, 배포는 `docs/deploy.md`에 있습니다.
 
 ## 구성
 
