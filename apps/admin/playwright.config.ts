@@ -7,6 +7,8 @@ const SHOP = Number(process.env.E2E_SHOP_PORT ?? 3210);
 const ADMIN = Number(process.env.E2E_ADMIN_PORT ?? 3211);
 /** `.env`·DB 연결 문자열 없이 띄우는 어드민(데모 DB). e2e/no-env.spec.ts만 씁니다. */
 const NO_ENV = Number(process.env.E2E_ADMIN_NO_ENV_PORT ?? 3212);
+/** `.env`·DB 연결 문자열 없이 띄우는 쇼핑몰(데모 DB). README 촬영(SCREENSHOTS=1)의 오프라인 화면만 씁니다. */
+const SHOP_NO_ENV = Number(process.env.E2E_SHOP_NO_ENV_PORT ?? 3213);
 /** .env 없음 전용 시험 파일을 가리키는 패턴 */
 const NO_ENV_SPEC = /no-env\.spec\.ts/;
 
@@ -58,5 +60,16 @@ export default defineConfig({
       reuseExistingServer: false,
       env: { MFG_DATABASE_URL: "", DATABASE_URL: "", MFG_ADMIN_SECRET: "", MFG_ADMIN_PASSWORD: "", MFG_REVALIDATE_SECRET: "", MFG_SHOP_URL: "" },
     },
+    // README 촬영 때만: .env 없는 쇼핑몰(데모 DB 안내 화면). 쇼핑몰 no-env 시험과 같은 값을 비웁니다.
+    ...(process.env.SCREENSHOTS === "1"
+      ? [
+          {
+            command: `pnpm --dir ../shop exec next start --port ${SHOP_NO_ENV}`,
+            url: `http://localhost:${SHOP_NO_ENV}/api/demo-status`,
+            reuseExistingServer: false,
+            env: { MFG_DATABASE_URL: "", DATABASE_URL: "", DATABASE_URL_UNPOOLED: "", MFG_SESSION_SECRET: "", MFG_REVALIDATE_SECRET: "" },
+          },
+        ]
+      : []),
   ],
 });
