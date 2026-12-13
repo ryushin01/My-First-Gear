@@ -142,7 +142,7 @@ API·DB·외부 서비스가 끊겨도 화면이 비지 않게 만들었습니�
 | `pnpm --filter shop test:smoke` | 운영 주소 스모크 테스트 (읽기 전용) |
 | `pnpm build:demo` / `pnpm deploy:demo` | 정적 데모(Cloudflare Workers(정적 자산)) 빌드 / 배포(`main` 병합 때 자동, 손으로 할 때는 `wrangler login` 필요) |
 | `pnpm --filter shop test:e2e:demo` / `admin test:e2e:demo` | 정적 데모 E2E (먼저 `build:demo`) |
-| `pnpm --filter admin screenshots` | README 화면 다시 찍기 (먼저 `build`, 임시 DB에 가상 주문·견적·문의를 만들어 찍음) |
+| `pnpm --filter admin screenshots` | README 화면 다시 찍기 (먼저 `build`, 임시 DB에 가상 주문·견적·문의를 만들어 찍음. 오프라인 화면 3장은 `.env` 없이 띄운 서버와 연결을 끊은 브라우저로 찍음) |
 
 ## 프로젝트 구조
 

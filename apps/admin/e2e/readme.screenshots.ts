@@ -4,11 +4,15 @@ import { expect, test, type Page } from "@playwright/test";
 /**
  * README 화면 촬영 (pnpm --dir apps/admin screenshots, 먼저 pnpm build). 결과: 저장소 루트의 docs/images/*.jpg
  * 쇼핑몰과 어드민을 같은 임시 DB로 띄워(serve-both) 데모 계정의 주문·견적·문의를 만든 뒤 찍습니다.
+ * 오프라인 화면 3장(offline-*)은 `.env` 없이 띄운 쇼핑몰·어드민(데모 DB)과 연결을 끊은 브라우저로 찍습니다.
  * 회원·주문·문의는 모두 가상 데이터입니다. SCREENSHOTS=1일 때만 프로젝트가 생깁니다.
  * 쇼핑몰 주소와 결과 폴더
  */
 const SHOP = `http://localhost:${process.env.E2E_SHOP_PORT ?? 3210}`;
 const OUT = "../../docs/images";
+/** `.env` 없이 띄운 쇼핑몰·어드민(데모 DB). 포트 기본값은 playwright.config.ts와 같습니다. */
+const SHOP_NO_ENV = `http://localhost:${process.env.E2E_SHOP_NO_ENV_PORT ?? 3213}`;
+const ADMIN_NO_ENV = `http://localhost:${process.env.E2E_ADMIN_NO_ENV_PORT ?? 3212}`;
 
 // 앞 시험이 만든 데이터를 뒤 시험이 이어 쓰므로 차례대로 돌린다.
 test.describe.configure({ mode: "serial" });
@@ -175,5 +179,35 @@ test.describe("어드민", () => {
     await shoot(page, "admin-products");
     await page.goto("/inquiries");
     await shoot(page, "admin-inquiries");
+  });
+});
+
+// 오프라인 화면: DB 없이 뜬 데모 DB 안내(쇼핑몰·어드민 로그인)와 인터넷이 끊긴 재방문(1280×800)
+test.describe("오프라인", () => {
+  test.use({ viewport: { width: 1280, height: 800 } });
+
+  test("데모 DB 안내와 재방문 오프라인", async ({ page, context }) => {
+    await page.goto(`${SHOP_NO_ENV}/login?next=/my`);
+    await expect(page.getByRole("complementary", { name: "데모 DB 안내" })).toBeVisible();
+    await shoot(page, "offline-shop-demo-db");
+
+    await page.goto(`${ADMIN_NO_ENV}/login`);
+    await expect(page.getByText("데모 DB로 보고 있습니다").first()).toBeVisible();
+    await shoot(page, "offline-admin-demo-login");
+
+    // 서비스 워커가 홈을 맡은 뒤 그래픽카드 목록을 한 번 보고, 인터넷을 끊고 새로 고쳐 기기에 담아 둔 화면을 찍습니다.
+    await page.goto(SHOP);
+    await page.evaluate(async () => {
+      await navigator.serviceWorker.ready;
+      if (navigator.serviceWorker.controller) return;
+      await new Promise((resolve) => navigator.serviceWorker.addEventListener("controllerchange", resolve, { once: true }));
+    });
+    await page.goto(`${SHOP}/gear/gpu`);
+    await expect(page.getByRole("heading", { level: 1 }).first()).toBeVisible();
+    await context.setOffline(true);
+    await page.reload();
+    await expect(page.getByRole("status").getByText(/인터넷 연결이 끊겼습니다/)).toBeVisible();
+    await shoot(page, "offline-shop-revisit");
+    await context.setOffline(false);
   });
 });
