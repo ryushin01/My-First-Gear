@@ -232,9 +232,12 @@ describe("MemberSync", () => {
     document.body.append(container);
     const { hydrateRoot } = await import("react-dom/client");
     const { act } = await import("react");
+    // React의 act를 직접 부르므로 "act를 쓰는 환경"임을 알린다(Testing Library의 render는 스스로 켜고 끈다). 안 알리면 React가 경고한다.
+    vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
     await act(async () => {
       hydrateRoot(container, <MemberSync />);
     });
+    vi.unstubAllGlobals();
     expect(readCart()).toEqual(expect.arrayContaining([{ productId: "p-ssd-001", quantity: 1 }]));
     container.remove();
   });
