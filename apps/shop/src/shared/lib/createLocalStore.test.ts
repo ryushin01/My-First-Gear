@@ -50,6 +50,35 @@ describe("createLocalStore", () => {
     // 구독을 해제한다.
     off();
   });
+
+  // 다른 탭이 저장소를 통째로 비우면(localStorage.clear) storage 이벤트의 key가 null이다. 이때도 다시 읽어야 한다.
+  it("다른 탭에서 저장소를 통째로 비우면 초기값으로 돌아가고 구독자에게 알린다", () => {
+    window.localStorage.setItem("t:clear", JSON.stringify(["a"]));
+    const store = createLocalStore<string[]>("t:clear", [], parseStringList);
+    let notified = 0;
+    const off = store.subscribe(() => {
+      notified += 1;
+    });
+    expect(store.get()).toEqual(["a"]);
+    // 다른 탭의 clear()를 흉내 낸다: 값이 모두 지워지고 key 없는 storage 이벤트가 온다.
+    window.localStorage.clear();
+    window.dispatchEvent(new StorageEvent("storage", { key: null }));
+    expect(notified).toBe(1);
+    expect(store.get()).toEqual([]);
+    off();
+  });
+
+  // 다른 키가 바뀐 것은 이 스토어와 상관없다.
+  it("다른 키가 바뀐 storage 이벤트는 무시한다", () => {
+    const store = createLocalStore<string[]>("t:other", [], parseStringList);
+    let notified = 0;
+    const off = store.subscribe(() => {
+      notified += 1;
+    });
+    window.dispatchEvent(new StorageEvent("storage", { key: "t:someone-else" }));
+    expect(notified).toBe(0);
+    off();
+  });
 });
 
 // 문자열 목록 정리 함수
