@@ -3,6 +3,12 @@ import type { ReleaseNote } from "./rss";
 
 export const releaseNotes: ReleaseNote[] = [
   {
+    version: "1.14.1",
+    date: "2026-12-14",
+    summary:
+      "다른 탭에서 브라우저 저장소를 통째로 비웠을 때 장바구니·비교 목록이 예전 값으로 남던 문제를 고쳤습니다. 수정: 다른 탭이 localStorage.clear()로 저장소를 비우면 storage 이벤트의 key가 null로 오는데, 로컬 스토어(createLocalStore)가 자기 키와 다르다고 보고 무시해 이 탭의 장바구니·비교 목록·최근 본 상품·최근 검색어가 예전 값으로 남던 문제. key가 null이면 다시 읽음(실패 테스트 추가) 변경: 카탈로그 컨텍스트를 useContext 대신 R…",
+  },
+  {
     version: "1.14.0",
     date: "2026-12-10",
     summary:
@@ -53,10 +59,5 @@ export const releaseNotes: ReleaseNote[] = [
     date: "2026-12-06",
     summary:
       "변경: 쇼핑몰의 영문·숫자 제목·본문 글꼴을 Bodoni Moda·IBM Plex Sans KR의 영문에서 Teko(@fontsource/teko, 라틴 400·500·700)로 바꿈. 한글(본명조·IBM Plex Sans KR·나눔고딕코딩)과 영문 라벨(IBM Plex Mono), 어드민은 그대로 제거: 쓰지 않는 @fontsource-variable/bodoni-moda 의존성 보류: 한글 글꼴 넥슨 풋볼고딕은 눈누 라이선스 요약에 '복제·배포 금지'가 있어 적용하지 않음",
-  },
-  {
-    version: "1.11.3",
-    date: "2026-12-06",
-    summary: "보안: 오버라이드로 minimatch 11.0.10(공유 패턴 캐시의 프로토타입 키 우회, 2026-12-05 경고)으로 올림(개발 도구 경로)",
   },
 ];
