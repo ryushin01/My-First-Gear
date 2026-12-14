@@ -56,8 +56,9 @@ export function createLocalStore<T>(key: string, initial: T, parse: (value: unkn
     subscribe(listener: () => void) {
       listeners.add(listener);
       // 다른 탭에서 같은 키가 바뀌면 다시 읽도록 표시하고 알린다.
+      // key가 null이면 저장소를 통째로 비운 것(localStorage.clear)이라 이 키도 지워졌으므로 함께 다시 읽는다.
       const onStorage = (event: StorageEvent) => {
-        if (event.key !== key) return;
+        if (event.key !== null && event.key !== key) return;
         loaded = false;
         listener();
       };
