@@ -2,7 +2,7 @@
 "use client";
 
 // 컨텍스트와 메모 훅
-import { createContext, useContext, useMemo, type ReactNode } from "react";
+import { createContext, use, useMemo, type ReactNode } from "react";
 // 원본 카탈로그와 판매 정보를 합치는 함수
 import { products as baseProducts, withSalesInfo, type Product, type SalesInfo } from "@mfg/catalog";
 
@@ -18,5 +18,6 @@ export function CatalogProvider({ sales, children }: { sales: SalesInfo[]; child
 
 /** 합친 카탈로그를 읽는 훅 */
 export function useCatalog(): Product[] {
-  return useContext(CatalogContext);
+  // React 19: 컨텍스트는 use로 읽는다.
+  return use(CatalogContext);
 }
