@@ -3,6 +3,12 @@ import type { ReleaseNote } from "./rss";
 
 export const releaseNotes: ReleaseNote[] = [
   {
+    version: "1.15.1",
+    date: "2026-12-22",
+    summary:
+      "의존성을 갱신했습니다. 화면과 동작은 그대로입니다. 변경: 의존성 갱신(Dependabot #112·#111·#86 내용을 ryushin01 커밋으로 반영). next·eslint-config-next 16.5.3, @sentry/browser 11.28.0, @electric-sql/pglite 0.6.3, unocss·@unocss/postcss 66.14.0, vite 8.4.4, jsdom 31.3.0, @playwright/test 1.66.1, @lhci/cli 0.18.0, shar…",
+  },
+  {
     version: "1.15.0",
     date: "2026-12-22",
     summary:
@@ -53,11 +59,5 @@ export const releaseNotes: ReleaseNote[] = [
     date: "2026-12-07",
     summary:
       "변경: 의존성 갱신(Dependabot #66·#67 내용을 ryushin01 커밋으로 반영). turbo 2.11.13, vitest·@vitest/coverage-v8 5.1.1, @sentry/browser 11.17.0, @electric-sql/pglite 0.6.0, @testing-library/jest-dom 8.0.0(vitest 5 지원, 이 저장소는 이미 vitest 5) 외 4개",
-  },
-  {
-    version: "1.11.5",
-    date: "2026-12-07",
-    summary:
-      "수정: 쇼핑몰 제품 상세의 제품명 줄 간격을 leading-[0.95]에서 leading-[1.2]로 늘려 두 줄로 접힐 때 글자가 겹치지 않게 함 변경: 어드민 대시보드에서 누적 매출(02) 칸을 넓힘(넓은 화면에서 4칸 너비, 좁은 화면에서 한 줄 전체). 나머지 지표(01·03·04·05)는 그 아래 줄로 내려감",
   },
 ];

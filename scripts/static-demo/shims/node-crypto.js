@@ -3,11 +3,11 @@
 // 브라우저용 Buffer
 import { Buffer } from "buffer";
 // HMAC 해시
-import { hmac } from "@noble/hashes/hmac";
+import { hmac } from "@noble/hashes/hmac.js";
 // scrypt 키 만들기
-import { scryptAsync } from "@noble/hashes/scrypt";
+import { scryptAsync } from "@noble/hashes/scrypt.js";
 // SHA-256 해시
-import { sha256 } from "@noble/hashes/sha2";
+import { sha256 } from "@noble/hashes/sha2.js";
 
 /** 글자나 바이트 배열을 바이트 배열로 바꾼다. */
 const bytes = (value) => (typeof value === "string" ? new TextEncoder().encode(value) : new Uint8Array(value));

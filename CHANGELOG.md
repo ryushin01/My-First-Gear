@@ -1,5 +1,13 @@
 # 버전 기록
 
+## 1.15.1 - 2026-12-22
+
+의존성을 갱신했습니다. 화면과 동작은 그대로입니다.
+
+- 변경: 의존성 갱신(Dependabot #112·#111·#86 내용을 ryushin01 커밋으로 반영). next·eslint-config-next 16.5.3, @sentry/browser 11.28.0, @electric-sql/pglite 0.6.3, unocss·@unocss/postcss 66.14.0, vite 8.4.4, jsdom 31.3.0, @playwright/test 1.66.1, @lhci/cli 0.18.0, sharp 0.35.6, turbo 2.11.17, prettier 3.10.3, 글꼴 패키지 등 26개와 parse5 8.1.1
+- 변경: @noble/hashes 1.8.0 → 2.5.0(주 버전). 정적 데모의 `node:crypto` 대체 코드(`scripts/static-demo/shims/node-crypto.js`)의 가져오기 경로를 2.x 형식(`.js`)으로 고침. scrypt·SHA-256·HMAC 결과가 Node 기본 crypto와 같음을 대조했고 데모 E2E(시드 회원 로그인)로 확인
+- 참고: 쇼핑몰 번들(gzip)이 Next 16.5.3에서 328 → 352 kB가 됨(한도 410 kB 안)
+
 ## 1.15.0 - 2026-12-22
 
 상품 사진을 폴더에 넣고 명령 하나만 돌리면 교체되게 했습니다. 화면은 그대로입니다.
