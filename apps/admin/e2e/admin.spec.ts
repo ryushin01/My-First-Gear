@@ -172,9 +172,9 @@ for (const path of ["/", "/products", "/orders", "/consults", "/inquiries", "/me
     await login(page);
     await page.goto(path);
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
-    // 사용자 지시로 레퍼런스 색을 그대로 써서 글자 대비(color-contrast) 규칙만 뺀다. 키보드·이름·역할 규칙은 그대로 검사한다.
+    // 글자 대비(color-contrast)를 포함한 모든 axe 규칙을 검사한다(1.7.0에 껐던 대비 규칙은 위반이 없어 다시 켬).
     expect(overflow).toBeLessThanOrEqual(0);
-    const { violations } = await new AxeBuilder({ page }).disableRules(["color-contrast"]).analyze();
+    const { violations } = await new AxeBuilder({ page }).analyze();
     expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
   });
 }
