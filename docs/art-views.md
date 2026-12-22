@@ -36,10 +36,19 @@
 
 ## 사진 그림
 
-일부 상품(1.13.0부터, 49개)은 SVG 대신 사진을 씁니다. 위의 모델·`artViews` 등록 없이 아래만 하면 됩니다.
+일부 상품(1.13.0부터, 51개)은 SVG 대신 사진을 씁니다. 위의 모델·`artViews` 등록 없이 아래만 하면 됩니다.
 
 1. **그림 파일**: 생성 이미지에서 배경을 지워 **투명 WebP**로 줄여 `apps/shop/public/art/<slug>.webp`(구도는 `<slug>--2.webp`, `<slug>--3.webp`)에 둡니다. 어두운 화면 위에 올라가므로 흰 바탕이 남지 않게 합니다(1.14.0에서 150장을 이렇게 바꿈).
 2. **등록**: `packages/gear-art/src/views.ts`의 `photoArtViews`에 slug를 더합니다. 구도 이름은 `1`(대표), `2`, `3`입니다. 등록된 상품은 SVG 대표 그림을 만들지 않고, 그림 주소의 확장자는 `.webp`가 됩니다(`isPhotoArtFile`).
 3. **테스트**: `pnpm --filter shop test`와 E2E(`apps/shop/e2e/shop.spec.ts`의 피닉스 키보드 갤러리). 갤러리 이름은 상품 이름을 씁니다(예: "Phoenix Keyboard TKL 2 보기").
 
 배경 지우기는 저장소에 도구를 넣지 않고 임시 환경에서 합니다(예: Python 가상환경에 `rembg`, 모델 `isnet-general-use`). 흰색 제품(흰 박스·본체)이 배경으로 오인되어 구멍이 나면 `u2net`으로 다시 지워 보고, 결과는 어두운 배경 위에서 눈으로 확인합니다. 파일 용량은 같은 화질의 불투명 WebP보다 커집니다(150장 합계 4.7 → 8.5 MB).
+
+### 이미지만 넣어 교체하기 (폴더 이름 표)
+
+상품 이미지를 새로 구했을 때의 순서입니다. 폴더 이름(slug)·이름·현재 그림·파일 경로는 [`docs/product-images.csv`](product-images.csv)(엑셀에서 열림, 단위 테스트 `imageTable.test.ts`가 카탈로그에서 만들고 낡으면 실패)에 있습니다.
+
+- **이미 사진인 상품(표의 "사진")**: `apps/shop/public/art/<slug>.webp`(구도는 `<slug>--2.webp`, `<slug>--3.webp`)를 같은 이름의 파일로 바꾸면 끝입니다. 코드 수정이 없습니다.
+- **SVG인 상품(표의 "SVG")**: 같은 이름으로 WebP를 넣고 `views.ts`의 `photoArtViews`에 slug를 한 줄 더하면 SVG 대신 사진이 쓰입니다. 구도 목록이 번들(브라우저 코드)에 들어가는 구조라 폴더만 보고 자동으로 알 수는 없습니다(번들 예산 때문).
+- **PNG·JPG로 받았다면** 투명 WebP로 바꿔야 합니다(위 1번의 방법, 도구는 임시 환경에서만 사용). 파일 이름 규칙은 `<slug>.webp`입니다.
+- 표를 새로 만들려면 `pnpm --filter shop exec vitest run -u imageTable`을 실행합니다.
