@@ -23,7 +23,7 @@
   "devDependencies": {
     "@feature-sliced/steiger-plugin": "^0.8.2",
     "@lhci/cli": "^0.16.1",
-    "@noble/hashes": "1.8.0",
+    "@noble/hashes": "2.5.0",
     "@size-limit/file": "^14.3.0",
     "husky": "^9.1.7",
     "lint-staged": "^17.6.3",
