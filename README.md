@@ -142,7 +142,19 @@ API·DB·외부 서비스가 끊겨도 화면이 비지 않게 만들었습니�
 | `pnpm --filter shop test:smoke` | 운영 주소 스모크 테스트 (읽기 전용) |
 | `pnpm build:demo` / `pnpm deploy:demo` | 정적 데모(Cloudflare Workers(정적 자산)) 빌드 / 배포(`main` 병합 때 자동, 손으로 할 때는 `wrangler login` 필요) |
 | `pnpm --filter shop test:e2e:demo` / `admin test:e2e:demo` | 정적 데모 E2E (먼저 `build:demo`) |
+| `pnpm photos` | `gear-photos/<slug>/`에 넣은 상품 사진을 투명 WebP로 바꾸고 사진 목록을 다시 만들기([상품 사진 바꾸기](#상품-사진-바꾸기)) |
 | `pnpm --filter admin screenshots` | README 화면 다시 찍기 (먼저 `build`, 임시 DB에 가상 주문·견적·문의를 만들어 찍음. 오프라인 화면 3장은 `.env` 없이 띄운 서버와 연결을 끊은 브라우저로 찍음) |
+
+### 상품 사진 바꾸기
+
+상품 그림은 사진이 있으면 사진, 없으면 코드로 그린 SVG입니다. 사진은 폴더에 파일을 넣고 명령 하나만 돌리면 바뀌고, 코드는 고치지 않습니다.
+
+1. [`gear-photos/폴더이름.csv`](gear-photos/폴더이름.csv)(엑셀에서 열림)에서 상품의 폴더 이름(slug)을 찾습니다. 예: 허먼밀러 뉴 에어론 → `herman-miller-aeron`
+2. `gear-photos/<slug>/`에 `1.png`, `2.png`, `3.png`…를 넣습니다(png·jpg·webp, 1번이 대표). 어두운 화면에 올라가므로 바탕이 투명한 PNG가 좋습니다(배경은 자동으로 지워지지 않음)
+3. `pnpm photos`를 실행합니다. 투명 WebP(`apps/shop/public/art/`)와 사진 목록이 만들어집니다
+4. 원본·결과 파일·목록을 함께 커밋합니다. 넣고 `pnpm photos`를 안 돌리면 단위 테스트가 알려 줍니다
+
+폴더를 지우고 `pnpm photos`를 다시 돌리면 SVG로 돌아갑니다. 자세한 것은 [제품 그림 구도 추가하는 법](docs/art-views.md#사진-그림)에 있습니다.
 
 ## 프로젝트 구조
 
@@ -153,6 +165,7 @@ apps/
 │  ├─ src/          FSD: _app, _pages, widgets, features, entities, shared (컴포넌트 옆에 *.test.tsx)
 │  └─ e2e-demo/     정적 데모(브라우저 DB) E2E
 └─ admin/           어드민 (Bulma), proxy.dynamic.ts 로그인 보호(서버 배포)
+gear-photos/        상품 사진 원본(<slug>/1.png…)과 폴더 이름 표(폴더이름.csv). pnpm photos가 읽음
 scripts/static-demo/  정적 데모 빌드(Cloudflare Workers(정적 자산)): 서버 코드를 브라우저용으로 바꿔 끼우는 설정·대역 모듈, 로컬 정적 서버
 packages/
 ├─ catalog/         상품·카테고리·호환성 검사·데스크 셋업 조합·검색·예산 추천, V 피드 동기화(src/sync) (순수 TS)
