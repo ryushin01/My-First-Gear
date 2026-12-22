@@ -3,6 +3,12 @@ import type { ReleaseNote } from "./rss";
 
 export const releaseNotes: ReleaseNote[] = [
   {
+    version: "1.15.0",
+    date: "2026-12-22",
+    summary:
+      "상품 사진을 폴더에 넣고 명령 하나만 돌리면 교체되게 했습니다. 화면은 그대로입니다. 추가: pnpm photos(scripts/sync-photos.mjs). 저장소 맨 위 gear-photos/<slug>/의 1.png, 2.png…(png·jpg·webp)를 투명 WebP(긴 변 최대 1600px)로 바꿔 apps/shop/public/art/에 두고 사진 목록을 다시 만듦. 원본이 그대로면 다시 변환하지 않고, 폴더를 지우면 그 사진을 지워 SVG로 돌아감 추가: 폴더 이름 표 gear-…",
+  },
+  {
     version: "1.14.1",
     date: "2026-12-14",
     summary:
@@ -53,11 +59,5 @@ export const releaseNotes: ReleaseNote[] = [
     date: "2026-12-07",
     summary:
       "수정: 쇼핑몰 제품 상세의 제품명 줄 간격을 leading-[0.95]에서 leading-[1.2]로 늘려 두 줄로 접힐 때 글자가 겹치지 않게 함 변경: 어드민 대시보드에서 누적 매출(02) 칸을 넓힘(넓은 화면에서 4칸 너비, 좁은 화면에서 한 줄 전체). 나머지 지표(01·03·04·05)는 그 아래 줄로 내려감",
-  },
-  {
-    version: "1.11.4",
-    date: "2026-12-06",
-    summary:
-      "변경: 쇼핑몰의 영문·숫자 제목·본문 글꼴을 Bodoni Moda·IBM Plex Sans KR의 영문에서 Teko(@fontsource/teko, 라틴 400·500·700)로 바꿈. 한글(본명조·IBM Plex Sans KR·나눔고딕코딩)과 영문 라벨(IBM Plex Mono), 어드민은 그대로 제거: 쓰지 않는 @fontsource-variable/bodoni-moda 의존성 보류: 한글 글꼴 넥슨 풋볼고딕은 눈누 라이선스 요약에 '복제·배포 금지'가 있어 적용하지 않음",
   },
 ];
