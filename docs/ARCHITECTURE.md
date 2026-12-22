@@ -1,6 +1,6 @@
 # 아키텍처
 
-결정 배경은 `docs/adr/001-fsd-cache-components-monorepo.md`, 코드 구조·데이터 흐름의 자세한 설명은 `docs/DEVELOPMENT.md`, 배포는 `docs/deploy.md`에 있습니다.
+결정 배경은 `docs/adr/001-fsd-cache-components-monorepo.md`, 코드 구조·데이터 흐름의 자세한 설명은 `docs/DEVELOPMENT.md`, 디자인은 `docs/DESIGN_SYSTEM.md`, 흐름별 그림은 `docs/sequence-diagrams.md`, 배포는 `docs/deploy.md`에 있습니다.
 
 ## 구성
 
@@ -37,7 +37,7 @@
   브라우저 ──▶ Workers 정적 자산(HTML·JS, _headers) ──▶ 같은 서버 액션·질의 함수(브라우저에서) ──▶ 브라우저 PGlite(IndexedDB, 앱마다 따로)
   ```
 - 서버 배포(되돌릴 때): Vercel 프로젝트 둘(쇼핑몰·어드민), Neon DB 하나, `main`만 배포(`v1.10.5`의 `vercel.json`), Vercel Cron이 매일 04:00(KST) `/api/cron/reset-demo`로 만료 기록 정리와 데모 초기화
-- GitHub Actions: `ci.yml`(검사, 정적 데모 빌드·E2E 포함), `gear-sync.yml`(매일 V 카탈로그 동기화), `smoke.yml`(운영 읽기 전용 스모크, 직접 실행)
+- GitHub Actions: `ci.yml`(검사, 정적 데모 빌드·E2E 포함), `deploy.yml`(`main` 병합 때 정적 데모를 Cloudflare Workers로 배포, 동기화 워크플로도 부름), `gear-sync.yml`(매일 V 카탈로그 동기화), `smoke.yml`(운영 읽기 전용 스모크, 직접 실행)
 
 ## 외부 연동
 
