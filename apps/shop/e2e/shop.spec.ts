@@ -34,7 +34,7 @@ test("목록 필터와 정렬이 주소에 남는다", async ({ page }) => {
   // 필터는 비제어 입력이라 하이드레이션 전에 눌러도 상태가 되돌아가지 않는다.
   await page.goto("/gear/gpu");
   await page.getByRole("checkbox", { name: "NVIDIA" }).check();
-  await expect(page.getByRole("status").filter({ hasText: "개 상품" })).toHaveText("3개 상품");
+  await expect(page.getByRole("status").filter({ hasText: "개 상품" })).toHaveText("6개 상품"); // 1.16.0에 Founders Edition 3개가 더해짐
   await page.getByLabel("[Sort]").selectOption("price-asc");
   await expect(page).toHaveURL(/brand=NVIDIA/);
   await expect(page).toHaveURL(/sort=price-asc/);
