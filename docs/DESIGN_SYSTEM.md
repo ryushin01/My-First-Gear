@@ -67,7 +67,7 @@ Bulma 변수(`--bulma-*`)는 이 값으로 덮고 둥글기는 모두 0입니다
 
 - 클래스 접두사는 `sk-`입니다: 중괄호 라벨(`.sk-label--braced`), 손으로 그은 타원 버튼(`.sk-btn`, `.sk-outline`), 화살표(`.sk-arrow`), 왼쪽 고정 메뉴(`.sk-side`, `.sk-sidenav`, 좁은 화면 `.sk-drawer`·`.sk-menu-toggle`), 통계 상자(`.sk-stats`, `.sk-stat`), 데모·오프라인 안내 줄(`.sk-demo-notice`, `.sk-offline-notice`).
 - `src/shared/ui`: `ActionMessage`(`role="status"` 결과 안내), `SubmitButton`(중복 제출 잠금), `BrandLogo`, `ArrowIcon`, `SketchOutline`, `StepLine`, `OfflineNotice`.
-- 글자 대비: `#005a8e`/흰색은 약 7.4:1입니다. 1.7.0에 어드민 E2E에서 껐던 axe `color-contrast` 규칙은 위반이 없어 다시 켰습니다([접근성 점검표](accessibility.md)).
+- 글자 대비: 사용자 결정(1.7.0, 2026-11-23)으로 레퍼런스 색을 그대로 쓰며, 어드민 E2E에서 axe `color-contrast` 규칙만 뺍니다(나머지 규칙은 검사). 점검 때 이 색을 고치거나 다시 묻지 않습니다(AGENTS.md 5절, [접근성 점검표](accessibility.md)).
 
 ## 바꿀 때
 
