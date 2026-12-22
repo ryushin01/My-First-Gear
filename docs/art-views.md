@@ -36,19 +36,17 @@
 
 ## 사진 그림
 
-일부 상품(1.13.0부터, 51개)은 SVG 대신 사진을 씁니다. 위의 모델·`artViews` 등록 없이 아래만 하면 됩니다.
+일부 상품(1.13.0부터, 지금 51개)은 SVG 대신 사진을 씁니다. 1.15.0부터 **폴더에 파일을 넣고 `pnpm photos`만 돌리면** 됩니다. 코드와 목록을 손으로 고치지 않습니다.
 
-1. **그림 파일**: 생성 이미지에서 배경을 지워 **투명 WebP**로 줄여 `apps/shop/public/art/<slug>.webp`(구도는 `<slug>--2.webp`, `<slug>--3.webp`)에 둡니다. 어두운 화면 위에 올라가므로 흰 바탕이 남지 않게 합니다(1.14.0에서 150장을 이렇게 바꿈).
-2. **등록**: `packages/gear-art/src/views.ts`의 `photoArtViews`에 slug를 더합니다. 구도 이름은 `1`(대표), `2`, `3`입니다. 등록된 상품은 SVG 대표 그림을 만들지 않고, 그림 주소의 확장자는 `.webp`가 됩니다(`isPhotoArtFile`).
-3. **테스트**: `pnpm --filter shop test`와 E2E(`apps/shop/e2e/shop.spec.ts`의 피닉스 키보드 갤러리). 갤러리 이름은 상품 이름을 씁니다(예: "Phoenix Keyboard TKL 2 보기").
+1. **폴더 이름 찾기**: [`gear-photos/폴더이름.csv`](../gear-photos/폴더이름.csv)(엑셀에서 열림)에서 상품의 폴더 이름(slug)을 찾습니다. 예: 허먼밀러 뉴 에어론 → `herman-miller-aeron`.
+2. **파일 넣기**: 저장소 맨 위 `gear-photos/<slug>/`에 `1.png`, `2.png`, `3.png`…를 넣습니다(png·jpg·webp, 이름의 숫자 순서, 1번이 대표). 어두운 화면 위에 올라가므로 **바탕이 투명한 PNG**가 가장 잘 어울립니다(배경은 자동으로 지워지지 않습니다).
+3. **`pnpm photos`**: `scripts/sync-photos.mjs`가 투명 WebP(긴 변 최대 1600px, 원본보다 키우지 않음)로 바꿔 `apps/shop/public/art/<slug>.webp`(구도는 `<slug>--2.webp`…)에 두고, 사진 목록 `packages/gear-art/src/photoCounts.generated.ts`와 원본 기록 `gear-photos/manifest.json`을 다시 씁니다. 원본이 그대로면 다시 변환하지 않습니다.
+4. **커밋**: 원본·결과물·목록·기록을 함께 커밋해 PR을 올립니다. CI와 배포에서는 변환 도구(sharp, 개발 의존성)가 돌지 않습니다. 화면이 바뀌므로 시각 회귀 기준 이미지를 갱신해야 할 수 있습니다.
 
-배경 지우기는 저장소에 도구를 넣지 않고 임시 환경에서 합니다(예: Python 가상환경에 `rembg`, 모델 `isnet-general-use`). 흰색 제품(흰 박스·본체)이 배경으로 오인되어 구멍이 나면 `u2net`으로 다시 지워 보고, 결과는 어두운 배경 위에서 눈으로 확인합니다. 파일 용량은 같은 화질의 불투명 WebP보다 커집니다(150장 합계 4.7 → 8.5 MB).
+- **규칙은 하나**: 사진이 있으면 사진, 없으면 코드로 그린 SVG입니다. 폴더를 지우고 `pnpm photos`를 돌리면 그 폴더로 넣은 사진이 지워져 SVG로 돌아갑니다.
+- **기존 사진 51개**는 원본 폴더 없이 `apps/shop/public/art/`에 WebP만 있습니다. 같은 이름의 WebP로 직접 바꿔도 되고, `gear-photos/<slug>/`에 새 원본을 넣어 덮어써도 됩니다(폴더에 넣은 장수보다 뒤 번호의 옛 구도 파일은 남으므로 필요하면 직접 지웁니다).
+- **장면 이름은 붙지 않습니다.** 갤러리에는 `1`, `2`, `3`으로 보이고, 접근 가능한 이름은 "<상품명> 2 보기"입니다.
+- **잊지 않게 하는 검사**(`apps/shop/src/_app/art/imageTable.test.ts`): 사진을 넣거나 빼고 `pnpm photos`를 안 돌렸거나, 폴더 이름이 표에 없는 slug이거나, 목록의 그림 파일이 없으면 단위 테스트가 실패합니다. 상품이 늘어 표가 낡으면 `pnpm --filter shop exec vitest run -u imageTable`로 다시 만듭니다.
+- 목록은 브라우저 코드에 들어가지만 slug와 장수만 담아 번들 예산에 영향이 거의 없습니다.
 
-### 이미지만 넣어 교체하기 (폴더 이름 표)
-
-상품 이미지를 새로 구했을 때의 순서입니다. 폴더 이름(slug)·이름·현재 그림·파일 경로는 [`docs/product-images.csv`](product-images.csv)(엑셀에서 열림, 단위 테스트 `imageTable.test.ts`가 카탈로그에서 만들고 낡으면 실패)에 있습니다.
-
-- **이미 사진인 상품(표의 "사진")**: `apps/shop/public/art/<slug>.webp`(구도는 `<slug>--2.webp`, `<slug>--3.webp`)를 같은 이름의 파일로 바꾸면 끝입니다. 코드 수정이 없습니다.
-- **SVG인 상품(표의 "SVG")**: 같은 이름으로 WebP를 넣고 `views.ts`의 `photoArtViews`에 slug를 한 줄 더하면 SVG 대신 사진이 쓰입니다. 구도 목록이 번들(브라우저 코드)에 들어가는 구조라 폴더만 보고 자동으로 알 수는 없습니다(번들 예산 때문).
-- **PNG·JPG로 받았다면** 투명 WebP로 바꿔야 합니다(위 1번의 방법, 도구는 임시 환경에서만 사용). 파일 이름 규칙은 `<slug>.webp`입니다.
-- 표를 새로 만들려면 `pnpm --filter shop exec vitest run -u imageTable`을 실행합니다.
+배경 지우기는 저장소에 도구를 넣지 않고 임시 환경에서 합니다(예: Python 가상환경에 `rembg`, 모델 `isnet-general-use`). 흰색 제품(흰 박스·본체)이 배경으로 오인되어 구멍이 나면 `u2net`으로 다시 지워 보고, 결과는 어두운 배경 위에서 눈으로 확인합니다(1.14.0에서 150장을 이렇게 바꿈, 합계 4.7 → 8.5 MB).
