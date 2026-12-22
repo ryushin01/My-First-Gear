@@ -178,10 +178,16 @@ packages/
 
 | 문서 | 내용 |
 |---|---|
+| [아키텍처](docs/ARCHITECTURE.md) | 앱·패키지 구성, 요청 흐름, 운영 구성 |
 | [개발 가이드](docs/DEVELOPMENT.md) | 구조, 데이터 흐름, 디자인 기준, 접근성, 테스트 |
+| [디자인 시스템](docs/DESIGN_SYSTEM.md) | 쇼핑몰 HUD·어드민 테마의 색·글꼴·모양 토큰과 공용 부품 |
 | [시퀀스 다이어그램](docs/sequence-diagrams.md) | PC 견적과 호환성 검사, 모의 결제 주문, 어드민 판매 정보 변경과 쇼핑몰 반영 |
 | [접근성 점검표](docs/accessibility.md) | KWCAG 2.2 33개 항목 대조 결과, Cache Components 주의점 |
 | [배포](docs/deploy.md) | Cloudflare Workers(정적 자산) 정적 데모 빌드·배포, 서버 배포(Vercel·Neon)로 되돌리는 방법, 환경 변수, 마이그레이션, CI |
+| [운영 런북](docs/RUNBOOK.md) | 확인할 곳, 심각도, 롤백 등 장애 대응 |
+| [API](docs/API.md) · [외부 연동](docs/INTEGRATION.md) | 라우트 핸들러·서버 액션, V 제품 피드·Neon·Sentry |
+| [그림 구도](docs/art-views.md) | 상품 그림 구도 추가, 사진 그림(`gear-photos/`) |
+| [로드맵](ROADMAP.md) · [보안](SECURITY.md) · [결정 기록](docs/DECISIONS.md) | 마일스톤과 다음 후보, 보안 정책, 질문·결정 |
 | [버전 기록](CHANGELOG.md) | 버전별 변경 내용 |
 
 ## 웹 폰트
@@ -206,6 +212,8 @@ packages/
 | IBM Plex Sans KR (한글 본문) | Mike Abbink, Bold Monday (IBM) | SIL OFL 1.1 | [Google Fonts](https://fonts.google.com/specimen/IBM+Plex+Sans+KR) |
 | IBM Plex Mono (영문 라벨·금액) | Mike Abbink, Bold Monday (IBM) | SIL OFL 1.1 | [Google Fonts](https://fonts.google.com/specimen/IBM+Plex+Mono) |
 | Nanum Gothic Coding (한글 라벨) | Sandoll Communication (네이버 나눔글꼴) | SIL OFL 1.1 | [Google Fonts](https://fonts.google.com/specimen/Nanum+Gothic+Coding) |
+| Lexend (어드민 영문 라벨·버튼·숫자) | Bonnie Shaver-Troup, Thomas Jockin 외 | SIL OFL 1.1 | [Google Fonts](https://fonts.google.com/specimen/Lexend) |
+| Noto Sans KR (어드민 한글) | Google, Adobe (본고딕) | SIL OFL 1.1 | [Google Fonts](https://fonts.google.com/noto/specimen/Noto+Sans+KR) |
 | Pretendard Bold (공유 이미지) | 길형진 (orioncactus) | SIL OFL 1.1 | [GitHub](https://github.com/orioncactus/pretendard) |
 
 상품 그림 SVG는 모두 실제 제품을 보고 직접 그렸고, 로고와 상표 문양은 넣지 않았습니다. 사진 그림은 생성 이미지에서 배경을 지워 투명 WebP로 줄인 것입니다. 1.2.0의 HUD 화면(검은 노이즈 바탕, 십자 격자, 모서리 조준선, 뒤집은 라벨)은 The Digital Panda의 [The Spark](https://www.cssdesignawards.com/sites/the-spark/48435/)를, 그 전의 브라운관·VHS 콘셉트는 [arc marumo](https://www.arcmarumo.com/)를 참고했으며 두 사이트의 자료는 가져오지 않았습니다.

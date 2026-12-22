@@ -144,7 +144,7 @@ PGlite를 PostgreSQL 주 버전이 다른 판으로 올리면(0.3 → 0.5는 Pos
 - CI 시간 줄이기: PR에 새로 푸시하면 이전 실행을 취소하고, 빌드는 한 번만 해서 결과물(`.next`, 1일 보관)을 E2E 4개 작업(앱마다 2개로 나눔)과 예산 작업이 받아 씁니다. pnpm 저장소·`.next/cache`·Playwright 브라우저를 캐시하고, 문서(`docs/`, `*.md`)만 바뀐 PR은 정적 검사만 합니다. 결과물은 실패할 때만 3일 남깁니다. 모든 작업은 `check` 작업 하나로 모아 보여 줍니다.
 - 컴포넌트 테스트는 컴포넌트 옆 `*.test.tsx`에 둡니다 (Vitest + Testing Library, jsdom).
 - `src/components.a11y.test.tsx`가 공용 컴포넌트(상품 카드의 할인·품절·상담 상태, 테이프 표지, 실제로 그려지는 상품 그림마다 하나, 입력 칸과 오류 요약 등)를 렌더링해 axe로 검사합니다. 명도 대비는 jsdom에서 판단할 수 없어 E2E에서 검사합니다.
-- Node 26의 실험 기능인 전역 `localStorage`가 jsdom 저장소를 가리므로, Vitest는 `--no-experimental-webstorage`로 실행합니다 (`vitest.config.mts`).
+- Node 25 이상에서 켜지는 실험 기능인 전역 `localStorage`가 jsdom 저장소를 가리므로, Vitest는 `--no-experimental-webstorage`로 실행합니다 (`vitest.config.mts`).
 - E2E는 먼저 `pnpm build`로 두 앱을 빌드해 둡니다. 다시 빌드할 때는 예전 서버를 끄고 `.next`를 지웁니다. 서버가 떠 있으면 재생성한 페이지를 새 `.next`에 덮어쓸 수 있습니다.
 - Cache Components가 숨겨 둔 화면 때문에 E2E 선택자는 `getByRole`처럼 보이는 요소만 고르는 것을 씁니다.
 
