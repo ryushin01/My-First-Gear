@@ -3,6 +3,12 @@ import type { ReleaseNote } from "./rss";
 
 export const releaseNotes: ReleaseNote[] = [
   {
+    version: "1.16.0",
+    date: "2026-12-22",
+    summary:
+      "모든 카테고리에 신상품을 더해 상품이 292개에서 420개가 됐습니다. 모니터에는 포터블·보조 모니터를 넣었습니다. 추가: 신상품 131개(packages/catalog/src/newProducts.ts). 35개 카테고리마다 3~13개씩, 2024~2026년에 나온 유명 모델을 검색으로 골라 사양을 넣음(가격·재고·평점은 가상). 모니터는 포터블·보조 모니터 10개와 QD-OLED 1개(한성컴퓨터 TFX156T 포함), PC 부품은 라이젠 9850X3D·9950X3D, 코어 울트라 285K, …",
+  },
+  {
     version: "1.15.1",
     date: "2026-12-22",
     summary:
@@ -53,11 +59,5 @@ export const releaseNotes: ReleaseNote[] = [
     date: "2026-12-08",
     summary:
       'React 19.3의 최신 API로 리팩터링했습니다. 디자인과 오프라인 동작은 그대로입니다. 추가: 상품 카드의 그림을 누르면 상세 화면의 큰 그림 자리로 이어져 커지는 화면 전환(<ViewTransition>, entities/product의 ArtTransition). 화면 전체는 지금처럼 바로 바뀌고, 하단 "효과" 끄기와 동작 줄이기에서는 움직이지 않음 수정: 홈 캐러셀에서 옆 테이프를 마우스로 눌러도 넘어가지 않던 문제. 옆 테이프 자체에 inert를 걸어 브라우저가 클릭을 보내지 않았…',
-  },
-  {
-    version: "1.11.6",
-    date: "2026-12-07",
-    summary:
-      "변경: 의존성 갱신(Dependabot #66·#67 내용을 ryushin01 커밋으로 반영). turbo 2.11.13, vitest·@vitest/coverage-v8 5.1.1, @sentry/browser 11.17.0, @electric-sql/pglite 0.6.0, @testing-library/jest-dom 8.0.0(vitest 5 지원, 이 저장소는 이미 vitest 5) 외 4개",
   },
 ];
