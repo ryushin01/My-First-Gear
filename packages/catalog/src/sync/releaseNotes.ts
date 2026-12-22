@@ -3,6 +3,12 @@ import type { ReleaseNote } from "./rss";
 
 export const releaseNotes: ReleaseNote[] = [
   {
+    version: "1.16.1",
+    date: "2026-12-23",
+    summary:
+      "쇼핑몰·어드민의 모든 페이지에서 브라우저 콘솔에 남던 보안 헤더 경고를 없앴습니다. 화면과 기능은 그대로입니다. 수정: 두 앱의 Permissions-Policy에서 browsing-topics=()를 뺌. Chrome이 Topics API를 걷어 내 이 기능을 모르는 기능으로 보고 모든 페이지에 Unrecognized feature: 'browsing-topics' 경고를 남겼음(운영 주소에서 확인). 정적 데모의 _headers도 같은 값을 씀 시험: apps/shop/src/_app/sec…",
+  },
+  {
     version: "1.16.0",
     date: "2026-12-22",
     summary:
@@ -53,11 +59,5 @@ export const releaseNotes: ReleaseNote[] = [
     date: "2026-12-08",
     summary:
       "상품 그림에 생성 이미지 사진을 더했습니다. 사진이 있는 상품은 구도(옆면·뒷면)를 고를 수 있습니다. 추가: 사진 그림 50개 상품의 WebP 사진(apps/shop/public/art/, 구도마다 한 장). 구도 등록부 photoArtViews에 올리고, 등록된 상품은 SVG 대표 그림 대신 사진을 씀 추가: 카테고리 추천순에서 카테고리별 대표 상품(35개)이 맨 앞에 옴 추가: 삼성전자 오디세이 OLED G9 G95SD (LS49DG952) 상품. 가격·평점·후기 수는 임시 값(기존 OLE…",
-  },
-  {
-    version: "1.12.0",
-    date: "2026-12-08",
-    summary:
-      'React 19.3의 최신 API로 리팩터링했습니다. 디자인과 오프라인 동작은 그대로입니다. 추가: 상품 카드의 그림을 누르면 상세 화면의 큰 그림 자리로 이어져 커지는 화면 전환(<ViewTransition>, entities/product의 ArtTransition). 화면 전체는 지금처럼 바로 바뀌고, 하단 "효과" 끄기와 동작 줄이기에서는 움직이지 않음 수정: 홈 캐러셀에서 옆 테이프를 마우스로 눌러도 넘어가지 않던 문제. 옆 테이프 자체에 inert를 걸어 브라우저가 클릭을 보내지 않았…',
   },
 ];
