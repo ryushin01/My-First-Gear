@@ -17,7 +17,7 @@ const securityHeaders = [
   // 다른 사이트로 갈 때는 출처만 보낸다.
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
   // 카메라·마이크·위치 등 기능을 끈다.
-  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), browsing-topics=()" },
+  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
 ];
 
 /**

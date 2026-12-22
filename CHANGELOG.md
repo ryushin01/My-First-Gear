@@ -1,5 +1,12 @@
 # 버전 기록
 
+## 1.16.1 - 2026-12-23
+
+쇼핑몰·어드민의 모든 페이지에서 브라우저 콘솔에 남던 보안 헤더 경고를 없앴습니다. 화면과 기능은 그대로입니다.
+
+- 수정: 두 앱의 `Permissions-Policy`에서 `browsing-topics=()`를 뺌. Chrome이 Topics API를 걷어 내 이 기능을 모르는 기능으로 보고 모든 페이지에 `Unrecognized feature: 'browsing-topics'` 경고를 남겼음(운영 주소에서 확인). 정적 데모의 `_headers`도 같은 값을 씀
+- 시험: `apps/shop/src/_app/security-headers.test.ts`가 두 앱의 값에 모르는 기능이 없는지 검사
+
 ## 1.16.0 - 2026-12-22
 
 모든 카테고리에 신상품을 더해 상품이 292개에서 420개가 됐습니다. 모니터에는 포터블·보조 모니터를 넣었습니다.

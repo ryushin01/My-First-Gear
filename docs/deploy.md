@@ -124,7 +124,7 @@ Worker 코드 없이 정적 자산만 올리므로 요청당 CPU 한도(10ms)와
 | `X-Frame-Options` | `DENY` | 클릭재킹(오래된 브라우저) |
 | `X-Content-Type-Options` | `nosniff` | MIME 추측 |
 | `Referrer-Policy` | `strict-origin-when-cross-origin` | 다른 사이트로 전체 주소(쿼리) 유출 |
-| `Permissions-Policy` | 카메라·마이크·위치·topics 끔 | 쓰지 않는 브라우저 기능 |
+| `Permissions-Policy` | 카메라·마이크·위치 끔(`browsing-topics`는 Chrome이 모르는 기능으로 경고해 1.16.1에서 뺌) | 쓰지 않는 브라우저 기능 |
 
 `script-src`까지 막는 전체 CSP는 넣지 않습니다. Next의 인라인 스크립트에 nonce가 필요해져 모든 화면이 요청마다 렌더링되기 때문입니다. HSTS는 Vercel이 붙이고, `*.workers.dev`는 HSTS 미리 등록(preload) 도메인입니다.
 
