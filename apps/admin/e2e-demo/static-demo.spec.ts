@@ -44,7 +44,8 @@ test("로그인해 시작 주문을 처리하고, 판매 정보를 바꾸고, �
   await page.getByLabel("삼성전자 990 PRO 2TB 판매가").fill("199000");
   await page.getByLabel("삼성전자 990 PRO 2TB 정가").fill("");
   await page.getByRole("button", { name: /저장\s*:\s*삼성전자 990 PRO 2TB/ }).click();
-  await expect(page.getByText("삼성전자 990 PRO 2TB을(를) 저장했습니다.")).toBeVisible();
+  // 저장은 브라우저 DB(PGlite)에 쓰고 캐시를 비우므로 느린 CI에서는 5초를 넘길 수 있어, 다른 DB 대기처럼 30초까지 기다린다.
+  await expect(page.getByText("삼성전자 990 PRO 2TB을(를) 저장했습니다.")).toBeVisible({ timeout: 30_000 });
   await page.reload();
   await expect(page.getByLabel("삼성전자 990 PRO 2TB 판매가")).toHaveValue("199000", { timeout: 30_000 });
 

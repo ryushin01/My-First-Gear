@@ -6,6 +6,7 @@
 
 - 수정: 두 앱의 `Permissions-Policy`에서 `browsing-topics=()`를 뺌. Chrome이 Topics API를 걷어 내 이 기능을 모르는 기능으로 보고 모든 페이지에 `Unrecognized feature: 'browsing-topics'` 경고를 남겼음(운영 주소에서 확인). 정적 데모의 `_headers`도 같은 값을 씀
 - 시험: `apps/shop/src/_app/security-headers.test.ts`가 두 앱의 값에 모르는 기능이 없는지 검사
+- 시험: 어드민 정적 데모 E2E에서 판매 정보 저장 안내를 기본 5초만 기다려 느린 CI에서 연달아 실패하던 것을, 같은 테스트의 다른 브라우저 DB 대기처럼 30초까지 기다리게 함
 
 ## 1.16.0 - 2026-12-22
 
