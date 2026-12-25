@@ -24,7 +24,7 @@ pnpm --filter admin test:e2e:demo
 pnpm deploy:demo                      # 앱마다 wrangler deploy(정적 자산만 있는 Worker)
 ```
 
-- `main`에 푸시(병합)되면 `.github/workflows/deploy.yml`이 `pnpm build:demo && pnpm deploy:demo`를 돌립니다. 저장소 시크릿 `CLOUDFLARE_API_TOKEN`(Workers 편집 권한)·`CLOUDFLARE_ACCOUNT_ID`를 쓰고, 없으면 건너뛰며 경고 표시와 실행 요약을 남깁니다(1.16.2). 올린 뒤에는 두 운영 주소가 응답하는지 확인하고 응답하지 않으면 실패합니다. 손으로 올릴 때는 Actions에서 Deploy를 실행하거나 `wrangler login`(OAuth)이 된 컴퓨터에서 위 명령을 돌립니다.
+- `main`에 푸시(병합)되면 `.github/workflows/deploy.yml`이 `pnpm build:demo && pnpm deploy:demo`를 돌립니다. 저장소 시크릿 `CLOUDFLARE_API_TOKEN`(Workers 편집 권한)·`CLOUDFLARE_ACCOUNT_ID`를 쓰고, 없으면 무엇이 없는지 알리고 실패합니다(1.16.4). GitHub `production` 환경은 `main`에서만 쓸 수 있습니다. 올린 뒤에는 두 운영 주소가 응답하는지 확인하고 응답하지 않으면 실패합니다. 손으로 올릴 때는 Actions에서 Deploy를 실행하거나 `wrangler login`(OAuth)이 된 컴퓨터에서 위 명령을 돌립니다.
 - Cloudflare Pages가 아니라 Workers 정적 자산을 쓰는 까닭: 2026-12-06 이 계정의 Pages 프로젝트 수가 한도(20개)에 닿아 새 프로젝트를 만들 수 없었습니다. Workers 정적 자산도 `_headers`·`_redirects`를 그대로 따르고, 정적 파일 요청은 Worker 코드를 거치지 않습니다(`html_handling: auto-trailing-slash`, `not_found_handling: 404-page`).
 - `pnpm dev`·`pnpm build`(서버 빌드)는 그대로입니다. 정적 데모는 `MFG_STATIC_DEMO=1`일 때만 다르게 빌드됩니다.
 
