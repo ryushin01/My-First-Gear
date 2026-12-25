@@ -15,8 +15,8 @@ export async function MembersPage() {
   const members = await listMembers(getDb());
   return (
     <AdminShell title="회원" label="Members">
-      {/* 데모라는 안내(가상 데이터, 매일 새벽 초기화) */}
-      <p className="mb-4">가상 데이터입니다. 데모 회원과 방문자가 가입한 회원은 매일 새벽 초기화됩니다.</p>
+      {/* 데모라는 안내(가상 데이터, 화면 위 버튼으로 초기화) */}
+      <p className="mb-4">가상 데이터입니다. 바꾼 내용은 화면 위 “데모 데이터 처음 상태로” 버튼으로 되돌립니다.</p>
       {/* 표가 좁은 화면에서 가로로 스크롤되게 한다. */}
       <div className="table-container">
         <table className="table is-fullwidth is-striped">

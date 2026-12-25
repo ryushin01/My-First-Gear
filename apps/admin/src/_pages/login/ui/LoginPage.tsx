@@ -31,8 +31,8 @@ export async function LoginPage({ searchParams }: LoginPageProps) {
         </p>
         {/* 제목 */}
         <h1 className="sk-title sk-fade sk-fade--2">My First Gear 어드민</h1>
-        {/* 안내 문구: 데이터가 매일 새벽 처음 상태로 돌아간다. */}
-        <p className="sk-login__lead sk-fade sk-fade--2">포트폴리오 데모입니다. 데이터는 매일 새벽 처음 상태로 돌아갑니다.</p>
+        {/* 안내 문구: 화면 위 버튼으로 데이터를 처음 상태로 되돌린다. */}
+        <p className="sk-login__lead sk-fade sk-fade--2">포트폴리오 데모입니다. 바꾼 내용은 화면 위 “데모 데이터 처음 상태로” 버튼으로 되돌립니다.</p>
         <div className="sk-fade sk-fade--3">
           {/* 로그인 폼. next가 없으면 대시보드(/)로 보낸다. */}
           <LoginForm next={next ?? "/"} hint={hint} />

@@ -20,6 +20,8 @@ describe("어드민 로그인", () => {
     const { container } = render(<LoginForm next="/products" hint="demo-admin" />);
     // 비밀번호 입력칸의 접근성 설명에 데모 비밀번호가 들어 있다.
     expect(screen.getByLabelText("비밀번호")).toHaveAccessibleDescription(/demo-admin/);
+    // 공개 데모에는 매일 초기화가 없으므로 그렇게 안내하지 않는다.
+    expect(screen.getByText(/데모 관리자로 들어갑니다/)).toHaveTextContent("바꾼 내용은 이 브라우저에만 남습니다");
     // 접근성 위반이 하나도 없다.
     expect((await axe.run(container)).violations).toEqual([]);
     // "데모로 둘러보기"를 누르면

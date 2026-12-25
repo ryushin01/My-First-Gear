@@ -104,7 +104,7 @@ export function LoginForm({ next }: { next: string }) {
   );
 }
 
-/** 공개 데모 계정으로 바로 들어가는 버튼. 데모 데이터는 매일 04:00(KST)에 처음 상태로 돌아간다. */
+/** 공개 데모 계정으로 바로 들어가는 버튼. 데모 데이터는 화면 위 버튼으로 처음 상태로 되돌린다. */
 export function DemoLoginButton({ next }: { next: string }) {
   const [state, action, pending] = useActionState(demoLoginAction, null);
   const guardSubmit = useActionFormLock(state, true);
@@ -123,7 +123,9 @@ export function DemoLoginButton({ next }: { next: string }) {
       >
         {pending ? "들어가는 중…" : "데모 회원으로 둘러보기"}
       </button>
-      <p className="text-sm text-mute-200">가입 없이 데모 회원(김기어)으로 들어갑니다. 데모 데이터는 매일 새벽 4시에 처음 상태로 돌아갑니다.</p>
+      <p className="text-sm text-mute-200">
+        가입 없이 데모 회원(김기어)으로 들어갑니다. 바꾼 내용은 화면 위 “데모 데이터 처음 상태로” 버튼으로 되돌립니다.
+      </p>
     </form>
   );
 }
@@ -175,7 +177,7 @@ export function SignupForm({ next }: { next: string }) {
             aria-describedby={state?.errors?.agree ? agreeError : undefined}
           />
           <span>
-            개인정보(이름, 이메일) 수집에 동의합니다. <span className="text-mute-200">포트폴리오 데모라 데이터는 매일 지워집니다.</span>
+            개인정보(이름, 이메일) 수집에 동의합니다. <span className="text-mute-200">포트폴리오 데모라 데이터는 이 브라우저에만 남습니다.</span>
           </span>
         </label>
         {/* 동의 오류 문구 */}
