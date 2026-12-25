@@ -62,7 +62,7 @@ pnpm check demo           # 정적 데모 빌드(pnpm build:demo)와 데모 E2E(
 - 이미 있는 예산(쇼핑몰 `.size-limit.json`)과 Lighthouse 기준(`lighthouserc.json`)의 숫자는 바꾸지 않습니다. 넘으면 고치거나 보고합니다.
 - CI: 이전 실행 취소(PR), 빌드 한 번을 E2E(앱별 2개로 나눔)·예산 작업이 결과물로 받아 씀, pnpm·`.next/cache`·Playwright 브라우저 캐시, 문서(`docs/`, `*.md`)만 바뀌면 정적 검사만, 실패할 때만 결과물(3일). 모든 작업 결과는 `check` 작업 하나로 모읍니다.
 
-- `pnpm --filter shop test:smoke`는 운영 주소를 읽기 전용으로 검사합니다. 운영 배포가 끝나면 `.github/workflows/smoke.yml`이 자동으로 돌립니다.
+- `pnpm --filter shop test:smoke`는 운영 주소를 읽기 전용으로 검사합니다. 지금 운영(정적 데모)에서는 배포 뒤 Actions에서 `.github/workflows/smoke.yml`을 직접 실행합니다(Vercel 서버 배포로 되돌리면 배포 이벤트로 자동).
 - E2E를 다시 돌릴 때는 예전 서버를 끄고 `.next`를 지운 뒤 빌드합니다.
 - **Testing Library 원칙**: 구현 세부가 아니라 사용자가 보는 동작을 검사하고, 요소는 역할·이름(`getByRole`)으로 찾습니다. Cache Components가 숨긴 화면이 DOM에 남으므로 E2E 선택자도 `getByRole`처럼 보이는 요소만 고르는 것을 씁니다. 단위·컴포넌트는 Vitest + Testing Library(`@testing-library/react`, `user-event`, `jest-dom`, jsdom, 컴포넌트 옆 `*.test.tsx`), 화면 흐름은 Playwright E2E, 접근성은 axe(`src/components.a11y.test.tsx`의 `axe-core`, E2E의 `@axe-core/playwright`)로 검사합니다. 명도 대비는 jsdom에서 판단할 수 없어 E2E에서 봅니다.
 - Vitest는 `--no-experimental-webstorage`로 돕니다(Node 25 이상에서 켜지는 전역 `localStorage`가 jsdom 저장소를 가림, `apps/*/vitest.config.mts`).
@@ -105,7 +105,7 @@ pnpm check demo           # 정적 데모 빌드(pnpm build:demo)와 데모 E2E(
 - 배포 뒤 두 주소가 200이고 보안 헤더(`_headers`)가 붙는지 확인하고, `smoke.yml`(Actions에서 직접 실행, 기본 대상은 Workers 주소)로 읽기 전용 스모크 테스트를 돌립니다.
 - 릴리스: 병합 뒤 `vX.Y.Z` 태그와 같은 이름의 GitHub 릴리스(대상은 병합 커밋 전체 SHA, 본문은 `CHANGELOG.md`의 해당 절)를 만듭니다.
 - 릴리스 뒤 `bash ~/Documents/Archive/Backup/backup.sh`를 돌려 DONE을 확인합니다.
-- 보관함 계획 문서 `~/Documents/Obsidian Vault/My-First-Gear v1.0.0 고도화 계획.md`에 날짜와 진행 기록을 남깁니다.
+- 보관함 계획 문서 `~/Documents/Obsidian Vault/01_Projects/My-First-Gear/My-First-Gear v1.0.0 고도화 계획.md`에 날짜와 진행 기록을 남깁니다.
 - 소개가 크게 바뀌면 프로필 저장소 `ryushin01/ryushin01` README의 프로젝트 표를 고칩니다(버전 숫자는 자동 갱신).
 
 ## 8. 보안·주의사항
