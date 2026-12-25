@@ -3,6 +3,12 @@ import type { ReleaseNote } from "./rss";
 
 export const releaseNotes: ReleaseNote[] = [
   {
+    version: "1.16.4",
+    date: "2026-12-25",
+    summary:
+      "배포 시크릿이 없으면 배포 작업이 실패하게 했습니다. 화면과 기능은 그대로입니다. 변경: main 배포 작업에서 Cloudflare 시크릿(CLOUDFLARE_API_TOKEN·CLOUDFLARE_ACCOUNT_ID)이 없으면 경고만 하고 초록색으로 끝나던 것을, 없는 이름을 알리며 실패하게 함 변경: GitHub production 환경을 main 브랜치에서만 쓸 수 있게 함(저장소 설정)",
+  },
+  {
     version: "1.16.3",
     date: "2026-12-25",
     summary:
@@ -54,11 +60,5 @@ export const releaseNotes: ReleaseNote[] = [
     version: "1.13.3",
     date: "2026-12-08",
     summary: "안텍 토크 상품 그림을 사진으로 바꿨습니다. 홈의 조립 장면은 그대로입니다. 변경: 안텍 토크 목록·상세 그림을 사진 2장(1·2)으로 바꿈",
-  },
-  {
-    version: "1.13.2",
-    date: "2026-12-08",
-    summary:
-      '브라우저 데모 DB가 깨졌을 때 화면이 멈추던 문제를 고쳤습니다. 수정: 브라우저 데모 DB(PGlite)가 시작하지 못하면 "화면을 그리지 못했습니다"가 계속 뜨던 문제. 이제 깨진 저장소는 그대로 두고 새 세대 이름(idb://mfg-demo-<세대>)으로 다시 열어, 다음 요청부터 정상으로 돌아옴',
   },
 ];

@@ -3,7 +3,7 @@ name: Deploy
 # main에 병합되면 두 앱의 정적 데모를 빌드해 Cloudflare Workers(정적 자산만 있는 Worker)에 올립니다.
 # 쇼핑몰 https://my-first-gear-ryushin01.ryushin01.workers.dev/ · 어드민 https://my-first-gear-admin-ryushin01.ryushin01.workers.dev/
 # 매일 V 카탈로그 동기화(gear-sync.yml)는 GITHUB_TOKEN으로 main에 올려 push 이벤트가 생기지 않으므로 이 워크플로를 직접 부릅니다.
-# 저장소 시크릿 CLOUDFLARE_API_TOKEN(Workers 편집 권한)·CLOUDFLARE_ACCOUNT_ID가 없으면 배포를 건너뛰고 경고 표시를 남깁니다.
+# 저장소 시크릿 CLOUDFLARE_API_TOKEN(Workers 편집 권한)·CLOUDFLARE_ACCOUNT_ID가 없으면 무엇이 없는지 알리고 실패합니다. production 환경은 main에서만 쓸 수 있습니다.
 # 올린 뒤에는 두 주소가 응답하는지 확인하고, 응답하지 않으면 실패합니다.
 on:
   push:
@@ -32,36 +32,30 @@ jobs:
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
     steps:
       - name: 시크릿 확인
-        id: secret
+        # 시크릿 없이 초록색으로 끝나면 배포된 것처럼 보이므로 실패로 끝냄(값은 찍지 않고 이름만 알림)
         run: |
-          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
-            # 건너뛴 실행이 초록색 성공으로만 보이지 않게 경고 표시와 실행 요약을 남긴다.
-            echo "::warning title=배포 건너뜀::Cloudflare 시크릿(CLOUDFLARE_API_TOKEN·CLOUDFLARE_ACCOUNT_ID)이 없어 배포하지 않았습니다. 운영은 이전 판 그대로입니다."
-            echo "배포 건너뜀: Cloudflare 시크릿이 없어 운영에 올리지 않았습니다." >> "$GITHUB_STEP_SUMMARY"
-            echo "ok=0" >> "$GITHUB_OUTPUT"
-          else
-            echo "ok=1" >> "$GITHUB_OUTPUT"
+          missing=""
+          [ -n "$CLOUDFLARE_API_TOKEN" ] || missing="$missing CLOUDFLARE_API_TOKEN"
+          [ -n "$CLOUDFLARE_ACCOUNT_ID" ] || missing="$missing CLOUDFLARE_ACCOUNT_ID"
+          if [ -n "$missing" ]; then
+            echo "::error title=배포하지 못함::저장소 시크릿이 없습니다:$missing. 운영은 이전 판 그대로입니다."
+            echo "배포하지 못함: 저장소 시크릿이 없습니다:$missing" >> "$GITHUB_STEP_SUMMARY"
+            exit 1
           fi
       # 동기화 워크플로가 부를 때도 방금 올린 main을 받는다.
       - uses: actions/checkout@v7
-        if: steps.secret.outputs.ok == '1'
         with:
           ref: main
       - uses: pnpm/action-setup@v6
-        if: steps.secret.outputs.ok == '1'
       - uses: actions/setup-node@v7
-        if: steps.secret.outputs.ok == '1'
         with:
           node-version-file: .nvmrc
           cache: pnpm
-      - if: steps.secret.outputs.ok == '1'
-        run: pnpm install --frozen-lockfile
+      - run: pnpm install --frozen-lockfile
       - name: 빌드·배포
-        if: steps.secret.outputs.ok == '1'
         run: pnpm build:demo && pnpm deploy:demo
       # 올린 뒤 두 주소가 실제로 응답하는지 본다(퍼지는 시간을 감안해 다시 시도). 응답하지 않으면 작업이 실패한다.
       - name: 운영 주소 확인
-        if: steps.secret.outputs.ok == '1'
         run: |
           for url in https://my-first-gear-ryushin01.ryushin01.workers.dev/ https://my-first-gear-admin-ryushin01.ryushin01.workers.dev/; do
             curl --fail --silent --show-error --location --output /dev/null --retry 5 --retry-delay 10 --retry-all-errors "$url"
