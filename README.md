@@ -59,7 +59,7 @@
 - 안 되는 것: 견적·셋업 공유 미리보기 이미지(서버 필요). 쇼핑몰과 어드민은 데이터를 나누지 않습니다(어드민에는 처리해 볼 시작 주문이 있음)
 - 데이터: 바꾼 내용은 그 브라우저에만 남고, 화면 위 **데모 데이터 처음 상태로** 버튼으로 되돌립니다
 
-서버 배포(Next 서버 + Postgres) 코드는 그대로 남아 있습니다([배포](docs/deploy.md)).
+서버 배포(Next 서버 + Postgres) 코드는 그대로 남아 있습니다([배포](docs/DEPLOYMENT.md)).
 
 ## 주요 기능
 
@@ -192,7 +192,7 @@ packages/
 | [디자인 시스템](docs/DESIGN_SYSTEM.md) | 쇼핑몰 HUD·어드민 테마의 색·글꼴·모양 토큰과 공용 부품 |
 | [시퀀스 다이어그램](docs/sequence-diagrams.md) | PC 견적과 호환성 검사, 모의 결제 주문, 어드민 판매 정보 변경과 쇼핑몰 반영 |
 | [접근성 점검표](docs/accessibility.md) | KWCAG 2.2 33개 항목 대조 결과, Cache Components 주의점 |
-| [배포](docs/deploy.md) | Cloudflare Workers(정적 자산) 정적 데모 빌드·배포, 서버 배포(Vercel·Neon)로 되돌리는 방법, 환경 변수, 마이그레이션, CI |
+| [배포](docs/DEPLOYMENT.md) | Cloudflare Workers(정적 자산) 정적 데모 빌드·배포, 이전 배포로 되돌리는 방법, 서버 배포(Vercel·Neon)로 돌아가는 방법, 환경 변수, DB 변경 승인과 마이그레이션, CI |
 | [운영 런북](docs/RUNBOOK.md) | 확인할 곳, 심각도, 롤백 등 장애 대응 |
 | [API](docs/API.md) · [외부 연동](docs/INTEGRATION.md) | 라우트 핸들러·서버 액션, V 제품 피드·Neon·Sentry |
 | [그림 구도](docs/art-views.md) | 상품 그림 구도 추가, 사진 그림(`gear-photos/`) |
