@@ -42,6 +42,8 @@ describe("로그인 화면(Auth.js Credentials)", () => {
     const { container } = render(<DemoLoginButton next="/my" />);
     // 접근성 위반이 없다.
     expect((await axe.run(container)).violations).toEqual([]);
+    // 매일 초기화가 아니라, 화면 위 버튼으로 되돌린다고 안내한다.
+    expect(screen.getByText(/데모 회원\(김기어\)/)).toHaveTextContent("데모 데이터 처음 상태로");
     // 버튼을 누르면
     await userEvent.click(screen.getByRole("button", { name: "데모 회원으로 둘러보기" }));
     // 실패 안내가 나타나고

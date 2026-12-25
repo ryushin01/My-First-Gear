@@ -32,7 +32,7 @@ function DemoLoginButton({ next }: { next: string }) {
       {/* 로그인 뒤 갈 곳을 숨겨 보낸다. */}
       <input type="hidden" name="next" value={next} />
       <SubmitButton className="is-light is-fullwidth">데모로 둘러보기</SubmitButton>
-      <p className="help">비밀번호 없이 데모 관리자로 들어갑니다. 데이터는 매일 새벽 처음 상태로 돌아갑니다.</p>
+      <p className="help">비밀번호 없이 데모 관리자로 들어갑니다. 바꾼 내용은 이 브라우저에만 남습니다.</p>
       <ActionMessage state={state} />
     </form>
   );

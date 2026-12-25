@@ -90,13 +90,13 @@ export function AdminShell({ title, label, children }: AdminShellProps) {
             {children}
           </div>
         </main>
-        {/* 아래 안내: 가격·재고·주문은 가상 데이터이고 매일 04:00에 초기화된다. */}
+        {/* 아래 안내: 가격·재고·주문은 가상 데이터이고 버튼으로 처음 상태로 되돌린다. */}
         <footer className="sk-footer" data-blue-surface>
           <p className="sk-label sk-label--braced sk-label--white" lang="en">
             Notice
           </p>
           <p className="sk-footer__lead">가격·재고·주문은 모두 가상 데이터입니다.</p>
-          <p className="sk-footer__text">포트폴리오 데모라 매일 04:00(KST)에 처음 상태로 돌아갑니다.</p>
+          <p className="sk-footer__text">바꾼 내용은 화면 위 “데모 데이터 처음 상태로” 버튼으로 되돌립니다.</p>
         </footer>
       </div>
     </div>
