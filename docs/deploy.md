@@ -136,17 +136,11 @@ Worker 코드 없이 정적 자산만 올리므로 요청당 CPU 한도(10ms)와
 
 ## CI
 
-`.github/workflows/ci.yml`이 push와 PR마다 다음을 실행합니다.
+`.github/workflows/ci.yml`이 `main` push와 PR마다 `pnpm check`의 단계를 작업으로 나눠 돌립니다: 정적 검사·단위 테스트 → 빌드 → E2E(앱마다 둘로 나눔)·번들 크기·Lighthouse, 그리고 정적 데모 빌드·E2E. 결과는 필수 검사 `check` 하나로 모으고, 문서(`docs/`, `*.md`)만 바뀌면 정적 검사만 합니다. 실패하면 결과물을 3일 남깁니다. 단계별 내용은 [개발 가이드의 테스트](DEVELOPMENT.md#테스트)에 있습니다.
 
-1. `pnpm lint` (ESLint + steiger FSD 검사)
-2. `pnpm typecheck`
-3. `pnpm test` (컴포넌트·접근성·호환성 테스트, 로컬 Postgres(PGlite) 통합 테스트)
-4. `pnpm build`
-5. 쇼핑몰 E2E, 어드민 + 쇼핑몰 E2E (실패하면 결과를 아티팩트로 올림)
+`.github/workflows/gear-sync.yml`은 매일 03:40(KST) V 제품 목록을 받아 `vFeed.ts`를 고치고, 바뀌었으면 `sync/v-catalog`에서 CI 전체를 통과한 커밋을 `main`에 fast-forward로 올린 뒤 `deploy.yml`을 불러 정적 데모를 다시 올립니다(`GITHUB_TOKEN`으로 올린 커밋은 push 이벤트를 만들지 않기 때문. 서버 배포일 때는 Vercel이 그 커밋으로 운영 배포). 자세한 흐름은 [외부 연동의 V 연동](INTEGRATION.md#v-연동), Actions 탭에서 직접 실행할 수도 있습니다.
 
-`.github/workflows/gear-sync.yml`은 매일 03:40(KST) V 배치도의 제품 목록(`https://v-ryushin01.pages.dev/feed/gear.json`)을 받아 `packages/catalog/src/sync/vFeed.ts`를 고칩니다. 바뀌었으면 타입 검사와 카탈로그·DB 시험을 돌린 뒤 ryushin01 이름으로 `sync/v-catalog`에 커밋하고, CI 전체(`ci.yml`)를 통과하면 필수 검사 `check`의 성공 상태를 남겨 그 커밋을 main에 fast-forward로 올립니다(그 사이 main이 바뀌었으면 멈추고 다음 날 다시 만듦). 이어서 `deploy.yml`을 불러 정적 데모를 다시 올립니다(`GITHUB_TOKEN`으로 올린 커밋은 push 이벤트를 만들지 않기 때문, 서버 배포일 때는 Vercel이 그 커밋으로 운영 배포). Actions 탭에서 직접 실행할 수도 있습니다.
-
-`.github/workflows/smoke.yml`은 Actions 탭에서 직접 실행하거나(정적 데모 배포 뒤), 서버 배포일 때 Vercel이 운영 배포를 마치고 보내는 `repository_dispatch`(`vercel.deployment.success`) 이벤트에 맞춰(프로젝트 Git 설정에서 저장소 이벤트를 켜 둠), 운영 주소(기본은 Workers 주소)를 대상으로 읽기 전용 스모크 테스트(`apps/shop/smoke`)를 돌립니다. 주요 화면 응답, DB 연결(시드 후기), sitemap·robots·OG 이미지, 크론 거절, 어드민 `noindex`, 두 앱의 보안 헤더를 확인합니다. Actions 탭에서 직접 실행할 수도 있습니다.
+`.github/workflows/smoke.yml`은 운영 주소(기본은 Workers 주소)를 읽기 전용으로 검사합니다(`apps/shop/smoke`): 주요 화면 응답, DB 연결(시드 후기), sitemap·robots·OG 이미지, 크론 거절, 어드민 `noindex`, 두 앱의 보안 헤더. 정적 데모는 배포 뒤 Actions 탭에서 직접 실행하고, 서버 배포일 때는 Vercel이 운영 배포를 마치고 보내는 `repository_dispatch`(`vercel.deployment.success`, 프로젝트 Git 설정에서 저장소 이벤트를 켜 둠)로 돕니다.
 
 ## PR 미리보기 배포 (서버 배포)
 
