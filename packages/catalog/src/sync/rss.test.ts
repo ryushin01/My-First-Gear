@@ -91,6 +91,11 @@ describe("RSS 피드", () => {
     expect(items[0]?.title).toBe("[업데이트] v1.7.1");
   });
 
+  it("마크다운 이스케이프(3\\~13개)는 역슬래시를 떼고, 경로의 역슬래시는 그대로 둔다", () => {
+    const [entry] = parseChangelog("## 1.0.0 - 2026-01-01\n\n- 3\\~13개씩, C:\\temp\n");
+    expect(entry?.summary).toBe("3~13개씩, C:\\temp");
+  });
+
   it("긴 요약은 줄여 넣는다", () => {
     // 500자를 100자로 줄이면 끝이 …이어야 한다.
     const [entry] = parseChangelog(`## 1.0.0 - 2026-01-01\n\n- ${"가".repeat(500)}\n`, 100);

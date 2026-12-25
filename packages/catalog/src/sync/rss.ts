@@ -107,11 +107,12 @@ export function productFeedItems(products: readonly Product[], origin: string, l
 /** 업데이트 소식 한 건(CHANGELOG의 한 절). date는 YYYY-MM-DD. */
 export type ReleaseNote = { version: string; date: string; summary: string };
 
-/** 마크다운 기호를 걷어 낸 한 줄 글로 줄인다: [글](주소) → 글, 백틱·별표 지우기, 공백 줄이기. */
+/** 마크다운 기호를 걷어 낸 한 줄 글로 줄인다: [글](주소) → 글, 백틱·별표와 이스케이프(\~) 역슬래시 지우기, 공백 줄이기. */
 const plain = (markdown: string) =>
   markdown
     .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
     .replace(/[`*]/g, "")
+    .replace(/\\([~_#])/g, "$1")
     .replace(/\s+/g, " ")
     .trim();
 
