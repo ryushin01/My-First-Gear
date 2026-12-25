@@ -3,7 +3,7 @@
 ## 확인할 곳
 
 - 운영(1.11.0부터 Cloudflare Workers(정적 자산) 정적 데모, 브라우저 DB): 쇼핑몰 https://my-first-gear-ryushin01.ryushin01.workers.dev/ · 어드민 https://my-first-gear-admin-ryushin01.ryushin01.workers.dev/
-- 배포: Cloudflare Worker(정적 자산만) `my-first-gear-ryushin01`·`my-first-gear-admin-ryushin01`(앱 폴더에서 `npx wrangler deployments list`). 서버 배포로 되돌리면 Vercel 팀 `ryushin0s-projects`의 두 프로젝트([배포](deploy.md#되돌리는-방법-서버-배포로))
+- 배포: Cloudflare Worker(정적 자산만) `my-first-gear-ryushin01`·`my-first-gear-admin-ryushin01`(앱 폴더에서 `npx wrangler deployments list`). 서버 배포로 되돌리면 Vercel 팀 `ryushin0s-projects`의 두 프로젝트([배포](DEPLOYMENT.md#되돌리는-방법-서버-배포로))
 - 오류 수집: Sentry(`NEXT_PUBLIC_SENTRY_DSN`을 설정한 배포의 브라우저 오류만). 서버 배포의 서버 오류는 Vercel 함수 로그
 - DB: 정적 데모는 방문한 브라우저 안(PGlite, IndexedDB `mfg-demo`), 서버 배포는 Neon 콘솔
 - 배포 뒤 점검: `.github/workflows/smoke.yml`(운영 읽기 전용 스모크, `apps/shop/smoke`, 기본 대상은 Workers 주소)을 Actions에서 실행
@@ -19,8 +19,8 @@
 ## 대응 절차
 
 1. 두 주소가 200인지, 최근 배포 시각과 발생 시각이 맞는지 확인
-2. 배포 직후 문제면 수정보다 롤백이 먼저입니다: 앱 폴더에서 `npx wrangler rollback`(또는 대시보드 Workers의 Deployments에서 직전 버전으로)(서버 배포면 Vercel의 **Instant Rollback**). 코드는 문제 커밋을 `git revert`한 PR로 되돌립니다(`main`에 직접 푸시하지 않음, V 동기화 워크플로 예외)
-3. 마이그레이션이 원인이면 적용된 파일을 고치지 않고 새 마이그레이션으로 바로잡습니다(운영 DB에 `drizzle-kit push` 금지)
+2. 배포 직후 문제면 수정보다 롤백이 먼저입니다([순서와 명령](DEPLOYMENT.md#되돌리는-방법)): 앱 폴더에서 `npx wrangler rollback`(또는 대시보드 Workers의 Deployments에서 직전 버전으로)(서버 배포면 Vercel의 **Instant Rollback**). 코드는 문제 커밋을 `git revert`한 PR로 되돌립니다(`main`에 직접 푸시하지 않음, V 동기화 워크플로 예외)
+3. 마이그레이션이 원인이면 적용된 파일을 고치지 않고 새 마이그레이션으로 바로잡습니다(운영 DB에 `drizzle-kit push` 금지, [되돌리기](DEPLOYMENT.md#마이그레이션-되돌리기))
 4. 로컬에서 재현하고, 고치기 전에 실패하는 테스트를 넣습니다
 
 ## 자주 겪는 상황

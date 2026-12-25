@@ -99,6 +99,8 @@ DB 없이 `pnpm --filter shop dev`(또는 `next start`)만 실행하면 앱 서�
 - 끄기: `MFG_DEMO_DB=off`면 원래처럼 "서버에 연결할 수 없습니다"라고 안내합니다. 빌드 중(`NEXT_PHASE=phase-production-build`)에는 띄우지 않아 정적 화면은 코드의 기본 카탈로그로 만듭니다.
 - 배포: 서버 함수에 PGlite(`serverExternalPackages`)와 마이그레이션 폴더(`outputFileTracingIncludes`)가 함께 들어갑니다.
 
+`next dev`가 `AGENTS.md`에 넣던 영어 안내 블록은 각 앱의 `next.config.ts`의 `agentRules: false`로 꺼 두었고, 그 내용은 `AGENTS.md` 맨 위에 한국어로 적었습니다.
+
 두 앱은 프로덕션 빌드에서 서비스 워커(`apps/*/public/sw.js`, `@mfg/hooks`의 `useServiceWorker`)를 등록합니다.
 
 | 요청 | 동작 |

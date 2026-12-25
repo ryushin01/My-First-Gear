@@ -43,7 +43,7 @@
 3. **`pnpm photos`**: `scripts/sync-photos.mjs`가 투명 WebP(긴 변 최대 1600px, 원본보다 키우지 않음)로 바꿔 `apps/shop/public/art/<slug>.webp`(구도는 `<slug>--2.webp`…)에 두고, 사진 목록 `packages/gear-art/src/photoCounts.generated.ts`와 원본 기록 `gear-photos/manifest.json`을 다시 씁니다. 원본이 그대로면 다시 변환하지 않습니다.
 4. **커밋**: 원본·결과물·목록·기록을 함께 커밋해 PR을 올립니다. CI와 배포에서는 변환 도구(sharp, 개발 의존성)가 돌지 않습니다. 화면이 바뀌므로 시각 회귀 기준 이미지를 갱신해야 할 수 있습니다.
 
-- **규칙은 하나**: 사진이 있으면 사진, 없으면 코드로 그린 SVG입니다. 폴더를 지우고 `pnpm photos`를 돌리면 그 폴더로 넣은 사진이 지워져 SVG로 돌아갑니다.
+- **규칙은 하나**: 사진이 있으면 사진, 없으면 코드로 그린 SVG입니다(생성 이미지 사진은 2026-12-08부터 허용. 사진이 있는 상품은 SVG 대표 그림을 만들지 않음). 폴더를 지우고 `pnpm photos`를 돌리면 그 폴더로 넣은 사진이 지워져 SVG로 돌아갑니다.
 - **기존 사진 51개**는 원본 폴더 없이 `apps/shop/public/art/`에 WebP만 있습니다. 같은 이름의 WebP로 직접 바꿔도 되고, `gear-photos/<slug>/`에 새 원본을 넣어 덮어써도 됩니다(폴더에 넣은 장수보다 뒤 번호의 옛 구도 파일은 남으므로 필요하면 직접 지웁니다).
 - **장면 이름은 붙지 않습니다.** 갤러리에는 `1`, `2`, `3`으로 보이고, 접근 가능한 이름은 "<상품명> 2 보기"입니다.
 - **잊지 않게 하는 검사**(`apps/shop/src/_app/art/imageTable.test.ts`): 사진을 넣거나 빼고 `pnpm photos`를 안 돌렸거나, 폴더 이름이 표에 없는 slug이거나, 목록의 그림 파일이 없으면 단위 테스트가 실패합니다. 상품이 늘어 표가 낡으면 `pnpm --filter shop exec vitest run -u imageTable`로 다시 만듭니다.
