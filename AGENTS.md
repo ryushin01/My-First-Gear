@@ -54,7 +54,7 @@ pnpm check budget         # 번들 크기(두 앱 .size-limit.json), Lighthouse 
 pnpm check demo           # 정적 데모 빌드(pnpm build:demo)와 데모 E2E(apps/*/e2e-demo, 로컬 정적 서버)
 ```
 
-- 커밋 전: husky가 `lint-staged`(`lint-staged.config.mjs`)로 바뀐 파일에 ESLint(앱별)·Stylelint·Prettier를 돌립니다(`prepare`가 설치, `--no-verify` 금지).
+- 커밋 전: husky가 `lint-staged`(`lint-staged.config.mjs`)로 바뀐 파일에 ESLint(앱별)·Stylelint·Prettier를 돌립니다(`prepare`가 설치, `--no-verify` 금지). 훅은 그 전에 gitleaks로 커밋할 변경에 비밀값이 있는지 보고(설치돼 있을 때만, `brew install gitleaks`), CI는 커밋 기록 전체를 봅니다.
 - 커버리지(v8, `vitest.coverage.ts`): 로직 계층은 줄·문장·함수·분기 80% 이상, 앱 전체는 기준선 이상입니다([대상과 기준선](docs/DEVELOPMENT.md#테스트)). 기준을 낮추지 말고 테스트를 더합니다.
 - 시각 회귀(`apps/*/e2e/visual.spec.ts`)는 리눅스에서만 돌고 기준 이미지는 CI가 만듭니다. 화면을 의도해서 바꿨으면 CI 실패 결과물(`e2e-*`)의 새 이미지로 기준 이미지를 바꿔 커밋합니다. 레퍼런스·다른 서비스 화면은 찍지 않습니다.
 - 이미 있는 예산(쇼핑몰 `.size-limit.json`)과 Lighthouse 기준(`lighthouserc.json`)의 숫자는 바꾸지 않습니다. 넘으면 고치거나 보고합니다.
