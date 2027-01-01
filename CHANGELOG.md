@@ -1,5 +1,13 @@
 # 버전 기록
 
+## 1.16.6 - 2027-01-01
+
+의존성 묶음을 올렸습니다(Dependabot #132·#133을 ryushin01 커밋으로 다시 만듦). 화면과 기능은 그대로입니다.
+
+- 의존성: `@vitejs/plugin-react` 6.4.0, `@sentry/browser` 11.29.0, UnoCSS 66.15.0, Vite 8.4.6, Steiger 0.11.0, `@feature-sliced/steiger-plugin` 0.9.0, `@noble/hashes` 2.5.1, Stylelint 18.3.0, PGlite 0.6.4
+- 보안: `minimatch` 덮어쓰기 하한을 11.0.31로 올림
+- 보안: 새로 알려진 경고에 맞춰 `ws` 8.23.4 이상으로 덮어씀
+
 ## 1.16.5 - 2026-12-25
 
 화면의 데이터 초기화 안내를 지금 공개 데모의 실제 동작에 맞췄습니다. 화면 모양과 기능은 그대로입니다.

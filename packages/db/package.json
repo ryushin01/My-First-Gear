@@ -21,7 +21,7 @@
   },
   "dependencies": {
     "@auth/drizzle-adapter": "1.11.3",
-    "@electric-sql/pglite": "0.6.3",
+    "@electric-sql/pglite": "0.6.4",
     "@mfg/catalog": "workspace:*",
     "drizzle-orm": "0.45.4",
     "pg": "8.23.1",
