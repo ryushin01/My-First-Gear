@@ -3,6 +3,12 @@ import type { ReleaseNote } from "./rss";
 
 export const releaseNotes: ReleaseNote[] = [
   {
+    version: "1.16.7",
+    date: "2027-01-01",
+    summary:
+      "CI에 비밀값 검사를 넣고 개발 도구를 올렸습니다. 화면과 기능은 그대로입니다. CI: 비밀값 검사(gitleaks 8.30.1, 체크섬 고정)를 CI와 커밋 훅에 넣음. CI는 커밋 기록 전체를, 훅은 커밋할 변경만 봄 의존성(Dependabot #135를 ryushin01 커밋으로 다시 만듦): Steiger 0.11.1, @feature-sliced/steiger-plugin 0.10.0, Turborepo 2.11.18, @types/node 24.19.5 보안: 하위 의존성 js-yam…",
+  },
+  {
     version: "1.16.6",
     date: "2027-01-01",
     summary:
@@ -55,11 +61,5 @@ export const releaseNotes: ReleaseNote[] = [
     date: "2026-12-22",
     summary:
       "상품 사진을 폴더에 넣고 명령 하나만 돌리면 교체되게 했습니다. 화면은 그대로입니다. 추가: pnpm photos(scripts/sync-photos.mjs). 저장소 맨 위 gear-photos/<slug>/의 1.png, 2.png…(png·jpg·webp)를 투명 WebP(긴 변 최대 1600px)로 바꿔 apps/shop/public/art/에 두고 사진 목록을 다시 만듦. 원본이 그대로면 다시 변환하지 않고, 폴더를 지우면 그 사진을 지워 SVG로 돌아감 추가: 폴더 이름 표 gear-…",
-  },
-  {
-    version: "1.14.1",
-    date: "2026-12-14",
-    summary:
-      "다른 탭에서 브라우저 저장소를 통째로 비웠을 때 장바구니·비교 목록이 예전 값으로 남던 문제를 고쳤습니다. 수정: 다른 탭이 localStorage.clear()로 저장소를 비우면 storage 이벤트의 key가 null로 오는데, 로컬 스토어(createLocalStore)가 자기 키와 다르다고 보고 무시해 이 탭의 장바구니·비교 목록·최근 본 상품·최근 검색어가 예전 값으로 남던 문제. key가 null이면 다시 읽음(실패 테스트 추가) 변경: 카탈로그 컨텍스트를 useContext 대신 R…",
   },
 ];
